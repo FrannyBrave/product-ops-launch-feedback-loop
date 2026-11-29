@@ -64,6 +64,14 @@ to write into `data/bigquery_snapshots/`. The legacy full and `--only` modes now
 
 ### Preflight
 - **Billing:** `cloudbilling.googleapis.com/v1/projects/growthpilot-ai-demo/billingInfo` returned **HTTP 403** (Cloud Billing API not enabled on the project), the same as Stage 4. Enabling that API would modify the project, so it was not done. Billing-disabled status is therefore **inferred**, not read directly: the dataset carries the Sandbox-enforced 60-day default table expiration (`5,184,000,000 ms`), and all 17 tables expire on `2027-01-28`. Even with billing enabled, the ~84 MB usage would fall within the BigQuery free tier.
+- **Post-run direct billing confirmation (Product Owner):** the Product Owner ran `gcloud billing projects describe growthpilot-ai-demo` after the Stage 6 revalidation, and the Google Cloud CLI reported `billingEnabled: false` with an empty `billingAccountName`:
+  ```
+  billingAccountName: ''
+  billingEnabled: false
+  name: projects/growthpilot-ai-demo/billingInfo
+  projectId: growthpilot-ai-demo
+  ```
+  This is direct confirmation, unlike the agent's HTTP 403 above (no API access to billing state). The agent made no further cloud requests for this check.
 - **Dataset integrity:** 17 tables, 2,282 rows; every table's row count equals its CSV; no table was modified after the Stage 4 load (latest modification `2026-11-29T09:10:29Z`, before Stage 4 verification at `19:24:40Z`). Local input hash `71e22625…fc0a5` equals the Stage 4 manifest.
 - **SQL hashes:** both corrected files match `corrected_sql_sha256` in the register.
 - **Actual dry runs (not billed):** `01` 21,914 B processed, 5 referenced tables → projected 52,428,800 B billed; `09` 11,085 B, 3 tables → 31,457,280 B. Projected additional 83,886,080 B; projected lifetime 450,887,680 B. All within limits.

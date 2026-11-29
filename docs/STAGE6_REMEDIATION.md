@@ -74,7 +74,7 @@ The Stage 6 revalidation evidence is new and stored separately; it is checked by
 
 - **Hosted platform:** Render Free sleeps after ~15 minutes idle (~50–60 s cold start) and loses in-memory sessions on restart. The deployed commit is inferred from evidence, not read from Render.
 - **Recorded trace quirks:** the frozen ACC-001 Claude trace shows raw markdown and a stray non-English fragment; it is displayed as captured.
-- Billing-disabled status is inferred from Sandbox characteristics; the Cloud Billing API is not enabled, so billing account state can't be read directly.
+- **Billing (resolved):** the Product Owner ran `gcloud billing projects describe growthpilot-ai-demo` after the Stage 6 revalidation, and the Google Cloud CLI reported `billingEnabled: false` with an empty `billingAccountName`. The agent's own API check could only return HTTP 403 because the Cloud Billing API is not enabled on the project.
 - Session state is in memory on one free instance. It is lost on restart, and a flood from many sources can exhaust the new-session budget (HTTP 429).
 - Benchmarks are tiny and author-labelled. The historical held-out run used the provider-default temperature and cannot be reproduced exactly; several historical outputs were never saved.
 - No multiple-comparison, sequential or SRM-robust allocation methods beyond what is documented.
