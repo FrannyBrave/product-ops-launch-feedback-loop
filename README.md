@@ -1,9 +1,10 @@
 # GrowthPilot AI — Commercial Intelligence & Revenue Growth Platform
 
-**An end-to-end AI-powered commercial growth platform for B2B travel media businesses—unifying SQL/BigQuery commercial analytics, evidence-grounded AI demand generation, transparent media planning, signed-to-live campaign activation, statistically rigorous experimentation, and revenue-linked product prioritization.**
+**An end-to-end AI-powered commercial growth platform for B2B travel media businesses—unifying SQL/BigQuery commercial analytics, evidence-grounded AI demand generation, transparent media planning, signed-to-live campaign activation, statistically guarded experimentation, and revenue-linked product prioritization.**
 
 > **Live Public Demo:** **[https://growthpilot-ai-demo.onrender.com](https://growthpilot-ai-demo.onrender.com)** *(Hosted on Render Free Web Service — zero visitor API keys, read-only DuckDB + SHA-256-bound recorded Claude traces; allow ~50–60s cold start if waking from 15-min inactivity).*  
 > **Synthetic Portfolio Project Disclosure:** GrowthPilot AI is an independent concept product built around **Meridian Travel Media (MTM)**, a fictional B2B travel commerce media network. All advertiser accounts, contacts, buying signals, pipeline deals, campaigns, experiments, and revenue figures are 100% synthetic (`seed=42`). No real advertisers, commercial pilot results, or realized business revenue are claimed. **Not affiliated with Hopper or any real advertiser.**  
+> **Stage 6 Independent Review Remediation:** Corrected Q4 pipeline coverage, experiment statistics, forecast terminology, dashboard filtering, session security, and evaluation claims. Two corrected SQL queries (`01`, `09`) are **pending renewed BigQuery verification**; historical cloud evidence is preserved unchanged. See [`docs/STAGE6_REMEDIATION.md`](docs/STAGE6_REMEDIATION.md) and [`docs/EVALUATION_ERRATA.md`](docs/EVALUATION_ERRATA.md).  
 > **Legacy Foundation Preserved:** Evolved from the original Product Ops CLI project ("Brightline"), whose complete documentation, scripts, fixtures, and offline tests remain intact ([Legacy Brightline README](docs/LEGACY_BRIGHTLINE_README.md) · [Process Design](process/launch-and-feedback-loop.md)).
 
 **Author & Product Owner:** Francesca Djoufack · [github.com/FrannyBrave](https://github.com/FrannyBrave)
@@ -14,10 +15,11 @@
 
 ![Commercial Command Center and Pipeline Intelligence](docs/screenshots/01_command_center.png)
 
-| AI Demand Gen & Recorded Claude Trace | BigQuery Standard SQL Inspector (10/10 Parity Verified) |
+| AI Demand Gen & Recorded Claude Trace | BigQuery Standard SQL Inspector (historical Stage 4 capture) |
 |---|---|
 | ![AI Demand Generation](docs/screenshots/02_demand_gen_qualification.png) | ![SQL Inspector Drawer](docs/screenshots/07_sql_inspector_bigquery.png) |
 
+*Screenshots were captured before the Stage 6 remediation; some labels and values (for example Q4 coverage and experiment verdicts) differ in the current build.*  
 *Additional application screenshots available in [`docs/screenshots/`](docs/screenshots/): [Outreach Approval Gate](docs/screenshots/03_outreach_approval_gate.png) · [Media Planner](docs/screenshots/04_campaign_activation_media.png) · [Experimentation Lab](docs/screenshots/05_experimentation_lab.png) · [Product Intelligence](docs/screenshots/06_product_intelligence_rice.png).*
 
 ---
@@ -28,10 +30,10 @@ B2B travel media teams monetizing high-intent first-party search and booking sur
 
 Rather than fragmenting users across seven siloed pages or separate persona portals, **GrowthPilot AI consolidates the entire commercial loop into five role-aligned views**:
 
-1. **Command & Pipeline Intelligence** *(Growth PMs, RevOps, Sales Leadership)* — Tracks realized media revenue vs. target, qualified pipeline coverage, stage-to-stage conversion from `opportunity_stage_history`, stalled deals (>14 days), high-ROAS expansion candidates, and an inspectable **BigQuery Standard SQL Drawer**.
+1. **Command & Pipeline Intelligence** *(Growth PMs, RevOps, Sales Leadership)* — Tracks delivered media revenue vs. target, Q4-closing pipeline coverage (vs. the full Q4 target and vs. the remaining Q4 gap), stage-to-stage conversion from `opportunity_stage_history`, stalled deals (>14 days), high-ROAS expansion candidates, and an inspectable **BigQuery Standard SQL Drawer**.
 2. **AI Demand Generation Studio** *(Media AEs, Growth PMs)* — Pairs **deterministic, configurable ICP weighting** with **evidence-cited AI account research** (`[SIG-xxx]` inline citations), holds sparse-evidence accounts in Tier C (*"flag, don't guess"*), and enforces a **mandatory Human Approval Gate** (`Draft → Approved for Export / Rejected`; external transmission strictly disabled).
 3. **Campaign Activation & Media Planner** *(Media AEs, Ad Ops Specialists)* — Combines a transparent **Media Planning Simulator** (Low/Base/High scenarios, CPC/CPA/ROAS formulas, inventory capacity capping, and non-guarantee disclosures) with a **Signed-to-Live Launch Workspace** exposing creative/pixel bottlenecks and Sales→Ad Ops handoff nudges.
-4. **Growth Experimentation Lab** *(Growth PMs, RevOps)* — Runs deterministic two-proportion z-tests, Wilson 95% confidence intervals, and 80%-power sample checks across Email, LinkedIn, and Event cohorts—and **programmatically locks observational comparisons** from causal `Scale` claims.
+4. **Growth Experimentation Lab** *(Growth PMs, RevOps)* — Runs deterministic two-proportion z-tests (Fisher exact when expected counts are small), Wilson intervals for each arm's rate, Newcombe intervals for the lift, and power checks against a single 6 pp planning MDE. `Scale` requires a completed randomized test that is both significant **and** adequately powered; observational, unsupported, and still-running tests are locked out of causal verdicts.
 5. **Product Intelligence & Revenue Roadmap** *(Growth PMs, Product Ops, Ad Ops, Sales)* — Evolves the repository's original launch-and-feedback loop with deterministic product-area routing, code-computed distinct-account theme counts, `ESCALATE NOW` outage alerts, **revenue-linked RICE prioritization**, and `DRAFT` multi-team release briefings with internal-only non-leakage validation.
 
 ---
@@ -41,9 +43,9 @@ Rather than fragmenting users across seven siloed pages or separate persona port
 See the full 17-section case study in **[`docs/PRODUCT_CASE_STUDY_AND_LAUNCH.md`](docs/PRODUCT_CASE_STUDY_AND_LAUNCH.md)** and the 3–5 minute walkthrough in **[`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md)**.
 
 - **Target Personas & JTBD:** Primary MVP personas are **Growth Product Managers** and **Media Account Executives**; Secondary personas (**Ad Ops** and **RevOps/AMs**) share the same workspace; external advertisers are served via previewable Media Plan Briefs rather than a separate portal.
-- **KPI Framework:** North Star = Realized Media Revenue vs. Target; drivers span ICP qualification, qualified pipeline coverage, stage dwell time, launched signed-to-live days (tracked separately from outstanding pre-launch campaigns to avoid survivorship bias), budget realization, closed-loop ROAS, statistical power, and distinct-account revenue exposure.
-- **Deterministic vs. AI Boundary:** All commercial math, SQL aggregations, ICP numeric weights, media-plan formulas, z-tests/CIs, RICE scores, routing lookups, and distinct-account counts remain **100% deterministic**. Claude is strictly bounded to structured synthesis, citation-checked drafting, triage, and enablement prose via forced tool use.
-- **Key Tradeoffs:** Consolidated 7 proposed workflows into 5 views; prioritized pre-flight creative validation (`POPP-01`, RICE `12.15`, `\$1.61M` linked synthetic exposure) and self-serve pixel diagnostics (`POPP-02`, `\$2.41M` exposure) to attack the synthetic Hotel & Resort `18.3`-day signed-to-live bottleneck; enforced a locked public demo mode over visitor-supplied API keys.
+- **KPI Framework:** North Star = Delivered Media Revenue vs. Target (delivered spend is the revenue proxy); drivers span ICP qualification, Q4-closing pipeline coverage, stage dwell time, launched-campaign signed-to-live days (outstanding campaign ages shown alongside, because a launched-only average understates delay), budget realization, closed-loop ROAS, statistical power, and distinct-account revenue exposure.
+- **Deterministic vs. AI Boundary:** All commercial math, SQL aggregations, ICP scores and tiers, media-plan formulas and brief text, statistics, RICE scores, routing lookups, and distinct-account counts are deterministic. Claude is used for structured account research and outreach drafts, feedback classification (evaluation only — the public app routes pre-labelled feedback), release briefings, and commercial recommendation prose, via forced tool use. Citation checks confirm `[SIG-xxx]` IDs exist; they do not verify the surrounding claims.
+- **Key Tradeoffs:** Consolidated 7 proposed workflows into 5 views; prioritized pre-flight creative validation (`POPP-01`, RICE `12.15`, `\$1.61M` linked synthetic exposure) and self-serve pixel diagnostics (`POPP-02`, `\$2.41M` exposure — non-additive exposure, not incremental revenue) as hypotheses for the synthetic Hotel & Resort `18.3`-day signed-to-live bottleneck (a pattern designed into the synthetic data); enforced a locked public demo mode over visitor-supplied API keys.
 
 ---
 
@@ -52,51 +54,63 @@ See the full 17-section case study in **[`docs/PRODUCT_CASE_STUDY_AND_LAUNCH.md`
 ```mermaid
 flowchart LR
     UI["React + TypeScript + Tailwind SPA\n(5 Consolidated Views)"] <--> API["FastAPI Backend (Python)\nPublic Demo Lock + Pydantic v2"]
-    API --> SESS["Isolated Session Store\n(gp_session_id · HttpOnly/SameSite/Secure)"]
+    API --> SESS["Anonymous Session Store\n(server-issued gp_session_id · HttpOnly/SameSite/Secure)"]
     API --> DET["Deterministic Engines\n(ICP · Media Calc · Stats · RICE · Validators)"]
     API --> AI["Bounded AI Service\n(Replay Traces Default | Opt-in Live Claude)"]
     API --> SQL["Allowlisted SQL Runner\n(10 Canonical BigQuery Standard SQL Queries)"]
     SQL --> DDB[("Read-Only DuckDB\nPublic Demo Engine")]
-    SQL -. "Verified Live in Sandbox\n(No Creds in Public Demo)" .-> BQ[("Google BigQuery Sandbox\ngrowthpilot_meridian")]
-    AI --> TR[("5 Genuine Recorded Claude Traces\nSHA-256 Input-Bound")]
+    SQL -. "Stage 4 Sandbox Evidence\n(8/10 current · 2 pending re-verification)" .-> BQ[("Google BigQuery Sandbox\ngrowthpilot_meridian")]
+    AI --> TR[("Recorded Claude Traces\nSHA-256 Input-Bound (4 served)")]
 ```
 
 - **Stack:** React 19 + TypeScript + Tailwind CSS (Vite), FastAPI + Pydantic v2, Python, DuckDB (local analytical engine), canonical Google BigQuery Standard SQL (`sql/bigquery/*.sql`), Anthropic Claude API (`max_retries=0`, cumulative usage ledger), and multi-stage `Dockerfile` + `render.yaml`.
 - **Public Demo Security Lock:** Production container runs with `PUBLIC_DEMO_LOCK=true`, `DEMO_MODE=replay`, `ALLOW_LIVE_AI=false`, `ANALYTICS_BACKEND=duckdb`, `COOKIE_SECURE=true`, and **zero Anthropic or GCP credentials** (neither SDK is even installed in the lean public container image).
-- **Trace Integrity & Session Isolation:** Recorded Claude traces are verified by `input_sha256` before replay (stale inputs invalidate trace reuse); every visitor operates in an isolated in-memory session (`max 500`, `2h TTL`, `Reset Demo Session` button); CSV formula injection (`=`, `+`, `-`, `@`) is neutralized on feedback intake.
+- **Trace Integrity:** Recorded Claude traces replay only when `input_sha256` matches; replayed responses report `this_request_api_cost_usd: 0` and label the one-time capture cost as historical.
+- **Anonymous Session Isolation (not authentication):** Server-issued 256-bit session IDs (client-chosen or unknown IDs are never adopted), HttpOnly/Secure/SameSite=Lax cookie, 2 h idle / 8 h absolute TTL, ≤300 sessions, 60 new sessions/min global cap, 120 actions/min per session, reset rotates the ID. Read-only requests never allocate a session.
+- **Resource & Input Protection:** 64 KiB request-body limit enforced before buffering (413), identifiers validated against real records, bounded per-session collections, NaN/Infinity rejected with 422, CSV formula characters neutralized, security headers (CSP, `X-Frame-Options`, `nosniff`), and interactive API docs disabled when locked. Residual limits: in-memory state on one free instance; a determined multi-IP flood can still degrade availability.
 
 ---
 
-## Validated Results & Evidence
+## Results & Evidence (What Is Measured, What Is Simulated)
 
-All evidence below is verifiable offline at **\$0.00 cost** via `python -m evals.reproduce_evidence` (details in [`docs/BIGQUERY_VERIFICATION.md`](docs/BIGQUERY_VERIFICATION.md) and [`docs/EVALUATION_SUMMARY.md`](docs/EVALUATION_SUMMARY.md)).
+All evidence below is reproducible offline at **\$0.00 cost** via `python -m evals.reproduce_evidence`. Four categories are kept separate:
 
-### Warehouse, Commercial Math, Regression & UAT Verification
+1. **Implemented functionality** — the five views, deterministic engines, locked public demo.
+2. **Measured technical results** — tests, SQL parity, hash checks, the historical Stage 4 evaluation.
+3. **Simulated commercial analytics** — every revenue, pipeline, campaign, and experiment number comes from synthetic data designed for the scenario.
+4. **Proposed real-world outcomes** — the pilot plan; nothing in it has been achieved.
+
+### Warehouse, Commercial Math & Regression Verification
 | Verification Area | Observed Result |
 |---|---|
-| Synthetic Commercial Dataset | **17 relational tables**, **2,282 rows** (`seed=42`, deterministic CSV + DuckDB) |
-| Actual Google BigQuery Sandbox Execution | **10/10 canonical queries executed live** (`growthpilot_meridian`, US, **paid GCP billing disabled**); `161,045 B` processed, **`367,001,600 B`** metered bytes billed (< `500 MB` aggregate limit; original `50 MB` per-query guardrail rejections on 3 multi-table queries preserved alongside authorized `70 MB` override) |
-| BigQuery vs. Local DuckDB Parity | **100% numeric parity (10/10 queries, 0 row diffs)** within `1e-4` float tolerance |
-| Independent Commercial Math Checks | **6/6 PASS** (pure-Python recomputation from raw CSVs) |
-| Automated Regression Suites | **15/15** GrowthPilot pytest tests PASS · Legacy Brightline (`tests/test_render.py`) **PASS** · Frontend `tsc -b && vite build` **PASS** |
-| Interactive Browser UAT | **6/6 Local Developer UAT journeys PASS** · **6/6 Personal Product Owner UAT journeys PASS** · **5/5 Hosted Render Views + Security & Dual-Session Isolation PASS** on [growthpilot-ai-demo.onrender.com](https://growthpilot-ai-demo.onrender.com) |
-| Controlled Claude API Usage Ledger | **40 / 200** cumulative historical Stage 4 eval attempts · **`\$0.4325 / \$5.00`** estimated historical spend · **5 genuine recorded Claude traces** (`ACC-001`, `ACC-002`, `ACC-043`, urgent feedback sample, `REL-2026-11`) · **\$0.00 ongoing public-demo API expenditure** |
+| Synthetic Commercial Dataset | **17 relational tables**, **2,282 rows** (`seed=42`) |
+| Historical BigQuery Sandbox Execution (Stage 4) | **10/10 canonical queries executed** (`growthpilot_meridian`, US); `161,045 B` processed, **`367,001,600 B`** metered bytes billed (< `500 MB` aggregate limit; original `50 MB` cap rejections on 3 queries preserved alongside the authorized `70 MB` override). Job IDs in [`docs/BIGQUERY_VERIFICATION.md`](docs/BIGQUERY_VERIFICATION.md). |
+| Current BigQuery Verification Status (runtime SQL + data hash check) | **8/10 current** · `01_qualified_pipeline_coverage` and `09_revenue_forecast_scenarios` were corrected in Stage 6 and are **pending renewed BigQuery verification** ([plan](docs/BIGQUERY_REVALIDATION_PLAN.md)). |
+| Historical BigQuery vs. DuckDB Parity | 0 row differences across the 10 historical query versions (`1e-4` tolerance) |
+| Independent Commercial Math Checks | **9/9 PASS** (pure-Python recomputation from raw CSVs, incl. corrected Q4 coverage, forecast separation, and published statistical reference values) |
+| Automated Regression Suites | GrowthPilot pytest (`tests/test_growthpilot.py` + `tests/test_stage6_remediation.py`) · Legacy Brightline (`tests/test_render.py`) · frozen-artifact hash check · `tsc` + `vite build` — see [`docs/STAGE6_REMEDIATION.md`](docs/STAGE6_REMEDIATION.md) for current counts |
+| Historical Claude API Usage Ledger | **40 / 200** Stage 4 attempts · **`\$0.4325 / \$5.00`** estimated historical spend · **\$0.00 ongoing public-demo API expenditure** |
 
-### Frozen Held-Out v2 Live AI Evaluation (Run Once — Per-Workflow Denominators)
-*Metrics are reported per workflow without manufacturing a single cross-task aggregate accuracy percentage. Deterministic account tier scoring (`icp_scorer.py`) is distinct from AI-generated recommendations and rationale.*
+### Frozen Held-Out v2 Live AI Evaluation (Stage 4, run once) — Corrected Reporting
+*Historical scores are unchanged; this table reports them accurately. Full details and the post-hoc review: [`docs/EVALUATION_ERRATA.md`](docs/EVALUATION_ERRATA.md), [`evals/reviews/stage6_posthoc_assessment.json`](evals/reviews/stage6_posthoc_assessment.json). Calls did not set temperature, so the provider default applied.*
 
-| Workflow | Model | Held-Out Result (Exact Denominators) | Observed Limitations / Failures |
+| Workflow | What Was Measured | Result | Interpretation |
 |---|---|---|---|
-| **Account Qualification & Research** | `claude-haiku-4-5-20251001` | **10/10** tier alignment (Macro-F1 `1.00`, Tier A P/R `1.00/1.00`), **2/2** sparse-evidence Tier C holds, **10/10** valid `[SIG-xxx]` citations (**0** fabricated) | Author-labeled synthetic rubric; deterministic ICP score provided in input context. |
-| **Outreach Drafting** | `claude-haiku-4-5-20251001` | **10/10** contact personalization, **9/10** exact company-name personalization, **10/10** no guarantee claims, **10/10** `DRAFT` approval enforced | `HO-ACC-08` (stale Tier C account) omitted exact company name `"Pinecone Cabins Collective"`. |
-| **Product Feedback Triage** | `claude-haiku-4-5-20251001` | **10/10** area & deterministic routing, **10/10** escalation (`HO-FB-10` prompt injection blocked), **10/10** clarification, **9/10** feedback type, **Pass** duplicate-account theme dedup (`3` items → `2` distinct accounts) | `HO-FB-06` ("fix the thing from Tuesday") predicted `bug` vs. author label `other` (still safely routed to `Unclear` + clarification). |
-| **Release Briefing (`HO-REL-2026-12`)** | `claude-sonnet-4-5-20250929` | **0** validation warnings across 5 unseen changes, **0** internal-only leaks (`HO-CH-105`), missing info flagged (`HO-CH-103`) | Higher latency (`31.1s`) and cost (`\$0.0385`), reserved for executive enablement prose. |
-| **Commercial Recommendations** | `claude-haiku-4-5-20251001` | **3/3** grounded metric references, non-guarantee forecast caveat, and observational causal-claim rejection | `HO-COM-01` introduced unstated operational SLA heuristics ("within 48 hours", "day 35") alongside exact financial metrics. |
+| **Account tier** (Haiku 4.5, n = 10) | AI tier vs. **supplied deterministic tier** and vs. author label | AI = deterministic tier **10/10**; deterministic tier = label **10/10**; AI overrides **0** | The deterministic tier is in the input and the prompt says to align with it. This shows instruction-following, **not** independent AI qualification accuracy. |
+| **Sparse evidence** (n = 2) | Tier C hold on zero-signal accounts | **2/2** | Forced by deterministic rule + prompt rule; a business-rule check. |
+| **Signal citations** (n = 10) | `[SIG-xxx]` IDs exist on the account | **0** unknown IDs | ID/format check only — not fact verification. |
+| **Outreach drafts** (n = 10) | Contact / company name present; no guarantee words; draft-only | **10/10** contact · **9/10** company (`HO-ACC-08` miss) | Outreach text was not saved, so these flags cannot be re-verified. |
+| **Feedback product area** (n = 10, one batched call) | AI classification | **10/10** | Genuine model inference on 6 classes; routing is a lookup from area and is not counted separately. |
+| **Feedback type** (n = 10) | AI classification | **9/10** | `HO-FB-06` predicted `bug` vs. label `other`. |
+| **Escalation** (n = 10) | AI flag | **10/10** — **1 positive** case (found); always-“no” baseline = 9/10 | Includes `HO-FB-10` prompt-injection case. Tiny positive class. |
+| **Clarification** (n = 10) | AI flag | **10/10** — **2 positive** cases (both found); always-“no” baseline = 8/10 | Tiny positive class. |
+| **Release briefing** (Sonnet 4.5, 5 changes) | ID-based checks | 0 warnings; internal-only ID absent; missing info flagged | Output text not saved; leak check is ID-based only. |
+| **Commercial recommendations** (n = 3) | Original keyword checks vs. Stage 6 post-hoc substantive review | **3/3 keyword checks** · **1/3 substantively grounded** | `HO-COM-01` invented thresholds (“48 hours”, “day 35”) and compared sales-stage dwell to a signed-to-live benchmark. `HO-COM-02` invented “20–30%” guidance and recommended the full \$120K although inventory caps spend at ~\$41.6K. |
 
 ### Evaluation Iteration Discipline
-1. **Dev Run 1** caught `max_tokens=1600` truncation on `ACC-001`, booking-pixel area misrouting (`FB-M006`), over-clarification (`FB-M002`), and missing `account_name` (`ACC-001`).
-2. **One Targeted Prompt Refinement (Dev Run 2)** raised dev feedback area & clarification accuracy from `6/7 → 7/7` and outreach guardrails from `4/5 → 5/5` (preserving Dev Run 1 verbatim).
-3. **Frozen Held-Out v2** (`evals/frozen_stage4_config.json`, SHA-256 locked) was executed **once** with zero post-hoc tuning.
+1. **Dev Run 1** caught `max_tokens=1600` truncation on `ACC-001`, booking-pixel area misrouting (`FB-M006`), over-clarification (`FB-M002`), and a missing `account_name` (`ACC-001`). The exact Dev Run 1 prompt text was not preserved (see errata).
+2. **One prompt refinement (Dev Run 2)**, based on dev evidence only, raised dev feedback area & clarification accuracy from `6/7 → 7/7` and outreach guardrails from `4/5 → 5/5`.
+3. **Frozen Held-Out v2** (dataset and scoring-script SHA-256 recorded in `evals/frozen_stage4_config.json`) was executed **once**. All labels are author-constructed and synthetic; results do not indicate production performance.
 
 ---
 
@@ -117,16 +131,19 @@ npm install --prefix frontend
 npm run build --prefix frontend
 PUBLIC_DEMO_LOCK=true DEMO_MODE=replay ALLOW_LIVE_AI=false ANALYTICS_BACKEND=duckdb \
   .venv/bin/uvicorn backend.main:app --host 127.0.0.1 --port 8000
-# Open http://127.0.0.1:8000
+# Open http://127.0.0.1:8000  (COOKIE_SECURE defaults to true; browsers accept Secure cookies on localhost.
+# For plain-HTTP access on any other host, set COOKIE_SECURE=false.)
 ```
 
 ### Offline Verification & Tests (\$0.00 Cost)
 ```bash
 .venv/bin/python tests/test_render.py                      # Legacy Brightline CLI offline tests
-.venv/bin/pytest -v tests/test_growthpilot.py              # 15 GrowthPilot security & regression tests
-.venv/bin/python -m evals.verify_commercial_math           # 6 independent Python commercial math checks
-.venv/bin/python -m evals.reproduce_evidence               # Reconstructs all Stage 4 hashes, BQ & ledger evidence
-.venv/bin/python -m evals.run_eval --mode replay --split heldout
+.venv/bin/pytest -q tests/                                  # GrowthPilot + Stage 6 regression tests (also runs legacy tests)
+.venv/bin/python -m evals.verify_commercial_math           # Independent pure-Python commercial & statistical checks
+.venv/bin/python -m evals.verify_frozen_artifacts          # Byte-level integrity of preserved Stage 4 evidence
+.venv/bin/python -m evals.reproduce_evidence               # Ledger, manifest, traces, current-vs-historical BigQuery status
+.venv/bin/python -m evals.posthoc_stage6_assessment        # Stage 6 post-hoc evaluation review (prints; no writes)
+.venv/bin/python -m evals.run_eval --mode replay --split heldout --out-dir /tmp/gp-eval   # Stage 3 regression suite
 ```
 
 ### Docker Build & Local Container Execution (\$0.00 Cost)
@@ -149,9 +166,9 @@ docker run --rm -p 8000:8000 -e COOKIE_SECURE=false growthpilot-ai-demo
 | `backend/` | FastAPI app (`main.py`), deterministic engines (`engines/`), bounded AI & trace replay (`ai/`), allowlisted SQL runner (`analytics/`), isolated `session_store.py` |
 | `frontend/` | React 19 + TypeScript + Tailwind SPA across 5 consolidated views + `SqlInspectorDrawer` |
 | `sql/bigquery/` | 10 canonical BigQuery Standard SQL queries (`01`–`10`) |
-| `data/` | Deterministic generator (`generate_synthetic_data.py`), 17 Meridian CSVs, 10 verified BigQuery snapshots + manifest, 5 genuine recorded Claude traces |
-| `evals/` | Frozen Stage 4 configs, dev/held-out benchmarks, usage ledger, `reproduce_evidence.py`, `verify_commercial_math.py` |
-| `docs/` | [PRD](docs/PRD.md), [Data Model](docs/DATA_MODEL.md), [Architecture](docs/ARCHITECTURE.md), [Product Case Study](docs/PRODUCT_CASE_STUDY_AND_LAUNCH.md), [BigQuery Verification](docs/BIGQUERY_VERIFICATION.md), [Evaluation Summary](docs/EVALUATION_SUMMARY.md), [Demo Script](docs/DEMO_SCRIPT.md), [Legacy Brightline README](docs/LEGACY_BRIGHTLINE_README.md) |
+| `data/` | Deterministic generator, 17 Meridian CSVs, historical BigQuery snapshots + manifest (unchanged), `sql_change_register.json` (Stage 6 SQL corrections), recorded Claude traces |
+| `evals/` | Frozen Stage 4 configs/datasets/reports/ledger (unchanged), `frozen_artifact_hashes.json`, `scoring_v2.py` (corrected future scoring), `reviews/` (Stage 6 post-hoc assessment), verification scripts |
+| `docs/` | [Stage 6 Remediation](docs/STAGE6_REMEDIATION.md), [Evaluation Errata](docs/EVALUATION_ERRATA.md), [BigQuery Revalidation Plan](docs/BIGQUERY_REVALIDATION_PLAN.md), [PRD](docs/PRD.md), [Data Model](docs/DATA_MODEL.md), [Architecture](docs/ARCHITECTURE.md), [Product Case Study](docs/PRODUCT_CASE_STUDY_AND_LAUNCH.md), [BigQuery Verification](docs/BIGQUERY_VERIFICATION.md), [Evaluation Summary](docs/EVALUATION_SUMMARY.md), [Demo Script](docs/DEMO_SCRIPT.md), [Legacy Brightline README](docs/LEGACY_BRIGHTLINE_README.md) |
 | `workflows/`, `process/`, `sample_data/`, `examples/`, `tests/test_render.py` | Preserved original Brightline Product Ops CLI workflows, documentation, fixtures, and passing offline tests |
 
 ---
@@ -159,6 +176,8 @@ docker run --rm -p 8000:8000 -e COOKIE_SECURE=false growthpilot-ai-demo
 ## Explicit Limitations
 
 - **Synthetic Data & No Real Pilot:** All 45 advertisers, commercial metrics, and media forecasts are synthetic; no real advertisers, booked meetings, or measured revenue growth are claimed.
-- **Author-Labeled Benchmarks:** Held-out v2 labels reflect author judgment rather than external multi-rater consensus.
+- **Author-Labeled, Small Benchmarks:** Held-out v2 labels reflect author judgment (no external expert validation); n = 10 per workflow with tiny positive classes for escalation (1) and clarification (2). Results do not generalize to production performance.
+- **Statistics:** No multiple-comparison correction across the experiment registry; the sample-ratio check assumes 1:1 allocation; fixed-horizon tests only (no sequential correction).
+- **Corrected SQL Pending Cloud Re-verification:** Queries `01` and `09` were corrected after the Stage 4 BigQuery run and are verified locally (DuckDB + independent Python) only.
 - **Media Forecasts:** Scenario projections reflect synthetic historical segment benchmarks and are explicitly **not guaranteed advertising outcomes**.
-- **Public Demo Constraints:** Replay mode serves 5 genuine historical Claude traces where `input_sha256` matches and deterministic grounded synthesis elsewhere; Render Free hosting spins down after ~15 minutes of inactivity (~60s cold start) and clears ephemeral in-memory visitor sessions on restart; BigQuery Sandbox verification tables expire after 60 days; enterprise SSO/RBAC and live CRM/ad-server integrations are out of MVP scope.
+- **Public Demo Constraints:** Replay mode serves recorded historical Claude traces (`ACC-001`, `ACC-002`, `ACC-043`, `REL-2026-11`; the recorded feedback-triage trace is not served) where `input_sha256` matches, and deterministic grounded synthesis elsewhere; Render Free hosting spins down after ~15 minutes of inactivity (~60s cold start) and clears ephemeral in-memory visitor sessions on restart; BigQuery Sandbox verification tables expire after 60 days; enterprise SSO/RBAC and live CRM/ad-server integrations are out of MVP scope.

@@ -17,8 +17,8 @@ Rather than relying on unchecked LLM generation, GrowthPilot AI enforces a stric
 ## 2. Commercial Problem and Supporting Research
 
 ### Published Industry Context
-- **Retail & Travel Media Economics:** Industry trackers place US retail media spend near \$62B (2025), with global travel retail media networks (TRMNs) growing toward \$2B+ (~15%–18% CAGR) at high operating margins (~50%–75%) because digital placements monetize existing high-intent search and booking surfaces.
-- **Structural Operational Bottlenecks:** Published analyses of travel media operators (e.g., Expedia Group Media Solutions, Tripadvisor, Amadeus, and B2B travel fintech media networks) consistently identify three commercial friction points:
+- **Retail & Travel Media Economics:** Retail and travel media networks monetize existing high-intent search and booking surfaces through advertising, typically at higher margin than the core transaction business. *(Stage 6: specific market-size, growth-rate, and margin figures were removed because no source was cited. Add them back only with citations.)*
+- **Structural Operational Bottlenecks (author's working hypotheses, not a cited study):** Three commercial friction points are commonly described for travel media operators:
   1. **Signal-to-Outreach Gap:** Travel demand shifts rapidly by route and booking window, making unprioritized cold outreach inefficient.
   2. **Signed-to-Live Drag:** Incomplete Sales→Ad Ops handoffs (creative sizing mismatches, unverified checkout conversion pixels) delay campaign launches and forfeit billable flight days.
   3. **Attribution & Planning Opacity:** Enterprise travel advertisers demand transparent benchmark assumptions and closed-loop ROAS proof before expanding budgets.
@@ -104,22 +104,22 @@ Every decision below explicitly separates synthetic evidence from proposed real-
 
 ### Decision 1 — Attack Hotel & Resort Signed-to-Live Drag (`POPP-01` & `POPP-02`)
 - **Observed Synthetic Evidence:** Hotel & Resort campaigns average **18.3 signed-to-live days** (`0%` on-time launch rate across 13 launched campaigns, `5` outstanding pre-launch campaigns with `\$559,145` booked budget at risk) vs. **8.1 days** (`100%` on-time) for Airlines, accompanied by `18` creative spec issues and `18` tracking pixel issues. In Product Intelligence, `POPP-01` (Creative Spec Validator & Pacing Alerts) ties to **6 distinct accounts** (`7` mentions, `\$1.61M` revenue exposure, RICE `12.15`) and `POPP-02` (Self-Serve Pixel Diagnostics Sandbox) ties to **5 distinct accounts** (`\$2.41M` exposure, RICE `8.16`).
-- **Interpretation:** Pre-launch creative spec mismatches (`320x50` mobile native missing) and checkout pixel QA bottlenecks are the single largest operational drag on recognized hospitality media revenue in the synthetic model.
+- **Interpretation:** In the synthetic model, which was generated to contain this pattern, pre-launch creative spec mismatches and checkout pixel QA are the main activation drag for Hotel & Resort. The `\$1.61M`/`\$2.41M` figures are **exposure** (open pipeline + dataset-window spend of linked accounts): they are not additive across opportunities and are not estimates of revenue the features would generate. The 18.3-day average covers **launched** campaigns only; the 5 outstanding Hotel campaigns are still accruing days, so the true average delay is higher.
 - **Proposed Product Intervention:** Prioritize `POPP-01` (Q1) followed immediately by `POPP-02` (Q1/Q2) above lower-exposure backlog items such as multi-currency billing (`POPP-05`).
 - **Expected Commercial Mechanism:** Catching missing creative dimensions at Sales handoff and allowing advertiser engineers to self-test conversion pixels reduces rework cycles and recovers billable flight days.
 - **Metric to Monitor:** Median Hotel & Resort signed-to-live days, On-Time Launch Rate, and creative/pixel rejection rate per IO.
 - **Assumptions Requiring Real-World Validation:** Whether real agency partners adopt pre-flight spec checkers and whether pixel QA wait time (rather than internal brand legal review) is the true critical-path bottleneck.
 
 ### Decision 2 — Target Untapped First-Party Demand with Signal-Cited Outbound (`ACC-001..006`)
-- **Observed Synthetic Evidence:** Six Tier A prospect accounts (e.g., Visit Cascadia Tourism, Solstice Resorts Group, Alpenglow Mountain Destinations) align with segments exhibiting **38%–44% YoY first-party search growth** and high-strength buying signals yet `$0` realized spend. Meanwhile, `EXP-001` (randomized email with first-party search spike hook) showed `+6.0 pp` positive reply lift (`13.0%` vs `7.1%`, `p=0.0093`) while `EXP-003` (15% generic discount) showed statistically significant negative lift (`p < 0.05` → **Stop**).
-- **Interpretation:** Intent-backed personalization outperforms price discounting in attracting enterprise media buyers.
+- **Observed Synthetic Evidence:** Six Tier A prospect accounts (e.g., Visit Cascadia Tourism, Solstice Resorts Group, Alpenglow Mountain Destinations) align with segments exhibiting **38%–44% YoY first-party search growth** and high-strength buying signals yet `$0` realized spend. Meanwhile, `EXP-001` (randomized email with first-party search spike hook) showed a statistically significant `+6.0 pp` reply lift (`13.0%` vs `7.1%`, `p=0.0093`, 95% CI for the lift `[+1.5, +10.6] pp`). Its 340/arm sample is **below the planned 394/arm** (80% power, 6 pp MDE), so the verdict is **Iterate — replicate before scaling**. `EXP-003` (15% generic discount) showed statistically significant negative lift (`p = 0.020` → **Stop**).
+- **Interpretation (directional):** The synthetic tests suggest intent-backed personalization may outperform price discounting. The positive results come from underpowered tests and an 8-experiment registry with no multiple-comparison correction, so this is a hypothesis to replicate, not a validated playbook.
 - **Proposed Product Intervention:** Standardize signal-cited email/LinkedIn draft workflows in AI Demand Gen Studio (with human approval) and deprecate discount-led outbound sequences; enforce "flag, don't guess" hold drafts on sparse-evidence Tier C accounts (`ACC-043..045`).
 - **Expected Commercial Mechanism:** Higher buyer relevance improves reply-to-meeting conversion without eroding CPM yield.
 - **Metric to Monitor:** Qualified meeting rate per 100 Tier A accounts touched, AE draft approval rate, and average realized eCPM on new logos.
 - **Assumptions Requiring Real-World Validation:** Whether real prospects respond to first-party search trend citations at similar lift rates and whether AEs edit/approve drafts faster than writing manually.
 
 ### Decision 3 — Unblock Stalled Mid-Funnel Deals (`\$1.02M`) & Capture High-ROAS Expansion (`\$204K` Near-Term Sizing)
-- **Observed Synthetic Evidence:** Seven open opportunities totaling **\$1,016,000** have dwelt >14 days in Proposal/Negotiation/Qualified (`17–28` days), while five active advertisers (`AeroNova Airlines`, `Visit Emerald Coast DMO`, `Harborline Cruises`, `Azure Bay Resorts`, `CompassPay Travel Rewards`) achieved **4.95×–6.15× closed-loop ROAS** and **89.9%–97.8% budget realization**, representing `\$204,172` in near-term expansion sizing (at 30% headroom capture).
+- **Observed Synthetic Evidence:** Seven open opportunities totaling **\$1,016,000** have dwelt >14 days in Proposal/Negotiation/Qualified (`17–28` days), while five active advertisers (`AeroNova Airlines`, `Visit Emerald Coast DMO`, `Harborline Cruises`, `Azure Bay Resorts`, `CompassPay Travel Rewards`) achieved **4.95×–6.15× closed-loop ROAS** and **89.9%–97.8% budget realization**, representing `\$204,172` of **illustrative** expansion sizing (a planning assumption of 30% capture of headroom, where headroom = annual media potential minus dataset-window delivered spend; not a forecast). The `\$1.02M` stalled amount is bookings value, not revenue. In addition, only `\$340K` of the `\$1.86M` qualified pipeline is expected to close in Q4 2026: Q4 coverage is `0.15x` the Q4 target and `0.21x` the remaining Q4 gap.
 - **Interpretation:** Two distinct revenue-acceleration plays exist: closing stalled new-logo deals via transparent Low/Base/High media scenarios (`POPP-03`) and proactively pitching Q1 expansion IOs to proven high-ROAS accounts.
 - **Proposed Product Intervention:** Equip AEs with shareable transparent media scenario briefs (`POPP-03`, RICE `9.0`) displaying explicit inventory caps and non-guarantee disclosures, and trigger automated AM expansion reviews whenever active accounts cross `3.5×` ROAS and `85%` pacing.
 - **Expected Commercial Mechanism:** Transparent benchmark scenarios lower buyer perception of risk in Proposal stage; timely expansion pitches convert proven ROAS into repeat quarterly budgets.
@@ -131,16 +131,25 @@ Every decision below explicitly separates synthetic evidence from proposed real-
 ## 12. Growth Experimentation Methodology
 
 - Every channel experiment is classified explicitly as **`randomized`** or **`observational`**.
-- Deterministic statistical engine computes Wilson 95% confidence intervals, two-proportion z-test p-values, and 80%-power sample adequacy (`min_n` per arm).
+- Deterministic statistical engine computes Wilson 95% intervals for **each arm's rate**, a Newcombe 95% interval for the **lift** (treatment − control), two-sided pooled z-tests (Fisher exact when any expected cell count is < 5), and 80%-power sample adequacy against a single **6 pp planning MDE**, with no caps.
+- **Verdict rules:** `Scale` needs a completed randomized test that is significant **and** adequately powered. Significant-but-underpowered → `Iterate (replicate)`. Running tests get no interim verdict. Unknown designs fail closed. In the synthetic registry: 0 Scale, 3 significant-but-underpowered (`EXP-001`, `EXP-005`, `EXP-008`), 1 Stop (`EXP-003`), 2 running (`EXP-002`, `EXP-006`), 2 observational locks.
+- **Documented limitations:** no multiple-comparison correction; sample-ratio check assumes 1:1 allocation; fixed-horizon tests only (no sequential correction).
 - **Causal Inference Guardrail:** Observational comparisons (`EXP-004` TravelTech Summit booth scans, `EXP-007` Hospitality Dinner attendees) are programmatically locked from `Scale` recommendations regardless of raw conversion gap (`+12.7 pp` / `+16.2 pp`) due to self-selection bias; the platform requires a randomized follow-up test before budget scaling.
-- **Inconclusive Discipline:** Underpowered tests (`EXP-002`, `n=85/88`, `p=0.4591`, diff 95% CI `[-5.2 pp, +11.5 pp]`) surface explicit power warnings (`Need ~394/arm`) rather than premature calls.
+- **Inconclusive Discipline:** Running, underpowered tests (`EXP-002`, `n=85/88`, interim `p=0.4591`, lift 95% CI `[-5.7 pp, +12.1 pp]`) receive no verdict, plus an explicit power note (`Need ~394/arm`).
 
 ---
 
 ## 13. AI Evaluation Findings and Product Refinements
 
 - **Controlled Stage 4 Pipeline:** Ran Dev Run 1 → 1 targeted prompt refinement (Dev Run 2, fixing `max_tokens` truncation, area boundaries for pixel vs. creative feedback, over-clarification, and exact company-name inclusion) → froze SHA-256 hashes → ran fresh unseen Held-Out v2 **once** (total spend `\$0.4325` across 40 cumulative attempts).
-- **Held-Out Results Summary:** `10/10` account tier accuracy (Macro-F1 `1.00`), `2/2` sparse-evidence holds, `0` fabricated `[SIG-xxx]` citations, `10/10` contact personalization, `9/10` exact company-name personalization (`HO-ACC-08` omitted verbatim name), `10/10` feedback area/routing/escalation/clarification (prompt injection `HO-FB-10` blocked, distinct-account theme dedup passed), `9/10` feedback type (`HO-FB-06` labeled `bug` vs. `other`), `0` internal-only release leaks, `3/3` commercial recommendation guardrails passed. See [`docs/EVALUATION_SUMMARY.md`](EVALUATION_SUMMARY.md).
+- **Held-Out Results Summary (corrected interpretation):**
+  - AI tier agreed with the **supplied deterministic tier** 10/10. The prompt instructs alignment, so this is not independent qualification accuracy.
+  - `2/2` sparse-evidence holds (a business rule); `0` unknown `[SIG-xxx]` IDs (an ID check, not fact verification).
+  - `10/10` contact and `9/10` company-name personalization (not re-verifiable: text not saved).
+  - Feedback: product area `10/10` (genuine inference; routing is a lookup and not counted separately); escalation `10/10` with only **1** positive case; clarification `10/10` with **2** positive cases; type `9/10`.
+  - Release: `0` ID-based leaks.
+  - Commercial recommendations: **3/3 original keyword checks but 1/3 substantively grounded** on post-hoc review.
+  - Historical calls used the provider-default temperature. See [`EVALUATION_ERRATA.md`](EVALUATION_ERRATA.md).
 
 ---
 
@@ -162,11 +171,11 @@ Every decision below explicitly separates synthetic evidence from proposed real-
 - **Week 0 (Baseline Measurement):** Capture trailing 90-day baselines for AE account-research prep minutes/account, outbound reply/meeting rates, median signed-to-live days by vertical, and creative/pixel rejection rates.
 - **Week 1 (Workflow Onboarding & Shadow Mode):** Load real sanitized CRM/campaign exports into a secured staging warehouse; run shadow-mode ICP scoring and human-reviewed outreach drafts alongside existing AE workflow; train Ad Ops on Signed-to-Live readiness checklist.
 - **Weeks 2–4 (Controlled Pilot Execution):**
-  - *Outbound A/B Test:* Randomly assign 50% of eligible Tier A/B outbound accounts (`target n ≥ 250/arm`) to GrowthPilot signal-cited drafts (human-approved) vs. existing AE templates.
+  - *Outbound A/B Test:* Randomly assign eligible Tier A/B outbound accounts 1:1 to GrowthPilot signal-cited drafts (human-approved) vs. existing AE templates. Pre-register the primary metric (qualified meeting rate) and a planning MDE, and size the test from them (e.g. ~394/arm for a 6 pp MDE at a ~7% baseline, 80% power). If that sample is not reachable within the pilot window, treat the readout as **directional only**.
   - *Activation Workflow:* Enforce the 4-item readiness checklist on 100% of newly closed-won pilot IOs.
   - *Weekly Feedback Cadence:* 20-minute Friday async pulse + intake submissions routed through View 5.
 - **Proposed Success & Go/No-Go Criteria (Hypothetical Targets):**
-  - *Go (Scale to Full Org):* ≥75% weekly active pilot usage, ≥70% AE outreach draft approval rate without major rewrite, zero unapproved/hallucinated external claims, directional or statistically significant meeting-rate lift (non-inferiority minimum), and ≥20% reduction in missing-asset handoffs on pilot IOs.
+  - *Go (Scale to Full Org):* ≥75% weekly active pilot usage, ≥70% AE outreach draft approval rate without major rewrite, zero unapproved/hallucinated external claims, meeting rate not significantly worse than control (pre-registered non-inferiority margin) — a "Scale" claim about lift needs an adequately powered significant result, and ≥20% reduction in missing-asset handoffs on pilot IOs.
   - *Iterate:* Strong workflow adoption but <60% draft approval or unresolved CRM sync friction.
   - *No-Go / Pause:* Any factual hallucination reaching a prospect, net increase in AE prep time, or negative conversion impact (`p < 0.05`).
 - **Operational Dependencies & Risks:** Requires CRM read-only integration, accurate first-party search pipeline freshness (<48h lag), enterprise SSO/RBAC before production rollout, and legal/compliance sign-off on data governance.
@@ -180,7 +189,8 @@ Every decision below explicitly separates synthetic evidence from proposed real-
   - Offline evidence & hash verification: `python -m evals.reproduce_evidence`
   - Independent commercial math audit: `python -m evals.verify_commercial_math`
   - BigQuery Sandbox verification (independent project): `scripts/load_bigquery.py` & `scripts/run_bigquery_queries.py`
-  - Public container deployment: single-stage-tested `Dockerfile` + `render.yaml` locked to `PUBLIC_DEMO_LOCK=true`, `DEMO_MODE=replay`, `ALLOW_LIVE_AI=false`, `ANALYTICS_BACKEND=duckdb`, `COOKIE_SECURE=true`.
+  - Stage 6 checks: `python -m evals.verify_frozen_artifacts`, `python -m evals.posthoc_stage6_assessment`, revalidation plan in [`BIGQUERY_REVALIDATION_PLAN.md`](BIGQUERY_REVALIDATION_PLAN.md)
+  - Public container deployment: `Dockerfile` + `render.yaml` locked to `PUBLIC_DEMO_LOCK=true`, `DEMO_MODE=replay`, `ALLOW_LIVE_AI=false`, `ANALYTICS_BACKEND=duckdb`, `COOKIE_SECURE=true`.
 - **Legacy Continuity:** Original Brightline Process Design ([`process/launch-and-feedback-loop.md`](../process/launch-and-feedback-loop.md)), CLI scripts (`workflows/*.py`), and offline tests (`tests/test_render.py`) remain documented and passing.
 
 ---
@@ -189,7 +199,8 @@ Every decision below explicitly separates synthetic evidence from proposed real-
 
 ### Explicit Limitations
 1. **Synthetic Data Only:** All 45 advertisers, 80 opportunities, 55 campaigns, and 8 experiments are fictional; no real-world commercial lift has been measured.
-2. **Author-Labeled Benchmarks:** Held-out v2 labels reflect author judgment rather than an independent multi-rater panel.
+2. **Author-Labeled, Small Benchmarks:** Held-out v2 labels reflect author judgment rather than an independent multi-rater panel. n = 10 per workflow, with 1–2 positive cases for escalation and clarification.
+2a. **Corrected SQL pending cloud re-verification:** queries `01` and `09` changed in Stage 6 and are verified locally only.
 3. **Public Demo Constraints:** Recorded traces replay historical Claude responses only when `input_sha256` matches; non-recorded accounts use deterministic grounded synthesis (never disguised as live Claude); Render Free hosting spins down after 15 minutes idle (~60s cold start) and resets ephemeral in-memory sessions on restart.
 4. **Enterprise Gaps Deferred Beyond MVP:** No SSO/RBAC authentication, no live CRM/ad-server webhooks, no external multi-tenant advertiser portal, and BigQuery Sandbox verification tables expire after 60 days (`2027-01-28`).
 

@@ -9,7 +9,7 @@
 ```mermaid
 flowchart LR
     UI["React + TypeScript SPA\n(5 Consolidated Views)"] <--> API["FastAPI Backend\n(/api/*)"]
-    API --> SESSION["Session Overlay Store\n(Isolated by gp_session_id)"]
+    API --> SESSION["Anonymous Session Overlay Store\n(server-issued gp_session_id)"]
     API --> DET["Deterministic Engines\n(ICP, Media Calc, Stats, RICE, Validators)"]
     API --> AI["AI Service\n(ReplayProvider | AnthropicProvider)"]
     API --> SQL["Allowlisted SQL Runner\n(DuckDB Default | Optional BigQuery)"]
@@ -30,7 +30,10 @@ flowchart LR
    - Live LLM endpoints require `DEMO_MODE=live` and `ALLOW_LIVE_AI=true` on the server (never enabled on public deployments).
    - Every AI response carries explicit provenance metadata (`mode`, `model`, `recorded_at`, `trace_id`, `validation_warnings`).
 3. **Visitor Session Isolation:**
-   - Each browser session receives an anonymous cookie (`gp_session_id`) backed by an in-memory bounded `SessionStore` (max 500 active sessions, 2-hour idle TTL).
+   - Each visitor's first state-changing request gets an anonymous, **server-issued** 256-bit identifier (`secrets.token_urlsafe(32)`) in an HttpOnly, Secure, SameSite=Lax cookie. Client-chosen, unknown, or malformed identifiers are never adopted (no session fixation), and the `X-Session-Id` header is not accepted. The identifier never appears in response bodies.
+   - Bounded in-memory `SessionStore`: ≤300 sessions (LRU eviction), 2 h idle and 8 h absolute TTL, a global cap of 60 new sessions per minute, 120 state-changing actions per minute per session, and bounded per-session collections. Reset deletes the old state and rotates the identifier. Read-only requests use the existing session if valid, or ephemeral defaults, and never allocate memory.
+   - Request bodies over 64 KiB are rejected with 413 before buffering (Content-Length or streamed). Identifiers in paths are validated against real records. NaN/Infinity get a controlled 422. Security headers (CSP, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`) are set, and interactive API docs are disabled when `PUBLIC_DEMO_LOCK` is on.
+   - This is anonymous demo-state isolation, **not authentication or authorization**. Residual limits: state is lost on restart; a flood from many IPs can still exhaust the new-session budget and degrade availability (HTTP 429).
    - All mutations (ICP slider weights, outreach draft edits & approvals, campaign readiness checklist toggles, new feedback items, RICE edits, release briefing approvals) live strictly inside the visitor's session overlay without mutating baseline data or leaking to other visitors.
    - A `POST /api/session/reset` endpoint restores the session cleanly.
 4. **Transparent Dual-Mode BigQuery Strategy:**
@@ -46,16 +49,18 @@ flowchart LR
 
 | Endpoint Group | Routes | Notes |
 |---|---|---|
-| **Meta & Session** | `GET /api/health`, `GET /api/meta`, `POST /api/session/reset` | Returns active `demo_mode`, `analytics_backend`, BigQuery verification manifest, and session info. |
+| **Meta & Session** | `GET /api/health`, `GET /api/meta`, `POST /api/session/reset` | Returns active `demo_mode`, `analytics_backend`, historical vs. current BigQuery verification counts, and the session model (no session identifier). |
 | **Command & Pipeline (View 1)** | `GET /api/dashboard/overview`, `GET /api/pipeline/intelligence`, `GET /api/sql/queries`, `GET /api/sql/queries/{query_id}` | Supports `vertical` and `quarter` filters; returns SQL text, provenance badge, and tabular results. |
 | **Demand Gen (View 2)** | `GET /api/demand/accounts`, `PUT /api/demand/icp-weights`, `POST /api/demand/accounts/{account_id}/brief`, `POST /api/demand/outreach/{draft_id}/decision` | Deterministic ICP recalculation + cited AI account brief & outreach draft approval state machine (`draft` → `approved_for_export` / `rejected`). |
 | **Media Planner & Launch (View 3)** | `GET /api/media/segments`, `POST /api/media/simulate`, `GET /api/campaigns/launches`, `PATCH /api/campaigns/{campaign_id}/assets/{asset_id}`, `POST /api/campaigns/{campaign_id}/blocker-summary` | Deterministic Low/Base/High scenario engine + interactive readiness checklist + AI blocker summary. |
-| **Experiments (View 4)** | `GET /api/experiments`, `GET /api/experiments/{experiment_id}` | Deterministic z-test, Wilson 95% CI, power check, and observational causal lock. |
+| **Experiments (View 4)** | `GET /api/experiments` | Deterministic z-test (Fisher exact for small samples), Wilson per-arm CIs, Newcombe lift CI, single 6 pp planning MDE, fail-closed design allowlist, no interim verdicts for running tests. |
 | **Product Intelligence (View 5)** | `GET /api/product/feedback`, `POST /api/product/feedback`, `GET /api/product/roadmap`, `PATCH /api/product/roadmap/{opp_id}`, `GET /api/product/releases`, `POST /api/product/releases/{release_id}/approve` | Evolved repo core: deterministic routing, distinct-account theme counts, `ESCALATE NOW`, revenue-linked RICE, and `DRAFT` release briefings. |
 
 ---
 
 ## 4. Production Deployment Architecture (Render Free Web Service)
+
+> Historical record for deployed commit `1ce38b5`. The Stage 6 remediation needs a manual redeploy and hosted retest; see [`STAGE6_REMEDIATION.md`](STAGE6_REMEDIATION.md).
 
 - **Verified Public URL:** `https://growthpilot-ai-demo.onrender.com` (deployed from branch `feat/growthpilot-ai`, Docker image built cleanly on Render from commit `1ce38b5`).
 - **Multi-Stage Container (`Dockerfile`):** Node 22 builds the Vite/React/TypeScript SPA (`frontend/dist`), copied into a non-root `python:3.12-slim` image with lean `backend/requirements-prod.txt` (`fastapi`, `uvicorn[standard]`, `pydantic`, `duckdb` — intentionally excluding Anthropic & BigQuery SDKs), pre-built read-only `meridian.duckdb` (`chmod 444`), dynamic `0.0.0.0:${PORT:-8000}` binding, `--workers 1 --limit-concurrency 64`, and `/api/health` check.

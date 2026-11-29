@@ -2,7 +2,8 @@
 
 > **Dataset:** `growthpilot_meridian` (US) · **Tables Loaded:** 17 relational tables (`2,282` synthetic Meridian Travel Media rows)  
 > **Billing Status:** Google Cloud paid billing **disabled** (`Cloud Billing API` returned HTTP `403`, Sandbox 60-day auto-expiration active)  
-> **Execution Summary:** **10/10** canonical BigQuery Standard SQL queries executed live with **100% row-by-row numeric parity** against local DuckDB (`161,045 B` processed, `367,001,600 B` metered billed < `500 MB` aggregate limit).
+> **Execution Summary (historical, Stage 4):** **10/10** canonical BigQuery Standard SQL queries executed with 0 row differences against local DuckDB (`161,045 B` processed, `367,001,600 B` metered billed < `500 MB` aggregate limit).  
+> **Current Status (Stage 6):** Queries `01_qualified_pipeline_coverage` and `09_revenue_forecast_scenarios` were **corrected after** this verification (see [`data/sql_change_register.json`](../data/sql_change_register.json)). The evidence below applies only to their **superseded** SQL versions; the corrected versions are verified locally (DuckDB + independent Python) and are **pending renewed BigQuery verification** ([plan](BIGQUERY_REVALIDATION_PLAN.md)). At runtime the app re-checks every query's SQL and input-data hashes against this manifest before showing a "verified" badge. The billing statement below reflects Stage 4 observations; this repository cannot prove it independently.
 
 ---
 

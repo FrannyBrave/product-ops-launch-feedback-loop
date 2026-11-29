@@ -41,8 +41,8 @@ To ensure SQL queries, dashboards, and AI recommendations surface genuine, verif
 3. **High-ROAS Advertiser Expansion Pool:**
    - Five active advertisers consistently achieve >4.0× closed-loop ROAS and ≥92% budget realization, creating a clear, quantifiable Q1 upsell/expansion queue.
 4. **Statistical Rigor & Causal Nuance in Growth Experiments:**
-   - `EXP-001` (Randomized Email — First-Party Search Signal Hook): Statistically significant positive lift (`p < 0.05`, adequate sample → **Scale**).
-   - `EXP-002` (Randomized LinkedIn — Video vs. Benchmark Card): Underpowered / CI crosses zero (`p > 0.05` → **Iterate**).
+   - `EXP-001` (Randomized Email — First-Party Search Signal Hook): statistically significant positive lift (`p = 0.0093`), but 340/arm is below the planned 394/arm (80% power, 6 pp MDE) → **Iterate (Significant but Underpowered — Replicate)**. *(Stage 6: previously mislabelled "adequate sample → Scale" because of an artificial 200/arm cap.)*
+   - `EXP-002` (Randomized LinkedIn — Video vs. Benchmark Card): status **Running** → no interim verdict (**Monitor**); interim lift not significant (`p = 0.459`).
    - `EXP-003` (Randomized Email — Generic Discount Subject Line): Statistically significant negative lift → **Stop**.
    - `EXP-004` (Observational Event — TravelTech Summit Booth vs. Non-Attendees): Marked `observational` so causal lift claims are programmatically blocked regardless of raw difference.
 5. **Revenue-Linked Product Operations Loop:**
@@ -59,3 +59,14 @@ To ensure SQL queries, dashboards, and AI recommendations surface genuine, verif
 - Monetary columns use `FLOAT64` (`DOUBLE` in DuckDB) rounded deterministically to 2 decimal places.
 - Booleans use standard SQL `BOOLEAN` (`TRUE`/`FALSE`).
 - Canonical SQL queries in `sql/bigquery/*.sql` use BigQuery Standard SQL (`SAFE_DIVIDE`, `DATE_DIFF`, `COALESCE`, CTEs, window functions). A thin DuckDB compatibility layer defines `SAFE_DIVIDE` and standardizes `DATE_DIFF(end, start, DAY)` so the exact analytical logic achieves 100% numeric parity between DuckDB and BigQuery.
+
+---
+
+## Stage 6 Definition Notes
+
+- **Delivered vs. booked:** `campaign_delivery_daily.spend_usd` is delivered media spend (the revenue proxy). `sales_opportunities.amount_usd` is a bookings value. The two are never summed into a "projected revenue" figure (query `09` corrected).
+- **Q4 coverage (query `01` corrected):** only Qualified/Proposal/Negotiation opportunities with `close_date` in 2026-10-01..2026-12-31 count, against both the full Q4 target and the remaining Q4 gap. Post-Q4 and overdue pipeline are reported separately.
+- **"Trailing" spend:** `linked_trailing_spend_usd` in query `10` is all delivered spend in the dataset window (Feb–Nov 2026), not a rolling trailing window. The historical column name is kept so the verified query is unchanged; the API and UI label it as dataset-window spend.
+- **Stored vs. computed ICP tier:** `advertiser_accounts.icp_tier` is a legacy CRM-style label in the synthetic data. The app ranks accounts by the deterministic `icp_scorer.py` tier, and 10 of 45 accounts differ under default weights. The API returns both (`crm_recorded_icp_tier`, `icp.recommended_tier`). Frozen benchmark datasets are unchanged.
+- **Segment ROAS fallback:** segments without delivery history fall back to catalog CPM/CTR/CVR and an **assumed** 3.2x ROAS. The API marks these with `benchmark_basis: "assumed_defaults"`.
+- **Designed-in patterns:** headline "insights" (for example Hotel & Resort's 0% on-time launch rate and 18 creative/pixel issues against 0–1 elsewhere) are scripted into the synthetic generator to support the demo narrative. They are not discoveries.

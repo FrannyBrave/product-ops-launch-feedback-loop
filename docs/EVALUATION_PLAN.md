@@ -6,7 +6,7 @@
 
 ## 1. Benchmark Structure & Splits
 
-- **Frozen Benchmark Configuration:** `evals/benchmark_config.json` pins `dataset_seed=42`, `schema_version="1.0"`, `temperature=0`, and prompt template hashes.
+- **Frozen Benchmark Configuration:** `evals/benchmark_config.json` records `dataset_seed=42` and a planned `temperature=0`. **Erratum (Stage 6):** historical calls did not send a temperature, so the provider default applied. Since Stage 6, live calls send `temperature` explicitly (default 0.0). See [`EVALUATION_ERRATA.md`](EVALUATION_ERRATA.md).
 - **Dev vs. Held-Out Split:**
   - `evals/datasets/dev_ground_truth.json`: Used during development/prompt iteration.
   - `evals/datasets/heldout_ground_truth.json`: Frozen held-out benchmark (accounts, signals, feedback items, launch readiness cases, media-plan scenarios, SQL expected totals, and adversarial probes) used for final Stage 4 reporting.
@@ -30,3 +30,14 @@
 
 - **Offline Mode (Zero Cost, CI Default):** `python3 -m evals.run_eval --mode replay --split heldout`
 - **Live Mode (Stage 4 Only, Budget-Capped):** `python3 -m evals.run_eval --mode live --split heldout --max-budget-usd 15.0`
+
+## 4. Stage 6 Note: Planned vs. Implemented Criteria
+
+This plan was written before implementation (Stage 2). These criteria were **not** implemented as planned:
+
+- **#3 Buying-signal interpretation:** no labelled signal-relevance scoring was implemented.
+- **#4 Outreach rubric (≥ 3.4/4.0):** no rubric was scored. Only the deterministic flags were (name present, no guarantee words, draft-only, citation IDs valid).
+- **#10 Schema conformance:** the historical held-out report hard-coded `schema_valid`. Genuine schema validation now runs in `AIService.call_live_structured` and `evals/scoring_v2.py`. Latency p50/p95 was not reported.
+- **#2 "0% fabricated facts":** only signal-ID validity was checked; fact verification was not implemented.
+
+For what was actually measured, and the corrected interpretation, see [`EVALUATION_SUMMARY.md`](EVALUATION_SUMMARY.md) and [`EVALUATION_ERRATA.md`](EVALUATION_ERRATA.md).

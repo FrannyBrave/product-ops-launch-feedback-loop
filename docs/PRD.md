@@ -33,7 +33,7 @@
 ## 3. Functional Requirements (5 Consolidated Views)
 
 ### View 1: Commercial Command & Pipeline Intelligence
-- **KPI Strip (Deterministic SQL):** Realized Media Revenue vs. Quarterly Target, Qualified Pipeline Coverage, Overall Win Rate, Median Sales Cycle (days), Median Signed-to-Live Days, Active Advertiser NRR.
+- **KPI Strip (Deterministic SQL):** Delivered Media Revenue vs. Target, Q4-Closing Pipeline Coverage (vs. full Q4 target and vs. remaining Q4 gap), Win Rate, Median Won-Deal Sales Cycle (days) — all filtered by the selected vertical — and Average Signed-to-Live Days for launched campaigns, with outstanding campaign ages. *(Stage 6: Active Advertiser NRR was planned but not implemented.)*
 - **Interactive Filtering:** Filter by vertical (`DMO`, `Hotel & Resort`, `Airline`, `Cruise & Mobility`, `Travel Fintech`) and quarter.
 - **Pipeline Funnel & Velocity:** Stage-to-stage conversion counts and rates (`Prospecting → Qualified → Proposal → Negotiation → Closed Won`), median dwell time per stage, and Pipeline Velocity calculation.
 - **Stalled Opportunity Queue:** Flags open deals with >14 days in current stage with deterministic revenue-at-risk sizing and evidence-grounded AI next-action recommendations.
@@ -49,7 +49,7 @@
 ### View 3: Campaign Activation & Media Planner
 - **Tab A — Media Planning & Scenario Simulator:**
   - Select target `audience_segment`, campaign budget (`$10,000`–`$500,000`), flight weeks, and placement mix (`App Native Search`, `Partner Booking Confirmation`, `Destination Takeover`).
-  - Deterministic calculator computes Low / Base / High scenarios for Impressions, Clicks, Attributed Bookings, Effective CPM, CPA, and Projected ROAS using historical segment benchmarks.
+  - Deterministic calculator computes Low / Base / High scenarios for Impressions, Clicks, Attributed Bookings, Effective CPM, CPA, and scenario ROAS on deliverable (inventory-capped) spend, using historical segment benchmarks; requested, deliverable, and unspendable budget are shown separately.
   - Displays transparent formula breakdown, explicit forecast assumptions, and a mandatory **non-guarantee disclaimer** (*"Simulated scenario estimate based on synthetic historical benchmarks — not a guaranteed advertising outcome"*).
   - Generates a previewable/copyable **Advertiser-Facing Media Plan Brief** (AI executive narrative strictly validated against calculated numbers).
 - **Tab B — Signed-to-Live Launch Workspace:**
@@ -61,11 +61,11 @@
 - **Experiment Registry:** Covers Email, LinkedIn, and Event channels across randomized and observational designs.
 - **Deterministic Statistical Engine:** Computes conversion rates, absolute/relative lift, Wilson 95% confidence intervals, two-proportion z-test p-value, statistical power / sample-size adequacy check.
 - **Causal Inference Guardrail:** Experiments marked `design_type="observational"` (e.g., Event booth comparisons) display an explicit causal lock banner prohibiting causal lift claims and blocking `Scale` recommendations without a randomized follow-up.
-- **Decision Support:** Structured **Scale / Iterate / Stop** verdict aligned strictly with statistical thresholds + concise narrative synthesis.
+- **Decision Support:** Structured **Scale / Iterate / Stop** verdicts, plus locked states for observational/unsupported designs and running tests. Scale requires a completed randomized test that is significant **and** meets the planned sample size (6 pp MDE, 80% power).
 
 ### View 5: Product Intelligence & Revenue Roadmap *(Evolved Repo Core)*
 - **Feedback Triage & Theme Detection:** Preserves the repository's core triage workflow (`bug`, `feature_request`, `question`, `other`), deterministic product-area routing, code-computed distinct-account theme counts, `ESCALATE NOW` outage alerting (never hidden even if `needs_clarification=true`), and clarifying questions. Visitors can submit a new session-local feedback item to see deterministic routing & validation in action.
-- **Revenue-Linked RICE Roadmap:** Joins recurring themes to affected accounts' open pipeline + trailing 12-month spend; supports session-scoped RICE editing (`Reach`, `Impact`, `Confidence`, `Effort`) with deterministic score recomputation.
+- **Revenue-Linked RICE Roadmap:** Joins recurring themes to affected accounts' open pipeline + dataset-window (Feb–Nov 2026) delivered spend (non-additive exposure, not incremental impact); supports session-scoped RICE editing (`Reach`, `Impact`, `Confidence`, `Effort`) with deterministic score recomputation.
 - **Release Briefings & Sales Enablement:** Generates `DRAFT` advertiser release notes, Sales talking points, Ad Ops / Support / Account Management briefings, `needs_info` gap tables, and deterministic validation warnings (unknown IDs, missing items, internal-only leakage) with session approval toggles.
 
 ---
