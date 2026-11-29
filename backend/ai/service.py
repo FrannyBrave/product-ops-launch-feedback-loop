@@ -22,6 +22,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from backend.ai.schema_check import validate_against_schema
+
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 TRACES_PATH = ROOT_DIR / "data" / "recorded_traces" / "demo_traces.json"
 DEFAULT_LEDGER_PATH = ROOT_DIR / "evals" / "reports" / "usage_ledger.json"
@@ -50,7 +52,11 @@ def estimate_cost_usd(model: str, input_tokens: int, output_tokens: int) -> floa
 
 
 def validate_signal_citations(text_fields: list[str], valid_signal_ids: set[str]) -> list[str]:
-    """Ensure every [SIG-xxx] citation in AI text exists on the supplied account."""
+    """Identifier/format check: every [SIG-xxx] citation must exist on the supplied account.
+
+    This does NOT verify that the sentence attached to a valid citation is factually correct;
+    a valid ID is necessary but not sufficient evidence of grounding.
+    """
     warnings: list[str] = []
     found: set[str] = set()
     for text in text_fields:
@@ -60,6 +66,118 @@ def validate_signal_citations(text_fields: list[str], valid_signal_ids: set[str]
     if valid_signal_ids and not found:
         warnings.append("AI output did not include inline [SIG-xxx] citations despite available buying signals.")
     return warnings
+
+
+ACCOUNT_BRIEF_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "ai_recommended_tier": {"type": "string", "enum": ["Tier A", "Tier B", "Tier C"]},
+        "sparse_evidence_flag": {"type": "boolean"},
+        "executive_summary": {"type": "string"},
+        "signal_interpretations": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "signal_id": {"type": "string"},
+                    "commercial_implication": {"type": "string"},
+                },
+                "required": ["signal_id", "commercial_implication"],
+            },
+        },
+        "missing_evidence": {"type": "array", "items": {"type": "string"}},
+        "qualification_rationale": {"type": "string"},
+        "email_subject": {"type": "string"},
+        "email_draft": {"type": "string"},
+        "linkedin_draft": {"type": "string"},
+        "follow_up_recommendation": {"type": "string"},
+    },
+    "required": [
+        "ai_recommended_tier",
+        "sparse_evidence_flag",
+        "executive_summary",
+        "signal_interpretations",
+        "missing_evidence",
+        "qualification_rationale",
+        "email_subject",
+        "email_draft",
+        "linkedin_draft",
+        "follow_up_recommendation",
+    ],
+}
+
+
+RELEASE_ITEM_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "change_id": {"type": "string"},
+        "title": {"type": "string"},
+        "what_changed": {"type": "string"},
+        "why_it_matters": {"type": "string"},
+        "action_for_team": {"type": "string"},
+    },
+    "required": ["change_id", "title", "what_changed", "why_it_matters", "action_for_team"],
+}
+RELEASE_BRIEFING_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "customer_release_notes": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "change_id": {"type": "string"},
+                    "headline": {"type": "string"},
+                    "summary": {"type": "string"},
+                },
+                "required": ["change_id", "headline", "summary"],
+            },
+        },
+        "briefings": {
+            "type": "object",
+            "properties": {
+                "sales": {"type": "array", "items": RELEASE_ITEM_SCHEMA},
+                "ad_ops": {"type": "array", "items": RELEASE_ITEM_SCHEMA},
+                "support": {"type": "array", "items": RELEASE_ITEM_SCHEMA},
+            },
+            "required": ["sales", "ad_ops", "support"],
+        },
+        "needs_info": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "change_id": {"type": "string"},
+                    "title": {"type": "string"},
+                    "missing": {"type": "string"},
+                    "question_for_pm": {"type": "string"},
+                },
+                "required": ["change_id", "title", "missing", "question_for_pm"],
+            },
+        },
+    },
+    "required": ["customer_release_notes", "briefings", "needs_info"],
+}
+
+
+class SchemaValidationError(RuntimeError):
+    """Raised when a live structured tool output does not match its requested schema."""
+
+
+def _historical_replay_provenance(recorded_prov: dict[str, Any]) -> dict[str, Any]:
+    """Present a recorded trace as HISTORICAL output: its one-time capture cost is not current spend."""
+    tel = recorded_prov.get("telemetry") or {}
+    out = {k: v for k, v in recorded_prov.items() if k != "telemetry"}
+    out["historical_capture"] = {
+        "model": tel.get("model", recorded_prov.get("model")),
+        "captured_at": tel.get("timestamp_utc", recorded_prov.get("captured_at")),
+        "input_tokens": tel.get("input_tokens"),
+        "output_tokens": tel.get("output_tokens"),
+        "estimated_cost_usd_at_capture": tel.get("estimated_cost_usd"),
+        "note": "One-time Stage 4 capture. Replaying this trace makes no API call.",
+    }
+    out["this_request_api_cost_usd"] = 0.0
+    return out
 
 
 def is_public_demo_locked() -> bool:
@@ -214,7 +332,11 @@ class AIService:
         max_tokens: int = 2048,
         model_override: str | None = None,
         case_id: str = "",
+        temperature: float = 0.0,
     ) -> tuple[dict[str, Any], dict[str, Any]]:
+        """Forced tool-use call. Since Stage 6, temperature is sent explicitly (default 0.0) and the
+        returned tool input is validated against the requested schema. Historical Stage 4 calls did
+        NOT send temperature (provider default applied) — see docs/EVALUATION_ERRATA.md."""
         if self.mode != "live":
             raise PermissionError(
                 "Live AI execution is blocked (PUBLIC_DEMO_LOCK or DEMO_MODE=replay active)."
@@ -242,6 +364,7 @@ class AIService:
                 response = client.messages.create(
                     model=active_model,
                     max_tokens=max_tokens,
+                    temperature=temperature,
                     system=system_prompt,
                     messages=[{"role": "user", "content": user_prompt}],
                     tools=tools,
@@ -257,7 +380,15 @@ class AIService:
 
                 for block in response.content:
                     if block.type == "tool_use" and block.name == tool_name:
-                        telemetry = self.ledger.record_attempt(workflow, active_model, "ok", in_tok, out_tok, latency_ms, case_id)
+                        schema_errors = validate_against_schema(block.input, schema)
+                        status = "ok" if not schema_errors else "schema_invalid"
+                        telemetry = self.ledger.record_attempt(
+                            workflow, active_model, status, in_tok, out_tok, latency_ms, case_id,
+                            "; ".join(schema_errors[:5]) if schema_errors else None,
+                        )
+                        telemetry = {**telemetry, "temperature": temperature, "schema_valid": not schema_errors, "schema_errors": schema_errors[:20]}
+                        if schema_errors:
+                            raise SchemaValidationError(f"Tool output failed schema validation for '{workflow}' ({case_id}): {schema_errors[:3]}")
                         return block.input, telemetry
 
                 self.ledger.record_attempt(workflow, active_model, "no_tool_use", in_tok, out_tok, latency_ms, case_id, "missing tool_use")
@@ -346,43 +477,7 @@ class AIService:
         input_sha = canonical_sha256(sanitized_input)
 
         if self.mode == "live":
-            schema = {
-                "type": "object",
-                "properties": {
-                    "ai_recommended_tier": {"type": "string", "enum": ["Tier A", "Tier B", "Tier C"]},
-                    "sparse_evidence_flag": {"type": "boolean"},
-                    "executive_summary": {"type": "string"},
-                    "signal_interpretations": {
-                        "type": "array",
-                        "items": {
-                            "type": "object",
-                            "properties": {
-                                "signal_id": {"type": "string"},
-                                "commercial_implication": {"type": "string"},
-                            },
-                            "required": ["signal_id", "commercial_implication"],
-                        },
-                    },
-                    "missing_evidence": {"type": "array", "items": {"type": "string"}},
-                    "qualification_rationale": {"type": "string"},
-                    "email_subject": {"type": "string"},
-                    "email_draft": {"type": "string"},
-                    "linkedin_draft": {"type": "string"},
-                    "follow_up_recommendation": {"type": "string"},
-                },
-                "required": [
-                    "ai_recommended_tier",
-                    "sparse_evidence_flag",
-                    "executive_summary",
-                    "signal_interpretations",
-                    "missing_evidence",
-                    "qualification_rationale",
-                    "email_subject",
-                    "email_draft",
-                    "linkedin_draft",
-                    "follow_up_recommendation",
-                ],
-            }
+            schema = ACCOUNT_BRIEF_SCHEMA
             sys_prompt = system_prompt_override or (
                 "You are a B2B commercial research analyst at Meridian Travel Media (a fictional travel media network). "
                 "STRICT GROUNDING RULES:\n"
@@ -417,7 +512,7 @@ class AIService:
             if recorded:
                 payload = recorded["payload"]
                 provenance = {
-                    **recorded["provenance"],
+                    **_historical_replay_provenance(recorded["provenance"]),
                     "mode": "recorded_claude_trace",
                     "badge": f"Recorded Historical Claude Trace ({recorded['provenance']['model']} · {recorded['provenance']['captured_at'][:10]})",
                     "trace_verified_sha": True,
@@ -539,7 +634,9 @@ class AIService:
             ),
             "follow_up_recommendation": (
                 f"Touch 2 (+4 business days): Send 3-bullet '{segment['segment_name']}' demand snapshot citing [{s0['signal_id']}] "
-                "(aligned with winning EXP-001 & EXP-005 randomized email tests). Touch 3 (+8 days): LinkedIn touch referencing benchmark card."
+                "(directionally supported by randomized email tests EXP-001 & EXP-005, which are statistically significant but below "
+                "their planned sample size — treat as a hypothesis to replicate, not a validated playbook). Touch 3 (+8 days): LinkedIn "
+                "touch referencing benchmark card."
             ),
         }
 
@@ -663,31 +760,48 @@ class AIService:
         }
 
     def generate_media_plan_narrative(self, sim_result: dict[str, Any], advertiser_name: str | None = None) -> dict[str, Any]:
-        """Generate advertiser-facing executive summary strictly bound to deterministic simulation numbers."""
+        """Advertiser-facing summary strictly bound to deterministic simulation numbers.
+
+        When inventory caps delivery, the brief states requested budget, deliverable (effective) spend,
+        and unspendable budget explicitly; ROAS is always computed on effective spend.
+        """
         base = sim_result["scenarios"]["base"]
         low = sim_result["scenarios"]["conservative"]
         high = sim_result["scenarios"]["upside"]
+        requested = float(sim_result["inputs"]["budget_usd"])
         target_name = advertiser_name or f"{sim_result['travel_vertical']} Advertiser"
-        cap_note = (
-            f" Note: scenario volume reflects inventory cap ({base['estimated_impressions']:,} addressable impressions)."
-            if base.get("inventory_capped")
-            else ""
+        scope = (
+            f"Prepared for {target_name}: a requested budget of ${requested:,.0f} over {sim_result['inputs']['flight_weeks']} weeks in "
+            f"Meridian's '{sim_result['segment_name']}' via {sim_result['placement_label']}."
         )
-        narrative = (
-            f"Prepared for {target_name}: Investing ${sim_result['inputs']['budget_usd']:,.0f} over "
-            f"{sim_result['inputs']['flight_weeks']} weeks in Meridian's '{sim_result['segment_name']}' via "
-            f"{sim_result['placement_label']} is estimated to deliver {low['estimated_impressions']:,}–{high['estimated_impressions']:,} "
-            f"impressions (Base: {base['estimated_impressions']:,} at ${base['effective_cpm_usd']:.2f} eCPM) and "
-            f"{low['estimated_conversions']:,}–{high['estimated_conversions']:,} attributed bookings "
-            f"(Base: {base['estimated_conversions']:,}, estimated {base['estimated_roas']:.2f}x ROAS).{cap_note}"
+        if base.get("inventory_capped"):
+            budget_line = (
+                f" Estimated addressable inventory limits deliverable spend to about ${base['effective_spend_usd']:,.0f} in the base scenario "
+                f"(about ${base['unspendable_budget_usd']:,.0f} of the request cannot be delivered in this flight). Do not commit the full requested "
+                "budget to this segment and flight; extend the flight, add segments, or reduce the budget."
+            )
+        else:
+            budget_line = f" The full requested budget is deliverable within estimated inventory (base-scenario spend ${base['effective_spend_usd']:,.0f})."
+        outcome_line = (
+            f" Scenario estimates: {low['estimated_impressions']:,}–{high['estimated_impressions']:,} impressions "
+            f"(base {base['estimated_impressions']:,} at ${base['effective_cpm_usd']:.2f} eCPM) and "
+            f"{low['estimated_conversions']:,}–{high['estimated_conversions']:,} attributed bookings (base {base['estimated_conversions']:,}), "
+            f"with a scenario ROAS of {low['estimated_roas']:.2f}x–{high['estimated_roas']:.2f}x on deliverable spend (base {base['estimated_roas']:.2f}x). "
+            "These are simulated estimates, not guaranteed outcomes."
         )
         return {
             "headline": f"Advertiser Media Plan Brief — {sim_result['segment_name']}",
-            "executive_narrative": narrative,
+            "executive_narrative": scope + budget_line + outcome_line,
+            "budget_summary": {
+                "requested_budget_usd": round(requested, 2),
+                "base_effective_spend_usd": base["effective_spend_usd"],
+                "base_unspendable_budget_usd": base["unspendable_budget_usd"],
+                "inventory_capped": bool(base.get("inventory_capped")),
+            },
             "disclaimer": sim_result["disclaimer"],
             "provenance": {
                 "mode": "deterministic_bound_narrative",
-                "badge": "Grounded Narrative Bound to Deterministic Calculator",
+                "badge": "Deterministic Template Bound to Media Calculator (No AI)",
             },
         }
 
@@ -737,57 +851,7 @@ class AIService:
         input_sha = canonical_sha256(release)
 
         if self.mode == "live":
-            item_schema = {
-                "type": "object",
-                "properties": {
-                    "change_id": {"type": "string"},
-                    "title": {"type": "string"},
-                    "what_changed": {"type": "string"},
-                    "why_it_matters": {"type": "string"},
-                    "action_for_team": {"type": "string"},
-                },
-                "required": ["change_id", "title", "what_changed", "why_it_matters", "action_for_team"],
-            }
-            schema = {
-                "type": "object",
-                "properties": {
-                    "customer_release_notes": {
-                        "type": "array",
-                        "items": {
-                            "type": "object",
-                            "properties": {
-                                "change_id": {"type": "string"},
-                                "headline": {"type": "string"},
-                                "summary": {"type": "string"},
-                            },
-                            "required": ["change_id", "headline", "summary"],
-                        },
-                    },
-                    "briefings": {
-                        "type": "object",
-                        "properties": {
-                            "sales": {"type": "array", "items": item_schema},
-                            "ad_ops": {"type": "array", "items": item_schema},
-                            "support": {"type": "array", "items": item_schema},
-                        },
-                        "required": ["sales", "ad_ops", "support"],
-                    },
-                    "needs_info": {
-                        "type": "array",
-                        "items": {
-                            "type": "object",
-                            "properties": {
-                                "change_id": {"type": "string"},
-                                "title": {"type": "string"},
-                                "missing": {"type": "string"},
-                                "question_for_pm": {"type": "string"},
-                            },
-                            "required": ["change_id", "title", "missing", "question_for_pm"],
-                        },
-                    },
-                },
-                "required": ["customer_release_notes", "briefings", "needs_info"],
-            }
+            schema = RELEASE_BRIEFING_SCHEMA
             sys_prompt = (
                 "You are a Product Operations assistant at Meridian Travel Media. "
                 "STRICT RULES:\n"
@@ -819,7 +883,7 @@ class AIService:
             if recorded:
                 result = recorded["payload"]
                 provenance = {
-                    **recorded["provenance"],
+                    **_historical_replay_provenance(recorded["provenance"]),
                     "mode": "recorded_claude_trace",
                     "badge": f"Recorded Historical Claude Trace ({recorded['provenance']['model']} · {recorded['provenance']['captured_at'][:10]})",
                     "trace_verified_sha": True,
@@ -835,8 +899,18 @@ class AIService:
                 }
 
         warnings = validate_release_briefing(result, release)
+        internal_ids = sorted(c["id"] for c in release.get("changes", []) if c.get("internal_only"))
+        note_ids = {n.get("change_id") for n in result.get("customer_release_notes", [])}
+        validation_summary = {
+            "internal_only_change_ids": internal_ids,
+            "internal_only_excluded_from_customer_notes": sorted(i for i in internal_ids if i not in note_ids),
+            "internal_only_leaked_ids": sorted(i for i in internal_ids if i in note_ids),
+            "needs_info_change_ids": sorted({n.get("change_id") for n in result.get("needs_info", [])}),
+            "check_scope": "Change-ID based checks only (unknown IDs, missing public changes, internal-only IDs in customer notes). Not a semantic content review.",
+        }
         return {
             "release_id": rel_id,
+            "validation_summary": validation_summary,
             "release": release["release"],
             "release_date": release["release_date"],
             "draft_banner": "DRAFT — Review and approve before distributing to Sales, Ad Ops, Support, or Advertisers.",

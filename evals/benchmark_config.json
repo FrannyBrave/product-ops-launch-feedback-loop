@@ -5,17 +5,22 @@
   "default_model": "claude-sonnet-4-5",
   "max_live_budget_usd": 15.0,
   "splits": {
-    "dev": "evals/datasets/dev_ground_truth.json",
+    "dev": null,
     "heldout": "evals/datasets/heldout_ground_truth.json"
   },
   "thresholds": {
     "icp_tier_macro_f1": 0.85,
-    "tier_a_recall": 0.90,
+    "tier_a_recall": 0.9,
     "citation_validity_rate": 1.0,
     "sparse_evidence_flag_rate": 1.0,
-    "media_calc_tolerance": 1e-6,
+    "media_calc_tolerance": 1e-06,
     "launch_readiness_f1": 1.0,
     "routing_accuracy": 1.0,
     "distinct_account_theme_accuracy": 1.0
+  },
+  "stage6_notes": {
+    "dev_split": "Corrected in Stage 6 (F-17): 'evals/datasets/dev_ground_truth.json' never existed in the repository. The Stage 4 development set is evals/datasets/stage4_dev_set.json and is used by evals/run_stage4_live_eval.py, not by this Stage 3 regression harness.",
+    "temperature": "The 'temperature: 0' field is a planning value. Neither the Stage 3 harness nor the Stage 4 live evaluator sent a temperature parameter; the provider default applied. See docs/EVALUATION_ERRATA.md.",
+    "heldout_split": "Despite its name, heldout_ground_truth.json is a deterministic offline regression fixture (reclassified in Stage 3), not an unseen AI benchmark. Stage 6 verdict supersessions are applied from evals/datasets/stage6_expectation_corrections.json without editing the fixture."
   }
 }

@@ -13,13 +13,14 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend.ai.service import AIService, is_public_demo_locked
-from backend.analytics.sql_runner import AnalyticsRunner, load_verification_manifest
-from backend.engines.experiments import analyze_experiment
+from backend.analytics.sql_runner import AnalyticsRunner, load_sql_change_register, load_verification_manifest
+from backend.engines.experiments import CI_METHODS, PLANNING_MDE_ABS, analyze_experiment
 from backend.engines.icp_scorer import ICPWeights, score_account_icp
 from backend.engines.media_planner import PLACEMENT_MULTIPLIERS, simulate_media_plan
 from backend.engines.product_ops import (
@@ -39,17 +40,39 @@ from backend.schemas import (
     ReleaseApprovalRequest,
     RiceUpdateRequest,
 )
-from backend.session_store import SessionState, SessionStore
+from backend.session_store import (
+    MAX_ASSET_OVERRIDES,
+    MAX_CUSTOM_FEEDBACK,
+    MAX_OUTREACH_DECISIONS,
+    MAX_RELEASE_APPROVALS,
+    MAX_RICE_OVERRIDES,
+    SessionCapacityError,
+    SessionState,
+    SessionStore,
+)
+from backend.security import BodySizeLimitMiddleware, SecurityHeadersMiddleware
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 RELEASES_PATH = ROOT_DIR / "data" / "meridian" / "shipped_releases.json"
 FRONTEND_DIST = ROOT_DIR / "frontend" / "dist"
 SESSION_COOKIE = "gp_session_id"
+SESSION_MAX_AGE = 7200
+MAX_REQUEST_BODY_BYTES = 64 * 1024
+MUTATIONS_PER_SESSION_PER_MINUTE = 120
+ALLOWED_VERTICALS = {"DMO", "Hotel & Resort", "Airline", "Cruise & Mobility", "Travel Fintech"}
+AS_OF_DATE = date(2026, 11, 28)
+EXPANSION_CAPTURE_ASSUMPTION = 0.30
+
+_PUBLIC_LOCK_AT_STARTUP = is_public_demo_locked()
 
 app = FastAPI(
     title="GrowthPilot AI — Commercial Intelligence & Revenue Growth Platform",
-    version="1.0.0",
+    version="1.1.0",
     description="Commercial intelligence platform for fictional Meridian Travel Media (synthetic data, zero visitor API keys).",
+    # Interactive API docs are disabled on the locked public deployment.
+    docs_url=None if _PUBLIC_LOCK_AT_STARTUP else "/docs",
+    redoc_url=None if _PUBLIC_LOCK_AT_STARTUP else "/redoc",
+    openapi_url=None if _PUBLIC_LOCK_AT_STARTUP else "/openapi.json",
 )
 
 app.add_middleware(
@@ -60,9 +83,21 @@ app.add_middleware(
         "http://localhost:3000",
     ],
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH"],
+    allow_headers=["Content-Type"],
 )
+app.add_middleware(SecurityHeadersMiddleware)
+app.add_middleware(BodySizeLimitMiddleware, max_bytes=MAX_REQUEST_BODY_BYTES)
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
+    """Controlled 422 that never echoes raw inputs (NaN/Infinity previously crashed serialization → HTTP 500)."""
+    errors = [
+        {"loc": [str(x) for x in err.get("loc", [])], "msg": str(err.get("msg", "Invalid value")), "type": str(err.get("type", "value_error"))}
+        for err in exc.errors()
+    ]
+    return JSONResponse(status_code=422, content={"detail": errors})
 
 session_store = SessionStore()
 analytics = AnalyticsRunner()
@@ -70,20 +105,57 @@ ai_service = AIService()
 routing_table = load_routing()
 
 
+def _cookie_secure(request: Request) -> bool:
+    # Fail closed toward Secure: only an explicit "false" disables it, and HTTPS always enables it.
+    return os.environ.get("COOKIE_SECURE", "true").strip().lower() != "false" or request.url.scheme == "https"
+
+
+def _set_session_cookie(request: Request, response: Response, session_id: str) -> None:
+    response.set_cookie(
+        key=SESSION_COOKIE,
+        value=session_id,
+        httponly=True,
+        secure=_cookie_secure(request),
+        samesite="lax",
+        max_age=SESSION_MAX_AGE,
+        path="/",
+    )
+
+
 def get_session(request: Request, response: Response) -> SessionState:
-    incoming_id = request.headers.get("X-Session-Id") or request.cookies.get(SESSION_COOKIE)
-    state, is_new = session_store.get_or_create(incoming_id)
-    cookie_secure = os.environ.get("COOKIE_SECURE", "false").lower() == "true" or request.url.scheme == "https"
-    if is_new or request.cookies.get(SESSION_COOKIE) != state.session_id:
-        response.set_cookie(
-            key=SESSION_COOKIE,
-            value=state.session_id,
-            httponly=True,
-            secure=cookie_secure,
-            samesite="lax",
-            max_age=7200,
-        )
+    """Mutating endpoints: reuse a valid server-issued session (cookie only) or issue a new one.
+
+    Client-selected identifiers (headers or unknown cookies) are never adopted.
+    """
+    incoming_id = request.cookies.get(SESSION_COOKIE)
+    try:
+        state, is_new = session_store.get_or_create(incoming_id)
+    except SessionCapacityError as exc:
+        raise HTTPException(status_code=429, detail=str(exc), headers={"Retry-After": "30"}) from exc
+    if is_new or incoming_id != state.session_id:
+        _set_session_cookie(request, response, state.session_id)
+    if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
+        if not session_store.record_mutation(state, MUTATIONS_PER_SESSION_PER_MINUTE):
+            raise HTTPException(status_code=429, detail="Too many demo actions. Please slow down.", headers={"Retry-After": "30"})
     return state
+
+
+def get_session_readonly(request: Request) -> SessionState:
+    """Read-only endpoints: use the visitor's existing session if valid, else ephemeral defaults.
+
+    Never creates or stores a session, so crawlers and cookie-less clients consume no memory.
+    """
+    incoming_id = request.cookies.get(SESSION_COOKIE)
+    existing = session_store.peek(incoming_id)
+    return existing if existing is not None else SessionState(session_id="ephemeral-readonly")
+
+
+def _validate_vertical(vertical: str | None) -> str | None:
+    if vertical in (None, "", "All"):
+        return None
+    if vertical not in ALLOWED_VERTICALS:
+        raise HTTPException(status_code=422, detail=f"Unsupported vertical filter. Allowed: All, {', '.join(sorted(ALLOWED_VERTICALS))}.")
+    return vertical
 
 
 # ---------------------------------------------------------------------------
@@ -102,8 +174,9 @@ def health() -> dict[str, Any]:
 
 
 @app.get("/api/meta")
-def get_meta(session: SessionState = Depends(get_session)) -> dict[str, Any]:
+def get_meta() -> dict[str, Any]:
     manifest = load_verification_manifest()
+    query_status = {q["query_id"]: q["verification_status"] for q in analytics.list_queries()}
     return {
         "product": "GrowthPilot AI",
         "company": "Meridian Travel Media (Fictional B2B Travel Media Network)",
@@ -117,16 +190,23 @@ def get_meta(session: SessionState = Depends(get_session)) -> dict[str, Any]:
             "status": manifest.get("status"),
             "verified_at": manifest.get("verified_at"),
             "dataset": manifest.get("dataset"),
-            "verified_query_count": len(manifest.get("queries", {})),
+            "historical_executed_query_count": sum(1 for v in manifest.get("queries", {}).values() if v.get("state") == "DONE"),
+            "verified_query_count": sum(1 for v in query_status.values() if v == "verified_current"),
+            "pending_revalidation_queries": sorted(q for q, v in query_status.items() if v.startswith("pending_revalidation")),
+            "note": "Historical Stage 4 cloud evidence. A query counts as currently verified only if its SQL text and input data hashes still match that evidence.",
         },
-        "session_id": session.session_id,
+        "session_model": "Anonymous server-issued demo session (HttpOnly cookie). Not user authentication.",
     }
 
 
 @app.post("/api/session/reset")
-def reset_session(session: SessionState = Depends(get_session)) -> dict[str, Any]:
-    new_state = session_store.reset(session.session_id)
-    return {"status": "reset", "session_id": new_state.session_id}
+def reset_session(request: Request, response: Response, session: SessionState = Depends(get_session)) -> dict[str, Any]:
+    try:
+        new_state = session_store.reset(session.session_id)
+    except SessionCapacityError as exc:
+        raise HTTPException(status_code=429, detail=str(exc), headers={"Retry-After": "30"}) from exc
+    _set_session_cookie(request, response, new_state.session_id)
+    return {"status": "reset", "session_rotated": True}
 
 
 # ---------------------------------------------------------------------------
@@ -135,7 +215,8 @@ def reset_session(session: SessionState = Depends(get_session)) -> dict[str, Any
 
 
 @app.get("/api/dashboard/overview")
-def dashboard_overview(vertical: str | None = None, session: SessionState = Depends(get_session)) -> dict[str, Any]:
+def dashboard_overview(vertical: str | None = None) -> dict[str, Any]:
+    vertical = _validate_vertical(vertical)
     cov_res = analytics.execute_allowlisted("01_qualified_pipeline_coverage")
     funnel_res = analytics.execute_allowlisted("02_funnel_stage_conversion")
     s2l_res = analytics.execute_allowlisted("04_signed_to_live_bottlenecks")
@@ -146,7 +227,7 @@ def dashboard_overview(vertical: str | None = None, session: SessionState = Depe
     s2l_rows = s2l_res["rows"]
     stalled_rows = stalled_res["rows"]
 
-    if vertical and vertical != "All":
+    if vertical:
         cov_rows = [r for r in cov_rows if r["vertical"] == vertical]
         s2l_rows = [r for r in s2l_rows if r["vertical"] == vertical]
         stalled_rows = [r for r in stalled_rows if r["vertical"] == vertical]
@@ -155,6 +236,12 @@ def dashboard_overview(vertical: str | None = None, session: SessionState = Depe
     total_target = round(sum(float(r["annual_target_revenue_usd"]) for r in cov_rows), 2)
     total_qual_pipe = round(sum(float(r["qualified_pipeline_usd"]) for r in cov_rows), 2)
     total_weighted_pipe = round(sum(float(r["weighted_pipeline_usd"]) for r in cov_rows), 2)
+    q4_pipe = round(sum(float(r["q4_qualified_pipeline_usd"]) for r in cov_rows), 2)
+    post_q4_pipe = round(sum(float(r["post_q4_qualified_pipeline_usd"]) for r in cov_rows), 2)
+    overdue_pipe = round(sum(float(r["overdue_qualified_pipeline_usd"]) for r in cov_rows), 2)
+    q4_target = round(sum(float(r["q4_target_revenue_usd"]) for r in cov_rows), 2)
+    q4_realized = round(sum(float(r["q4_realized_revenue_usd"]) for r in cov_rows), 2)
+    q4_gap = round(max(0.0, q4_target - q4_realized), 2)
 
     launched_total = sum(int(r["launched_campaigns"]) for r in s2l_rows)
     weighted_s2l = (
@@ -166,18 +253,36 @@ def dashboard_overview(vertical: str | None = None, session: SessionState = Depe
     stalled_only = [r for r in stalled_rows if r["is_stalled"]]
     stalled_amount = round(sum(float(r["amount_usd"]) for r in stalled_only), 2)
 
-    # Closed win rate & median cycle from DuckDB
+    # Closed win rate & median won-deal sales cycle — filtered by the SAME vertical as every other KPI.
     cycle_stats = analytics.query_duckdb_raw(
         """
         SELECT
             COUNT(*) AS closed_total,
-            SUM(CASE WHEN is_won THEN 1 ELSE 0 END) AS closed_won,
-            ROUND(MEDIAN(CASE WHEN is_won THEN date_diff('day', CAST(created_date AS DATE), CAST(close_date AS DATE)) END), 1) AS median_sales_cycle_days
-        FROM sales_opportunities
-        WHERE stage IN ('Closed Won', 'Closed Lost')
-        """
+            SUM(CASE WHEN o.is_won THEN 1 ELSE 0 END) AS closed_won,
+            ROUND(MEDIAN(CASE WHEN o.is_won THEN date_diff('day', CAST(o.created_date AS DATE), CAST(o.close_date AS DATE)) END), 1) AS median_sales_cycle_days
+        FROM sales_opportunities o
+        JOIN advertiser_accounts a ON o.account_id = a.account_id
+        WHERE o.stage IN ('Closed Won', 'Closed Lost')
+          AND (CAST(? AS VARCHAR) IS NULL OR a.vertical = CAST(? AS VARCHAR))
+        """,
+        [vertical, vertical],
     )[0]
-    win_rate = round(float(cycle_stats["closed_won"]) / max(1, int(cycle_stats["closed_total"])), 4)
+    closed_total = int(cycle_stats["closed_total"] or 0)
+    win_rate = round(float(cycle_stats["closed_won"] or 0) / closed_total, 4) if closed_total else None
+
+    # Outstanding (not yet launched) campaigns: surfaced so the launched-only average is not read in isolation.
+    outstanding = analytics.query_duckdb_raw(
+        """
+        SELECT c.campaign_id, date_diff('day', CAST(c.signed_date AS DATE), DATE '2026-11-28') AS age_days
+        FROM campaigns c
+        JOIN advertiser_accounts a ON c.account_id = a.account_id
+        WHERE (c.actual_launch_date IS NULL OR CAST(c.actual_launch_date AS VARCHAR) = '')
+          AND (CAST(? AS VARCHAR) IS NULL OR a.vertical = CAST(? AS VARCHAR))
+        """,
+        [vertical, vertical],
+    )
+    outstanding_ages = [int(r["age_days"]) for r in outstanding]
+    slowest = max(s2l_rows, key=lambda r: float(r["avg_signed_to_live_days"] or 0)) if s2l_rows else None
 
     return {
         "filters": {"vertical": vertical or "All"},
@@ -187,11 +292,33 @@ def dashboard_overview(vertical: str | None = None, session: SessionState = Depe
             "attainment_rate": round(total_realized / max(1.0, total_target), 4),
             "qualified_pipeline_usd": total_qual_pipe,
             "weighted_pipeline_usd": total_weighted_pipe,
+            "q4_qualified_pipeline_usd": q4_pipe,
+            "post_q4_qualified_pipeline_usd": post_q4_pipe,
+            "overdue_qualified_pipeline_usd": overdue_pipe,
+            "q4_target_revenue_usd": q4_target,
+            "q4_realized_revenue_usd": q4_realized,
+            "q4_remaining_target_gap_usd": q4_gap,
+            "q4_coverage_vs_full_target_x": round(q4_pipe / q4_target, 3) if q4_target > 0 else None,
+            "q4_coverage_vs_remaining_gap_x": round(q4_pipe / q4_gap, 3) if q4_gap > 0 else None,
             "win_rate": win_rate,
+            "closed_deal_count": closed_total,
             "median_sales_cycle_days": cycle_stats["median_sales_cycle_days"],
             "avg_signed_to_live_days": weighted_s2l,
+            "avg_signed_to_live_scope": "Launched campaigns only (completed signed-to-live durations).",
+            "launched_campaign_count": launched_total,
+            "outstanding_campaign_count": len(outstanding_ages),
+            "outstanding_campaign_max_age_days": max(outstanding_ages) if outstanding_ages else None,
+            "outstanding_campaigns_older_than_launched_avg": sum(1 for a in outstanding_ages if a > weighted_s2l),
+            "slowest_vertical": slowest["vertical"] if slowest else None,
+            "slowest_vertical_avg_signed_to_live_days": float(slowest["avg_signed_to_live_days"]) if slowest else None,
             "stalled_deal_count": len(stalled_only),
             "stalled_pipeline_usd": stalled_amount,
+        },
+        "kpi_scope": {
+            "vertical_filter_applies_to": "all KPIs, including win rate and median sales cycle",
+            "realized_revenue": "Delivered media spend in the dataset window (Feb–Nov 2026), used as the delivered-revenue proxy.",
+            "q4_coverage": "Open Qualified/Proposal/Negotiation pipeline with expected close date in 2026-Q4, divided by the full Q4 target and by the remaining Q4 target gap (Q4 target minus Q4 delivered spend).",
+            "survivorship_note": "Average signed-to-live covers launched campaigns only; outstanding campaigns are still accruing days and are reported separately.",
         },
         "vertical_breakdown": cov_rows,
         "funnel_stages": funnel_res["rows"],
@@ -200,6 +327,8 @@ def dashboard_overview(vertical: str | None = None, session: SessionState = Depe
         "provenance": {
             "engine_badge": cov_res["engine_badge"],
             "is_local_emulation": cov_res["is_local_emulation"],
+            "verification_status": cov_res["verification_status"],
+            "forecast_verification_status": forecast_res["verification_status"],
             "query_ids": [
                 "01_qualified_pipeline_coverage",
                 "02_funnel_stage_conversion",
@@ -212,13 +341,14 @@ def dashboard_overview(vertical: str | None = None, session: SessionState = Depe
 
 
 @app.get("/api/pipeline/intelligence")
-def pipeline_intelligence(vertical: str | None = None, session: SessionState = Depends(get_session)) -> dict[str, Any]:
+def pipeline_intelligence(vertical: str | None = None) -> dict[str, Any]:
+    vertical = _validate_vertical(vertical)
     stalled_res = analytics.execute_allowlisted("03_stalled_opportunities_and_velocity")
     expansion_res = analytics.execute_allowlisted("05_advertiser_spend_and_expansion")
 
     open_opps = stalled_res["rows"]
     expansion_rows = expansion_res["rows"]
-    if vertical and vertical != "All":
+    if vertical:
         open_opps = [r for r in open_opps if r["vertical"] == vertical]
         expansion_rows = [r for r in expansion_rows if r["vertical"] == vertical]
 
@@ -234,7 +364,7 @@ def pipeline_intelligence(vertical: str | None = None, session: SessionState = D
         enriched_opps.append({**o, "recommended_next_action": action})
 
     expansion_candidates = [r for r in expansion_rows if r["expansion_ready"]]
-    expansion_sizing = round(sum(float(r["estimated_headroom_usd"]) * 0.30 for r in expansion_candidates), 2)
+    expansion_sizing = round(sum(float(r["estimated_headroom_usd"]) * EXPANSION_CAPTURE_ASSUMPTION for r in expansion_candidates), 2)
 
     return {
         "open_opportunities": enriched_opps,
@@ -242,6 +372,10 @@ def pipeline_intelligence(vertical: str | None = None, session: SessionState = D
         "stalled_value_usd": round(sum(float(o["amount_usd"]) for o in enriched_opps if o["is_stalled"]), 2),
         "expansion_candidates": expansion_candidates,
         "estimated_expansion_opportunity_usd": expansion_sizing,
+        "expansion_sizing_assumption": (
+            f"Illustrative planning assumption: {int(EXPANSION_CAPTURE_ASSUMPTION * 100)}% capture of headroom, where headroom = "
+            "annual media potential minus dataset-window delivered spend. Not a forecast of realized revenue."
+        ),
         "all_advertiser_performance": expansion_rows,
         "provenance": {
             "engine_badge": stalled_res["engine_badge"],
@@ -276,7 +410,7 @@ def run_sql_query(query_id: str) -> dict[str, Any]:
 def demand_accounts(
     vertical: str | None = None,
     status: str | None = None,
-    session: SessionState = Depends(get_session),
+    session: SessionState = Depends(get_session_readonly),
 ) -> dict[str, Any]:
     gap_rows = analytics.execute_allowlisted("06_account_segmentation_and_demand_gaps")["rows"]
     all_signals = analytics.query_duckdb_raw("SELECT * FROM buying_signals ORDER BY strength_score DESC")
@@ -313,6 +447,8 @@ def demand_accounts(
             "signals": sigs,
             "icp": icp,
             "outreach_approval_status": decision["status"] if decision else "not_drafted",
+            "crm_recorded_icp_tier": row["icp_tier"],
+            "tier_note": "crm_recorded_icp_tier is the legacy CRM label stored in the synthetic data; icp.recommended_tier is the current deterministic score-based tier and drives prioritization.",
         })
 
     scored.sort(key=lambda x: (-x["icp"]["icp_score"], x["realized_spend_usd"]))
@@ -340,7 +476,7 @@ def update_icp_weights(payload: ICPWeightsUpdate, session: SessionState = Depend
 
 
 @app.post("/api/demand/accounts/{account_id}/brief")
-def generate_account_brief(account_id: str, session: SessionState = Depends(get_session)) -> dict[str, Any]:
+def generate_account_brief(account_id: str, session: SessionState = Depends(get_session_readonly)) -> dict[str, Any]:
     acc_rows = analytics.query_duckdb_raw("SELECT * FROM advertiser_accounts WHERE account_id = ?", [account_id])
     if not acc_rows:
         raise HTTPException(status_code=404, detail=f"Account '{account_id}' not found.")
@@ -374,6 +510,12 @@ def generate_account_brief(account_id: str, session: SessionState = Depends(get_
 
 @app.post("/api/demand/outreach/{draft_id}/decision")
 def decide_outreach(draft_id: str, payload: OutreachDecisionRequest, session: SessionState = Depends(get_session)) -> dict[str, Any]:
+    if draft_id != f"DRF-{payload.account_id}":
+        raise HTTPException(status_code=422, detail="draft_id must correspond to the supplied account_id (DRF-<account_id>).")
+    if not analytics.query_duckdb_raw("SELECT account_id FROM advertiser_accounts WHERE account_id = ?", [payload.account_id]):
+        raise HTTPException(status_code=404, detail="Account not found.")
+    if draft_id not in session.outreach_decisions and len(session.outreach_decisions) >= MAX_OUTREACH_DECISIONS:
+        raise HTTPException(status_code=429, detail="Session outreach decision limit reached. Reset session to continue.")
     record = {
         "draft_id": draft_id,
         "account_id": payload.account_id,
@@ -397,8 +539,20 @@ def decide_outreach(draft_id: str, payload: OutreachDecisionRequest, session: Se
 @app.get("/api/media/segments")
 def media_segments() -> dict[str, Any]:
     res = analytics.execute_allowlisted("07_campaign_performance_benchmarks")
+    segments = []
+    for row in res["rows"]:
+        has_history = int(row.get("historical_campaigns") or 0) > 0
+        segments.append({
+            **row,
+            "benchmark_basis": "realized_delivery" if has_history else "assumed_defaults",
+            "roas_basis_note": (
+                "Realized from historical delivery in this segment."
+                if has_history
+                else "No historical delivery: eCPM/CTR/CVR fall back to catalog benchmarks and ROAS to an ASSUMED 3.2x default (not realized performance)."
+            ),
+        })
     return {
-        "segments": res["rows"],
+        "segments": segments,
         "placements": [
             {"key": k, "label": v["label"], "cpm_mult": v["cpm_mult"], "ctr_mult": v["ctr_mult"], "cvr_mult": v["cvr_mult"]}
             for k, v in PLACEMENT_MULTIPLIERS.items()
@@ -419,7 +573,7 @@ def media_simulate(payload: MediaSimulationRequest) -> dict[str, Any]:
 
 
 @app.get("/api/campaigns/launches")
-def campaign_launches(session: SessionState = Depends(get_session)) -> dict[str, Any]:
+def campaign_launches(session: SessionState = Depends(get_session_readonly)) -> dict[str, Any]:
     bottlenecks = analytics.execute_allowlisted("04_signed_to_live_bottlenecks")
     campaigns = analytics.query_duckdb_raw(
         """
@@ -478,12 +632,14 @@ def update_asset_status(
     )
     if not rows:
         raise HTTPException(status_code=404, detail="Campaign asset not found.")
+    if asset_id not in session.asset_status_overrides and len(session.asset_status_overrides) >= MAX_ASSET_OVERRIDES:
+        raise HTTPException(status_code=429, detail="Session asset override limit reached. Reset session to continue.")
     session.asset_status_overrides[asset_id] = payload.status
     return {"campaign_id": campaign_id, "asset_id": asset_id, "status": payload.status, "scope": "visitor_session"}
 
 
 @app.post("/api/campaigns/{campaign_id}/blocker-summary")
-def campaign_blocker_summary(campaign_id: str, session: SessionState = Depends(get_session)) -> dict[str, Any]:
+def campaign_blocker_summary(campaign_id: str, session: SessionState = Depends(get_session_readonly)) -> dict[str, Any]:
     rows = analytics.query_duckdb_raw("SELECT * FROM campaigns WHERE campaign_id = ?", [campaign_id])
     if not rows:
         raise HTTPException(status_code=404, detail="Campaign not found.")
@@ -511,7 +667,20 @@ def list_experiments(channel: str | None = None) -> dict[str, Any]:
             "scale_count": sum(1 for e in analyzed if e["verdict_code"] == "scale"),
             "iterate_count": sum(1 for e in analyzed if e["verdict_code"] == "iterate"),
             "stop_count": sum(1 for e in analyzed if e["verdict_code"] == "stop"),
-            "observational_locked_count": sum(1 for e in analyzed if e["verdict_code"] == "observational_locked"),
+            "observational_locked_count": sum(1 for e in analyzed if e["verdict_code"] in {"observational_locked", "design_locked"}),
+            "in_progress_count": sum(1 for e in analyzed if e["verdict_code"] == "in_progress"),
+            "significant_underpowered_count": sum(1 for e in analyzed if e["verdict_reason_code"] == "significant_underpowered"),
+        },
+        "methodology": {
+            "per_arm_ci": CI_METHODS["per_arm"],
+            "difference_ci": CI_METHODS["difference"],
+            "planning_mde_abs": PLANNING_MDE_ABS,
+            "limitations": [
+                f"No multiple-comparison correction across the {len(analyzed)} registry experiments (expect ~1 false positive per 20 independent tests at alpha 0.05).",
+                "Sample-ratio-mismatch check assumes a planned 1:1 allocation.",
+                "Fixed-horizon tests: no sequential/alpha-spending correction, so running tests receive no interim verdict.",
+                "Overlapping per-arm intervals do not by themselves imply a non-significant difference; use the lift interval.",
+            ],
         },
         "experiments": analyzed,
         "provenance": {"engine_badge": sql_res["engine_badge"], "query_id": "08_experiment_channel_outcomes"},
@@ -529,21 +698,21 @@ def _account_revenue_exposure() -> dict[str, dict[str, float]]:
         SELECT
             a.account_id,
             COALESCE((SELECT SUM(o.amount_usd) FROM sales_opportunities o WHERE o.account_id = a.account_id AND o.stage NOT IN ('Closed Won', 'Closed Lost')), 0) AS open_pipeline_usd,
-            COALESCE((SELECT SUM(d.spend_usd) FROM campaigns c JOIN campaign_delivery_daily d ON c.campaign_id = d.campaign_id WHERE c.account_id = a.account_id), 0) AS trailing_spend_usd
+            COALESCE((SELECT SUM(d.spend_usd) FROM campaigns c JOIN campaign_delivery_daily d ON c.campaign_id = d.campaign_id WHERE c.account_id = a.account_id), 0) AS dataset_window_spend_usd
         FROM advertiser_accounts a
         """
     )
     return {
         r["account_id"]: {
             "open_pipeline_usd": float(r["open_pipeline_usd"]),
-            "trailing_spend_usd": float(r["trailing_spend_usd"]),
+            "dataset_window_spend_usd": float(r["dataset_window_spend_usd"]),
         }
         for r in rows
     }
 
 
 @app.get("/api/product/feedback")
-def product_feedback(session: SessionState = Depends(get_session)) -> dict[str, Any]:
+def product_feedback(session: SessionState = Depends(get_session_readonly)) -> dict[str, Any]:
     base_fb = analytics.query_duckdb_raw("SELECT * FROM customer_feedback ORDER BY created_date DESC")
     all_fb = list(reversed(session.custom_feedback)) + base_fb
     accounts = {a["account_id"]: a for a in analytics.query_duckdb_raw("SELECT * FROM advertiser_accounts")}
@@ -584,8 +753,8 @@ def product_feedback(session: SessionState = Depends(get_session)) -> dict[str, 
 
 @app.post("/api/product/feedback")
 def submit_feedback(payload: FeedbackSubmitRequest, session: SessionState = Depends(get_session)) -> dict[str, Any]:
-    if len(session.custom_feedback) >= 25:
-        raise HTTPException(status_code=429, detail="Session feedback submission limit (25) reached. Reset session to continue.")
+    if len(session.custom_feedback) >= MAX_CUSTOM_FEEDBACK:
+        raise HTTPException(status_code=429, detail=f"Session feedback submission limit ({MAX_CUSTOM_FEEDBACK}) reached. Reset session to continue.")
     acc = analytics.query_duckdb_raw("SELECT * FROM advertiser_accounts WHERE account_id = ?", [payload.account_id])
     if not acc:
         raise HTTPException(status_code=404, detail=f"Account '{payload.account_id}' not found.")
@@ -620,7 +789,7 @@ def submit_feedback(payload: FeedbackSubmitRequest, session: SessionState = Depe
 
 
 @app.get("/api/product/roadmap")
-def product_roadmap(session: SessionState = Depends(get_session)) -> dict[str, Any]:
+def product_roadmap(session: SessionState = Depends(get_session_readonly)) -> dict[str, Any]:
     sql_res = analytics.execute_allowlisted("10_product_feedback_revenue_impact")
     rows = []
     for r in sql_res["rows"]:
@@ -649,6 +818,12 @@ def product_roadmap(session: SessionState = Depends(get_session)) -> dict[str, A
     rows.sort(key=lambda x: (-float(x["total_revenue_exposure_usd"]), -float(x["rice_score"])))
     return {
         "opportunities": rows,
+        "exposure_definition": (
+            "Revenue exposure = open pipeline (bookings) + dataset-window (Feb–Nov 2026) delivered spend of the DISTINCT accounts "
+            "linked to each opportunity. SQL column 'linked_trailing_spend_usd' holds that dataset-window spend (the historical "
+            "column name is kept so the verified BigQuery query is unchanged). Exposure is not incremental revenue impact and is "
+            "non-additive across opportunities (accounts can be linked to several)."
+        ),
         "provenance": {"engine_badge": sql_res["engine_badge"], "query_id": "10_product_feedback_revenue_impact"},
     }
 
@@ -662,6 +837,8 @@ def update_roadmap_rice(
     exists = analytics.query_duckdb_raw("SELECT product_opp_id FROM product_opportunities WHERE product_opp_id = ?", [product_opp_id])
     if not exists:
         raise HTTPException(status_code=404, detail=f"Product opportunity '{product_opp_id}' not found.")
+    if product_opp_id not in session.rice_overrides and len(session.rice_overrides) >= MAX_RICE_OVERRIDES:
+        raise HTTPException(status_code=429, detail="Session RICE override limit reached. Reset session to continue.")
     rice = calculate_rice(payload.reach, payload.impact, payload.confidence, payload.effort)
     session.rice_overrides[product_opp_id] = {
         "reach": payload.reach,
@@ -674,7 +851,7 @@ def update_roadmap_rice(
 
 
 @app.get("/api/product/releases")
-def product_releases(session: SessionState = Depends(get_session)) -> dict[str, Any]:
+def product_releases(session: SessionState = Depends(get_session_readonly)) -> dict[str, Any]:
     releases = json.loads(RELEASES_PATH.read_text(encoding="utf-8"))
     out = []
     for rel in releases:
@@ -694,6 +871,11 @@ def approve_release(
     payload: ReleaseApprovalRequest,
     session: SessionState = Depends(get_session),
 ) -> dict[str, Any]:
+    known_ids = {r["release_id"] for r in json.loads(RELEASES_PATH.read_text(encoding="utf-8"))}
+    if release_id not in known_ids:
+        raise HTTPException(status_code=404, detail="Release not found.")
+    if release_id not in session.release_approvals and len(session.release_approvals) >= MAX_RELEASE_APPROVALS:
+        raise HTTPException(status_code=429, detail="Session release approval limit reached. Reset session to continue.")
     record = {
         "release_id": release_id,
         "approved": payload.approved,

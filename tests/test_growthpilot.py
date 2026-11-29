@@ -39,7 +39,7 @@ from evals.run_eval import run_evaluation
 from evals.verify_commercial_math import verify_all
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-client = TestClient(app)
+client = TestClient(app, base_url="https://testserver")
 
 
 def test_all_10_commercial_sql_queries_execute_cleanly():
@@ -97,8 +97,9 @@ def test_public_demo_lock_cannot_be_overridden_by_env_or_requests(monkeypatch):
 
 def test_cookie_security_attributes(monkeypatch):
     monkeypatch.setenv("COOKIE_SECURE", "true")
-    fresh_client = TestClient(app)
-    res = fresh_client.get("/api/meta")
+    fresh_client = TestClient(app, base_url="https://testserver")
+    # Sessions are created only by state-changing requests (read-only requests never allocate one).
+    res = fresh_client.post("/api/session/reset")
     set_cookie = res.headers.get("set-cookie", "").lower()
     assert "gp_session_id=" in set_cookie
     assert "httponly" in set_cookie
@@ -157,16 +158,30 @@ def test_media_plan_edge_cases_inventory_cap_and_zero_denominators():
 
 
 def test_experiment_statistical_causal_and_invalid_input_guardrails():
-    winner = analyze_experiment({
+    # Stage 6: significant but below the planned 394/arm -> Iterate (replicate), not Scale.
+    sig_underpowered = analyze_experiment({
         "experiment_id": "T-1",
         "design_type": "randomized",
+        "status": "Completed",
         "control_n": 340,
         "control_conv": 24,
         "treatment_n": 345,
         "treatment_conv": 45,
     })
+    assert sig_underpowered["verdict_code"] == "iterate"
+    assert sig_underpowered["verdict_reason_code"] == "significant_underpowered"
+    assert sig_underpowered["causal_warning"] is None
+
+    winner = analyze_experiment({
+        "experiment_id": "T-1b",
+        "design_type": "randomized",
+        "status": "Completed",
+        "control_n": 500,
+        "control_conv": 35,
+        "treatment_n": 500,
+        "treatment_conv": 65,
+    })
     assert winner["verdict_code"] == "scale"
-    assert winner["causal_warning"] is None
 
     obs = analyze_experiment({
         "experiment_id": "T-2",
@@ -255,23 +270,23 @@ def test_budget_and_attempt_ledger_hard_stops_before_dispatch(tmp_path):
 
 
 def test_session_isolation_and_resource_limits():
-    res_a = client.post(
+    visitor_a = TestClient(app, base_url="https://testserver")
+    visitor_b = TestClient(app, base_url="https://testserver")
+    res_a = visitor_a.post(
         "/api/demand/outreach/DRF-ACC-001/decision",
-        headers={"X-Session-Id": "visitor-session-a"},
         json={"account_id": "ACC-001", "status": "approved_for_export"},
     )
     assert res_a.status_code == 200
 
-    brief_b = client.post("/api/demand/accounts/ACC-001/brief", headers={"X-Session-Id": "visitor-session-b"}).json()
+    brief_b = visitor_b.post("/api/demand/accounts/ACC-001/brief").json()
     assert brief_b["approval_status"] == "draft"
 
-    brief_a = client.post("/api/demand/accounts/ACC-001/brief", headers={"X-Session-Id": "visitor-session-a"}).json()
+    brief_a = visitor_a.post("/api/demand/accounts/ACC-001/brief").json()
     assert brief_a["approval_status"] == "approved_for_export"
 
-    # CSV formula injection sanitized on feedback submission + resource cap enforced at 25
-    fb_res = client.post(
+    # CSV formula injection sanitized on feedback submission
+    fb_res = visitor_b.post(
         "/api/product/feedback",
-        headers={"X-Session-Id": "visitor-session-limit"},
         json={
             "account_id": "ACC-008",
             "submitted_by": "=EVIL",
@@ -286,9 +301,11 @@ def test_session_isolation_and_resource_limits():
     assert fb_res.json()["submitted_by"].startswith("'")
     assert fb_res.json()["feedback_text"].startswith("'")
 
-    # Reset Visitor A returns cleanly to draft
-    client.post("/api/session/reset", headers={"X-Session-Id": "visitor-session-a"})
-    brief_a_after = client.post("/api/demand/accounts/ACC-001/brief", headers={"X-Session-Id": "visitor-session-a"}).json()
+    # Reset Visitor A rotates the session and returns cleanly to draft
+    old_cookie = visitor_a.cookies.get("gp_session_id")
+    visitor_a.post("/api/session/reset")
+    assert visitor_a.cookies.get("gp_session_id") != old_cookie
+    brief_a_after = visitor_a.post("/api/demand/accounts/ACC-001/brief").json()
     assert brief_a_after["approval_status"] == "draft"
 
 
@@ -302,29 +319,35 @@ def test_credential_hygiene():
 
 def test_genuine_recorded_claude_traces_and_10_of_10_bigquery_manifest():
     # Verify recorded historical Claude traces serve cleanly in public demo replay mode
-    brief_acc1 = client.post("/api/demand/accounts/ACC-001/brief", headers={"X-Session-Id": "trace-check"}).json()
+    brief_acc1 = client.post("/api/demand/accounts/ACC-001/brief").json()
     assert brief_acc1["provenance"]["mode"] == "recorded_claude_trace"
     assert brief_acc1["provenance"]["trace_verified_sha"] is True
     assert brief_acc1["validation_warnings"] == []
 
-    brief_sparse = client.post("/api/demand/accounts/ACC-043/brief", headers={"X-Session-Id": "trace-check"}).json()
+    brief_sparse = client.post("/api/demand/accounts/ACC-043/brief").json()
     assert brief_sparse["provenance"]["mode"] == "recorded_claude_trace"
     assert brief_sparse["payload"]["sparse_evidence_flag"] is True
 
-    releases = client.get("/api/product/releases", headers={"X-Session-Id": "trace-check"}).json()["releases"]
+    releases = client.get("/api/product/releases").json()["releases"]
     assert releases[0]["provenance"]["mode"] == "recorded_claude_trace"
     assert releases[0]["provenance"]["trace_verified_sha"] is True
     assert releases[0]["validation_warnings"] == []
 
-    # Verify all 10 BigQuery queries are recorded as verified with DuckDB parity
+    # Historical evidence: all 10 queries executed in BigQuery. Current status: only queries whose SQL and data
+    # hashes still match that evidence count as verified (01 and 09 were corrected in Stage 6).
     meta = client.get("/api/meta").json()
-    assert meta["bigquery_manifest"]["verified_query_count"] == 10
+    assert meta["bigquery_manifest"]["historical_executed_query_count"] == 10
+    assert meta["bigquery_manifest"]["verified_query_count"] == 8
+    assert meta["bigquery_manifest"]["pending_revalidation_queries"] == [
+        "01_qualified_pipeline_coverage",
+        "09_revenue_forecast_scenarios",
+    ]
     sql_list = client.get("/api/sql/queries").json()["queries"]
     assert len(sql_list) == 10
-    assert all(q["bigquery_verified"] is True for q in sql_list)
+    assert sum(q["bigquery_verified"] for q in sql_list) == 8
 
 
-def test_offline_regression_evaluation_gates_pass():
-    report = run_evaluation(mode="replay", split="heldout")
+def test_offline_regression_evaluation_gates_pass(tmp_path):
+    report = run_evaluation(mode="replay", split="heldout", out_dir=tmp_path)
     assert report["all_gates_passed"] is True
     assert report["budget_telemetry"]["total_cost_usd"] == 0.0

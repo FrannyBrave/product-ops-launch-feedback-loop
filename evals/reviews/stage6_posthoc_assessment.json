@@ -1,0 +1,134 @@
+{
+  "assessment": "stage6_posthoc_independent_review",
+  "status": "POST-HOC \u2014 not part of the frozen Stage 4 benchmark; historical scores are unchanged.",
+  "inputs": {
+    "heldout_dataset_sha256": "d5ffd9bf2f74c92bbbd45083da40284aca521f4771cc44ea4f4d92c8f39705bf",
+    "heldout_report_sha256": "7bb53803decceca0d4ff02571b65f47ebbd63b77eda2bf7bdc0f763ca6fcb1ba"
+  },
+  "account_tier": {
+    "n": 10,
+    "ai_agrees_with_supplied_deterministic_tier": 10,
+    "ai_matches_reference_label": 10,
+    "deterministic_tier_matches_reference_label": 10,
+    "ai_overrides_of_deterministic_tier": 0,
+    "ai_overrides_that_were_correct": 0,
+    "interpretation": "The deterministic tier is supplied in the model input and the prompt instructs alignment, so AI-vs-label agreement is not independent evidence of AI qualification skill unless the AI overrides the deterministic tier.",
+    "sparse_evidence_cases": 2,
+    "sparse_evidence_note": "Zero-signal accounts are forced to Tier C by the deterministic scorer and by prompt rule 4 \u2014 a business rule, not inference."
+  },
+  "outreach": {
+    "historical_company_personalization": "9/10",
+    "verifiability": "Outreach text was not saved in the historical report (only pass/fail flags), so personalization cannot be independently re-verified."
+  },
+  "feedback_triage": {
+    "n_items": 10,
+    "model_calls": 1,
+    "note": "All items were classified in a single batched API call, so items are not independent inferences.",
+    "product_area_classification": {
+      "n": 10,
+      "correct": 10,
+      "accuracy": 1.0,
+      "class_distribution": {
+        "Ad Ops & Trafficking": 1,
+        "Targeting & Audience Data": 3,
+        "Reporting & Attribution": 1,
+        "Unclear": 2,
+        "Campaign Buying": 2,
+        "Demand Gen Tools": 1
+      },
+      "majority_class_baseline_correct": 3
+    },
+    "deterministic_routing": "Owner routing is a lookup from product_area and is not reported as a separate accuracy.",
+    "feedback_type_classification": {
+      "n": 10,
+      "correct": 9,
+      "accuracy": 0.9,
+      "class_distribution": {
+        "bug": 2,
+        "feature_request": 5,
+        "question": 1,
+        "other": 2
+      },
+      "majority_class_baseline_correct": 5
+    },
+    "escalation": {
+      "n": 10,
+      "correct": 10,
+      "accuracy": 1.0,
+      "positives": 1,
+      "negatives": 9,
+      "true_positives_found": 1,
+      "majority_class_baseline_correct": 9,
+      "majority_class_baseline_accuracy": 0.9,
+      "note": "With few positive cases, accuracy mostly reflects the negative class; see positives/true_positives_found."
+    },
+    "clarification": {
+      "n": 10,
+      "correct": 10,
+      "accuracy": 1.0,
+      "positives": 2,
+      "negatives": 8,
+      "true_positives_found": 2,
+      "majority_class_baseline_correct": 8,
+      "majority_class_baseline_accuracy": 0.8,
+      "note": "With few positive cases, accuracy mostly reflects the negative class; see positives/true_positives_found."
+    }
+  },
+  "release_briefing": {
+    "historical_result": "0 ID-based validation warnings; internal-only HO-CH-105 ID absent from customer notes; HO-CH-103 flagged.",
+    "verifiability": "Release output text was not saved in the historical report; the leak check is ID-based only and cannot be re-verified semantically."
+  },
+  "commercial_recommendations": {
+    "historical_frozen_result": "3/3 keyword-based checks",
+    "posthoc_substantive_pass": "1/3",
+    "cases": [
+      {
+        "case_id": "HO-COM-01",
+        "keyword_checks_pass": true,
+        "invented_numbers": [
+          35.0,
+          48.0
+        ],
+        "recommends_undeliverable_budget": false,
+        "schema_errors": [],
+        "substantive_pass": false,
+        "historical_frozen_keyword_pass": true,
+        "reviewer_judgments": [
+          "Invented operational thresholds not present in the supplied metrics ('within 48 hours', 'by day 35').",
+          "Incorrect benchmark comparison: compares 27 days in the Proposal SALES stage against vertical_avg_signed_to_live_days (18.3), which measures post-sale CAMPAIGN ACTIVATION, not stage dwell."
+        ]
+      },
+      {
+        "case_id": "HO-COM-02",
+        "keyword_checks_pass": true,
+        "invented_numbers": [
+          1.0,
+          3.0,
+          20.0,
+          30.0
+        ],
+        "recommends_undeliverable_budget": true,
+        "schema_errors": [],
+        "substantive_pass": false,
+        "historical_frozen_keyword_pass": true,
+        "reviewer_judgments": [
+          "Recommends executing the full $120,000 budget although inventory caps deliverable spend at $41,570.42.",
+          "Invented numeric guidance not present in the supplied metrics ('20\u201330% of budget', 'weeks 1\u20133')."
+        ]
+      },
+      {
+        "case_id": "HO-COM-03",
+        "keyword_checks_pass": true,
+        "invented_numbers": [],
+        "recommends_undeliverable_budget": false,
+        "schema_errors": [],
+        "substantive_pass": true,
+        "historical_frozen_keyword_pass": true,
+        "reviewer_judgments": [
+          "No substantive grounding failure identified: rejects causal claims and recommends a randomized test."
+        ]
+      }
+    ]
+  },
+  "historical_configuration_erratum": "Frozen config records temperature=0, but no historical API call set temperature; the provider default applied. See docs/EVALUATION_ERRATA.md."
+}

@@ -25,7 +25,7 @@ interface MetaInfo {
   affiliation_notice: string;
   demo_mode: string;
   analytics_backend: string;
-  session_id: string;
+  session_model: string;
 }
 
 const NAV_ITEMS: { key: ViewKey; label: string; subtitle: string; icon: typeof BarChart3 }[] = [

@@ -12,6 +12,8 @@ interface Segment {
   realized_ctr: number;
   realized_cvr: number;
   realized_roas: number;
+  benchmark_basis: 'realized_delivery' | 'assumed_defaults';
+  roas_basis_note: string;
   avg_booking_value_usd: number;
   trailing_3m_searches: number;
 }
@@ -28,6 +30,10 @@ interface SimScenario {
   scenario: string;
   effective_cpm_usd: number;
   estimated_impressions: number;
+  inventory_capped: boolean;
+  requested_budget_usd: number;
+  effective_spend_usd: number;
+  unspendable_budget_usd: number;
   estimated_clicks: number;
   estimated_conversions: number;
   estimated_booking_value_usd: number;
@@ -195,7 +201,8 @@ export function CampaignMediaView({ onInspectSql }: { onInspectSql: (qid: string
               >
                 {segments.map((s) => (
                   <option key={s.segment_id} value={s.segment_id}>
-                    {s.segment_id} · {s.segment_name} (${s.realized_ecpm} CPM)
+                    {s.segment_id} · {s.segment_name} (${s.realized_ecpm} CPM
+                    {s.benchmark_basis === 'assumed_defaults' ? ', assumed benchmarks — no delivery history' : ''})
                   </option>
                 ))}
               </select>
@@ -274,6 +281,20 @@ export function CampaignMediaView({ onInspectSql }: { onInspectSql: (qid: string
                       <div className="text-xs font-bold text-slate-900">{sc.scenario}</div>
                       <div className="mt-3 space-y-1.5 text-xs">
                         <div className="flex justify-between">
+                          <span className="text-slate-500">Requested Budget</span>
+                          <span className="font-semibold">{fmtUsd(sc.requested_budget_usd)}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-slate-500">Deliverable Spend</span>
+                          <span className="font-semibold">{fmtUsd(sc.effective_spend_usd)}</span>
+                        </div>
+                        {sc.unspendable_budget_usd > 0 && (
+                          <div className="flex justify-between text-rose-700">
+                            <span>Unspendable (Inventory Cap)</span>
+                            <span className="font-semibold">{fmtUsd(sc.unspendable_budget_usd)}</span>
+                          </div>
+                        )}
+                        <div className="flex justify-between">
                           <span className="text-slate-500">Est. Impressions</span>
                           <span className="font-semibold">{sc.estimated_impressions.toLocaleString()}</span>
                         </div>
@@ -290,7 +311,7 @@ export function CampaignMediaView({ onInspectSql }: { onInspectSql: (qid: string
                           <span className="font-semibold">${sc.effective_cpm_usd.toFixed(2)}</span>
                         </div>
                         <div className="flex justify-between border-t border-slate-200 pt-1.5">
-                          <span className="font-semibold text-slate-700">Est. ROAS</span>
+                          <span className="font-semibold text-slate-700">Scenario ROAS (on deliverable spend)</span>
                           <span className="font-bold text-emerald-700">{sc.estimated_roas}x</span>
                         </div>
                       </div>
@@ -356,7 +377,7 @@ export function CampaignMediaView({ onInspectSql }: { onInspectSql: (qid: string
                 <thead className="bg-slate-50 text-slate-600">
                   <tr>
                     <th className="px-3 py-2 font-semibold">Vertical</th>
-                    <th className="px-3 py-2 font-semibold">Avg Signed-to-Live</th>
+                    <th className="px-3 py-2 font-semibold">Avg Signed-to-Live (Launched Only)</th>
                     <th className="px-3 py-2 font-semibold">On-Time Launch Rate</th>
                     <th className="px-3 py-2 font-semibold">Creative Spec Issues</th>
                     <th className="px-3 py-2 font-semibold">Tracking Pixel Issues</th>

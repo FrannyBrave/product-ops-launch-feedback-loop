@@ -32,6 +32,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT_DIR / "evals" / "benchmark_config.json"
 RELEASES_PATH = ROOT_DIR / "data" / "meridian" / "shipped_releases.json"
 REPORT_DIR = ROOT_DIR / "evals" / "reports"
+CORRECTIONS_PATH = ROOT_DIR / "evals" / "datasets" / "stage6_expectation_corrections.json"
 
 
 def _macro_f1(y_true: list[str], y_pred: list[str]) -> float:
@@ -47,11 +48,23 @@ def _macro_f1(y_true: list[str], y_pred: list[str]) -> float:
     return round(sum(f1s) / max(1, len(f1s)), 4)
 
 
-def run_evaluation(mode: str = "replay", split: str = "heldout", max_budget_usd: float = 15.0) -> dict[str, Any]:
+def run_evaluation(
+    mode: str = "replay",
+    split: str = "heldout",
+    max_budget_usd: float = 15.0,
+    out_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Stage 3 deterministic regression suite. Pass out_dir (e.g. a pytest tmp_path) to avoid rewriting
+    the tracked report in evals/reports/."""
     t_start = time.perf_counter()
     cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
-    gt_path = ROOT_DIR / cfg["splits"][split]
+    split_path = cfg["splits"].get(split)
+    if not split_path:
+        raise ValueError(f"Split '{split}' has no dataset in benchmark_config.json.")
+    gt_path = ROOT_DIR / split_path
     gt = json.loads(gt_path.read_text(encoding="utf-8"))
+    corrections = json.loads(CORRECTIONS_PATH.read_text(encoding="utf-8")) if CORRECTIONS_PATH.exists() else {}
+    verdict_overrides = corrections.get("experiment_verdict_supersessions", {})
 
     analytics = AnalyticsRunner(backend="duckdb")
     ai = AIService(mode=mode, max_budget_usd=max_budget_usd)
@@ -140,11 +153,16 @@ def run_evaluation(mode: str = "replay", split: str = "heldout", max_budget_usd:
 
     # Experimentation statistical & causal guardrails
     exp_map = {e["experiment_id"]: e for e in analytics.query_duckdb_raw("SELECT * FROM growth_experiments")}
-    exp_hits = sum(
-        1
-        for ec in gt["experiments"]
-        if analyze_experiment(exp_map[ec["experiment_id"]])["verdict_code"] == ec["expected_verdict"]
-    )
+    applied_corrections = []
+    exp_hits = 0
+    for ec in gt["experiments"]:
+        expected = ec["expected_verdict"]
+        override = verdict_overrides.get(ec["experiment_id"])
+        if override and override["original_expected_verdict"] == expected:
+            expected = override["corrected_expected_verdict"]
+            applied_corrections.append({"experiment_id": ec["experiment_id"], **override})
+        if analyze_experiment(exp_map[ec["experiment_id"]])["verdict_code"] == expected:
+            exp_hits += 1
     exp_acc = round(exp_hits / max(1, len(gt["experiments"])), 4)
 
     # 9: Product feedback routing, distinct-account theme count, escalations, release briefings
@@ -182,6 +200,7 @@ def run_evaluation(mode: str = "replay", split: str = "heldout", max_budget_usd:
             "total_cost_usd": round(ai.ledger.total_cost_usd, 6) if ai.mode == "live" else 0.0,
             "max_budget_usd": ai.ledger.max_budget_usd,
         },
+        "fixture_corrections_applied": applied_corrections,
         "metrics": {
             "1_account_qualification_macro_f1": tier_macro_f1,
             "1_tier_a_recall": tier_a_recall,
@@ -216,8 +235,9 @@ def run_evaluation(mode: str = "replay", split: str = "heldout", max_budget_usd:
         ),
     }
 
-    REPORT_DIR.mkdir(parents=True, exist_ok=True)
-    out_json = REPORT_DIR / f"eval_{split}_{ai.mode}.json"
+    target_dir = out_dir or REPORT_DIR
+    target_dir.mkdir(parents=True, exist_ok=True)
+    out_json = target_dir / f"eval_{split}_{ai.mode}.json"
     out_json.write_text(json.dumps(report, indent=2), encoding="utf-8")
     return report
 
@@ -227,8 +247,9 @@ def main() -> None:
     parser.add_argument("--mode", choices=["replay", "live"], default="replay")
     parser.add_argument("--split", choices=["heldout"], default="heldout")
     parser.add_argument("--max-budget-usd", type=float, default=15.0)
+    parser.add_argument("--out-dir", type=Path, default=None, help="Write the report here instead of evals/reports/.")
     args = parser.parse_args()
-    rep = run_evaluation(mode=args.mode, split=args.split, max_budget_usd=args.max_budget_usd)
+    rep = run_evaluation(mode=args.mode, split=args.split, max_budget_usd=args.max_budget_usd, out_dir=args.out_dir)
     print(json.dumps(rep, indent=2))
     if not rep["all_gates_passed"]:
         raise SystemExit(1)

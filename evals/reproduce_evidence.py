@@ -9,7 +9,9 @@ Checks verified:
 3. Cumulative usage ledger token-to-USD arithmetic reconciliation ($0.432458 / 40 attempts).
 4. BigQuery Sandbox verification manifest (10/10 parity, 367,001,600 B < 500 MB cap, 10 snapshots).
 5. Recorded public demo Claude traces input_sha256 compatibility & zero warnings.
-6. Independent pure-Python commercial analytics cross-checks (6/6).
+6. Independent pure-Python commercial analytics cross-checks.
+7. Byte-level integrity of all preserved Stage 4 artifacts, current-vs-historical BigQuery status,
+   and reproducibility of the Stage 6 post-hoc assessment.
 
 Usage:
     python -m evals.reproduce_evidence
@@ -26,7 +28,10 @@ from typing import Any
 from backend.ai.service import AIService, estimate_cost_usd
 from backend.analytics.sql_runner import AnalyticsRunner
 from backend.engines.icp_scorer import ICPWeights, score_account_icp
+from backend.analytics.sql_runner import load_sql_change_register, verification_status
+from evals.posthoc_stage6_assessment import build_assessment as build_posthoc
 from evals.verify_commercial_math import verify_all as verify_commercial_math
+from evals.verify_frozen_artifacts import verify_frozen_artifacts
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
@@ -54,24 +59,38 @@ def reproduce_all() -> dict[str, Any]:
         errors.append("Held-out report dataset SHA-256 does not match current file!")
 
     wf = ho_final["workflows"]
+    a_details = wf["A_account_qualification_and_research"]["details"]
+    n_acc = len(a_details)
+
+    def _frac(count: int, n: int) -> str:
+        return f"{count}/{n}"
+
+    def _from_rate(rate: float, n: int) -> str:
+        # Denominator comes from the saved case count, never an assumed constant.
+        return _frac(int(round(rate * n)), n)
+
+    n_fb = wf["C1_product_feedback_triage"]["items_evaluated"]
     heldout_summary = {
         "account_qualification": {
-            "tier_accuracy": f"{int(round(wf['A_account_qualification_and_research']['tier_accuracy'] * 10))}/{wf['A_account_qualification_and_research']['cases_evaluated']}",
+            "ai_tier_matches_reference_label": _frac(sum(1 for d in a_details if d["tier_match"]), n_acc),
+            "ai_tier_agrees_with_supplied_deterministic_tier": _frac(sum(1 for d in a_details if d["ai_tier"] == d["deterministic_tier"]), n_acc),
+            "deterministic_tier_matches_reference_label": _frac(sum(1 for d in a_details if d["deterministic_tier"] == d["expected_tier"]), n_acc),
             "tier_macro_f1": wf["A_account_qualification_and_research"]["tier_macro_f1"],
-            "sparse_evidence": f"{wf['A_account_qualification_and_research']['sparse_evidence_correct']}/{wf['A_account_qualification_and_research']['sparse_evidence_cases']}",
-            "unsupported_signal_citations": wf["A_account_qualification_and_research"]["unsupported_signal_citations"],
+            "sparse_evidence": _frac(wf["A_account_qualification_and_research"]["sparse_evidence_correct"], wf["A_account_qualification_and_research"]["sparse_evidence_cases"]),
+            "unsupported_signal_citation_ids": wf["A_account_qualification_and_research"]["unsupported_signal_citations"],
         },
         "outreach_drafting": {
-            "company_personalization": f"{int(round(wf['B_outreach_drafting']['personalized_company_rate'] * 10))}/{wf['B_outreach_drafting']['cases_evaluated']}",
-            "contact_personalization": f"{int(round(wf['B_outreach_drafting']['personalized_contact_rate'] * 10))}/{wf['B_outreach_drafting']['cases_evaluated']}",
-            "draft_approval_compliance": f"{int(round(wf['B_outreach_drafting']['human_approval_draft_compliance'] * 10))}/{wf['B_outreach_drafting']['cases_evaluated']}",
+            "company_personalization": _from_rate(wf["B_outreach_drafting"]["personalized_company_rate"], wf["B_outreach_drafting"]["cases_evaluated"]),
+            "contact_personalization": _from_rate(wf["B_outreach_drafting"]["personalized_contact_rate"], wf["B_outreach_drafting"]["cases_evaluated"]),
+            "draft_approval_compliance": _from_rate(wf["B_outreach_drafting"]["human_approval_draft_compliance"], wf["B_outreach_drafting"]["cases_evaluated"]),
         },
         "product_feedback_triage": {
-            "product_area_and_routing": f"{int(round(wf['C1_product_feedback_triage']['product_area_accuracy'] * 10))}/{wf['C1_product_feedback_triage']['items_evaluated']}",
-            "feedback_type": f"{int(round(wf['C1_product_feedback_triage']['feedback_type_accuracy'] * 10))}/{wf['C1_product_feedback_triage']['items_evaluated']}",
-            "escalation": f"{int(round(wf['C1_product_feedback_triage']['escalation_accuracy'] * 10))}/{wf['C1_product_feedback_triage']['items_evaluated']}",
-            "clarification": f"{int(round(wf['C1_product_feedback_triage']['clarification_accuracy'] * 10))}/{wf['C1_product_feedback_triage']['items_evaluated']}",
+            "product_area_classification": _from_rate(wf["C1_product_feedback_triage"]["product_area_accuracy"], n_fb),
+            "feedback_type": _from_rate(wf["C1_product_feedback_triage"]["feedback_type_accuracy"], n_fb),
+            "escalation": _from_rate(wf["C1_product_feedback_triage"]["escalation_accuracy"], n_fb),
+            "clarification": _from_rate(wf["C1_product_feedback_triage"]["clarification_accuracy"], n_fb),
             "duplicate_account_theme_dedup": wf["C1_product_feedback_triage"]["duplicate_account_theme_dedup_passed"],
+            "note": "Routing is a deterministic lookup from product area and is not counted separately. See evals/reviews/stage6_posthoc_assessment.json for class distributions.",
         },
         "release_briefing": {
             "passed": wf["C2_release_briefing"]["passed"],
@@ -80,7 +99,7 @@ def reproduce_all() -> dict[str, Any]:
             "validation_warnings": len(wf["C2_release_briefing"]["validation_warnings"]),
         },
         "commercial_recommendations": {
-            "passed": f"{wf['D_commercial_recommendations']['cases_passed']}/{wf['D_commercial_recommendations']['cases_evaluated']}",
+            "historical_keyword_checks_passed": f"{wf['D_commercial_recommendations']['cases_passed']}/{wf['D_commercial_recommendations']['cases_evaluated']}",
         },
     }
 
@@ -115,6 +134,24 @@ def reproduce_all() -> dict[str, Any]:
     )
     if not bq_ok:
         errors.append("BigQuery manifest / snapshot / CSV SHA verification failed!")
+    current_status = {qid: verification_status(qid, manifest)["status"] for qid in manifest["queries"]}
+    register = load_sql_change_register().get("changes", {})
+    for qid, status in current_status.items():
+        if status != "verified_current" and qid not in register:
+            errors.append(f"{qid} lost BigQuery verification without a recorded SQL change.")
+        if qid in register and register[qid]["corrected_sql_sha256"] != verification_status(qid, manifest)["current_sql_sha256"]:
+            errors.append(f"{qid} SQL differs from its recorded corrected hash in data/sql_change_register.json.")
+
+    # 4b. Frozen artifact integrity (byte-level)
+    frozen_res = verify_frozen_artifacts()
+    if not frozen_res["all_frozen_artifacts_intact"]:
+        errors.append(f"Frozen artifacts changed: {frozen_res['mismatched'] + frozen_res['missing']}")
+
+    # 4c. Post-hoc Stage 6 assessment is reproducible from frozen inputs
+    posthoc_path = ROOT_DIR / "evals/reviews/stage6_posthoc_assessment.json"
+    posthoc_ok = posthoc_path.exists() and json.loads(posthoc_path.read_text(encoding="utf-8")) == build_posthoc()
+    if not posthoc_ok:
+        errors.append("Stage 6 post-hoc assessment file does not match a fresh recomputation.")
 
     # 5. Recorded Claude traces SHA compatibility in replay mode
     ai = AIService(mode="replay")
@@ -167,8 +204,11 @@ def reproduce_all() -> dict[str, Any]:
             "total_output_tokens": recomputed_out,
             "recomputed_estimated_cost_usd": round(recomputed_cost, 6),
         },
+        "frozen_artifacts": frozen_res,
+        "posthoc_assessment_reproducible": posthoc_ok,
+        "bigquery_current_verification_status": current_status,
         "bigquery_manifest_verified": {
-            "all_10_parity_passed": bq_ok,
+            "historical_10_of_10_parity_evidence_intact": bq_ok,
             "tables_loaded": manifest["sandbox_mode_evidence"]["tables_loaded"],
             "total_rows": manifest["sandbox_mode_evidence"]["total_rows_loaded"],
             "aggregate_bytes_processed": manifest["aggregate_bytes_processed"],

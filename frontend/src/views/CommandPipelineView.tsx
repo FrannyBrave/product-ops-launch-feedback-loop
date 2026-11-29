@@ -9,9 +9,20 @@ interface DashboardData {
     attainment_rate: number;
     qualified_pipeline_usd: number;
     weighted_pipeline_usd: number;
-    win_rate: number;
-    median_sales_cycle_days: number;
+    q4_qualified_pipeline_usd: number;
+    post_q4_qualified_pipeline_usd: number;
+    q4_remaining_target_gap_usd: number;
+    q4_coverage_vs_full_target_x: number | null;
+    q4_coverage_vs_remaining_gap_x: number | null;
+    win_rate: number | null;
+    closed_deal_count: number;
+    median_sales_cycle_days: number | null;
     avg_signed_to_live_days: number;
+    launched_campaign_count: number;
+    outstanding_campaign_count: number;
+    outstanding_campaign_max_age_days: number | null;
+    slowest_vertical: string | null;
+    slowest_vertical_avg_signed_to_live_days: number | null;
     stalled_deal_count: number;
     stalled_pipeline_usd: number;
   };
@@ -21,7 +32,10 @@ interface DashboardData {
     annual_target_revenue_usd: number;
     attainment_rate: number;
     qualified_pipeline_usd: number;
-    q4_pipeline_coverage_x: number;
+    q4_qualified_pipeline_usd: number;
+    post_q4_qualified_pipeline_usd: number;
+    q4_coverage_vs_full_target_x: number | null;
+    q4_coverage_vs_remaining_gap_x: number | null;
     blended_roas: number;
   }[];
   funnel_stages: {
@@ -34,11 +48,11 @@ interface DashboardData {
   }[];
   monthly_forecast: {
     month_ym: string;
-    quarter: string;
-    target_revenue_usd: number;
-    realized_spend_usd: number;
-    weighted_open_pipeline_usd: number;
-    projected_total_usd: number;
+    quarter: string | null;
+    within_target_period: boolean;
+    target_revenue_usd: number | null;
+    delivered_media_spend_usd: number;
+    weighted_open_bookings_usd: number;
   }[];
   provenance: { engine_badge: string };
 }
@@ -67,7 +81,10 @@ interface PipelineData {
     estimated_headroom_usd: number;
   }[];
   estimated_expansion_opportunity_usd: number;
+  expansion_sizing_assumption: string;
 }
+
+const fmtX = (v: number | null | undefined) => (v == null ? '—' : `${v.toFixed(2)}x`);
 
 const VERTICALS = ['All', 'DMO', 'Hotel & Resort', 'Airline', 'Cruise & Mobility', 'Travel Fintech'];
 
@@ -92,7 +109,10 @@ export function CommandPipelineView({ onInspectSql }: { onInspectSql: (qid: stri
   }
 
   const maxFunnel = Math.max(1, ...dash.funnel_stages.map((s) => s.opps_reached));
-  const maxMonth = Math.max(1, ...dash.monthly_forecast.map((m) => Math.max(m.target_revenue_usd, m.projected_total_usd)));
+  const maxMonth = Math.max(
+    1,
+    ...dash.monthly_forecast.map((m) => Math.max(m.target_revenue_usd ?? 0, m.delivered_media_spend_usd, m.weighted_open_bookings_usd)),
+  );
 
   return (
     <div className="space-y-6">
@@ -128,7 +148,7 @@ export function CommandPipelineView({ onInspectSql }: { onInspectSql: (qid: stri
       {/* KPI Strip */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-          <div className="text-[11px] font-medium text-slate-500">Realized Media Revenue</div>
+          <div className="text-[11px] font-medium text-slate-500">Delivered Media Revenue (YTD)</div>
           <div className="mt-1 text-2xl font-bold text-slate-900">{fmtUsd(dash.kpis.realized_revenue_usd)}</div>
           <div className="mt-1 text-xs text-emerald-700">
             {fmtPct(dash.kpis.attainment_rate)} of {fmtUsd(dash.kpis.annual_target_revenue_usd)} target
@@ -137,17 +157,32 @@ export function CommandPipelineView({ onInspectSql }: { onInspectSql: (qid: stri
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
           <div className="text-[11px] font-medium text-slate-500">Qualified Open Pipeline</div>
           <div className="mt-1 text-2xl font-bold text-slate-900">{fmtUsd(dash.kpis.qualified_pipeline_usd)}</div>
-          <div className="mt-1 text-xs text-slate-500">Weighted: {fmtUsd(dash.kpis.weighted_pipeline_usd)}</div>
+          <div className="mt-1 text-xs text-slate-500">
+            Q4-closing: {fmtUsd(dash.kpis.q4_qualified_pipeline_usd)} · after Q4: {fmtUsd(dash.kpis.post_q4_qualified_pipeline_usd)}
+          </div>
+          <div className="text-xs text-slate-500">
+            Q4 coverage: {fmtX(dash.kpis.q4_coverage_vs_full_target_x)} of target · {fmtX(dash.kpis.q4_coverage_vs_remaining_gap_x)} of remaining gap
+          </div>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
           <div className="text-[11px] font-medium text-slate-500">Win Rate & Sales Cycle</div>
           <div className="mt-1 text-2xl font-bold text-slate-900">{fmtPct(dash.kpis.win_rate)}</div>
-          <div className="mt-1 text-xs text-slate-500">Median cycle: {dash.kpis.median_sales_cycle_days} days</div>
+          <div className="mt-1 text-xs text-slate-500">
+            {dash.kpis.closed_deal_count} closed deals · median won cycle: {dash.kpis.median_sales_cycle_days ?? '—'} days
+          </div>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-          <div className="text-[11px] font-medium text-slate-500">Avg Signed-to-Live</div>
+          <div className="text-[11px] font-medium text-slate-500">Avg Signed-to-Live (Launched Only)</div>
           <div className="mt-1 text-2xl font-bold text-slate-900">{dash.kpis.avg_signed_to_live_days}d</div>
-          <div className="mt-1 text-xs text-amber-700">Hotel vertical averages 18.3d</div>
+          <div className="mt-1 text-xs text-amber-700">
+            {dash.kpis.launched_campaign_count} launched · {dash.kpis.outstanding_campaign_count} outstanding
+            {dash.kpis.outstanding_campaign_max_age_days != null ? ` (oldest ${dash.kpis.outstanding_campaign_max_age_days}d)` : ''}
+          </div>
+          {dash.kpis.slowest_vertical && vertical === 'All' && (
+            <div className="text-xs text-slate-500">
+              Slowest: {dash.kpis.slowest_vertical} {dash.kpis.slowest_vertical_avg_signed_to_live_days}d
+            </div>
+          )}
         </div>
         <div className="rounded-xl border border-rose-200 bg-rose-50/60 p-4 shadow-xs">
           <div className="text-[11px] font-medium text-rose-700">Stalled Deals (&gt;14d)</div>
@@ -191,8 +226,11 @@ export function CommandPipelineView({ onInspectSql }: { onInspectSql: (qid: stri
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">Monthly Spend + Weighted Forecast vs. Target</h2>
-              <p className="text-xs text-slate-500">Realized spend (indigo) + weighted open pipeline (emerald) vs. target line</p>
+              <h2 className="text-sm font-semibold text-slate-900">Monthly Delivered Spend vs. Target · Weighted Open Bookings</h2>
+              <p className="text-xs text-slate-500">
+                Delivered spend (indigo) vs. target (dashed). Weighted open bookings by expected close month (emerald) are a separate
+                bookings indicator, not recognized revenue, and are not added to delivered spend. Grey labels = no target set.
+              </p>
             </div>
             <button onClick={() => onInspectSql('09_revenue_forecast_scenarios')} className="text-xs font-medium text-indigo-600 hover:underline">
               SQL →
@@ -200,23 +238,29 @@ export function CommandPipelineView({ onInspectSql }: { onInspectSql: (qid: stri
           </div>
           <div className="flex h-48 items-end gap-2 pt-4">
             {dash.monthly_forecast.map((m) => {
-              const realH = Math.round((m.realized_spend_usd / maxMonth) * 100);
-              const pipeH = Math.round((m.weighted_open_pipeline_usd / maxMonth) * 100);
-              const tgtH = Math.round((m.target_revenue_usd / maxMonth) * 100);
+              const realH = Math.round((m.delivered_media_spend_usd / maxMonth) * 100);
+              const pipeH = Math.round((m.weighted_open_bookings_usd / maxMonth) * 100);
+              const tgtH = m.target_revenue_usd != null ? Math.round((m.target_revenue_usd / maxMonth) * 100) : null;
               return (
                 <div key={m.month_ym} className="group relative flex flex-1 flex-col items-center">
                   <div className="relative flex h-36 w-full items-end justify-center gap-0.5">
-                    <div className="flex h-full w-full flex-col justify-end overflow-hidden rounded-t bg-slate-100">
-                      <div style={{ height: `${pipeH}%` }} className="w-full bg-emerald-400" title={`Weighted Pipeline: ${fmtUsd(m.weighted_open_pipeline_usd)}`} />
-                      <div style={{ height: `${realH}%` }} className="w-full bg-indigo-600" title={`Realized: ${fmtUsd(m.realized_spend_usd)}`} />
+                    <div className="flex h-full w-1/2 flex-col justify-end overflow-hidden rounded-t bg-slate-100">
+                      <div style={{ height: `${realH}%` }} className="w-full bg-indigo-600" title={`Delivered spend: ${fmtUsd(m.delivered_media_spend_usd)}`} />
                     </div>
-                    <div
-                      style={{ bottom: `${tgtH}%` }}
-                      className="pointer-events-none absolute left-0 right-0 border-t-2 border-dashed border-amber-500"
-                      title={`Target: ${fmtUsd(m.target_revenue_usd)}`}
-                    />
+                    <div className="flex h-full w-1/2 flex-col justify-end overflow-hidden rounded-t bg-slate-50">
+                      <div style={{ height: `${pipeH}%` }} className="w-full bg-emerald-400" title={`Weighted open bookings (not revenue): ${fmtUsd(m.weighted_open_bookings_usd)}`} />
+                    </div>
+                    {tgtH != null && (
+                      <div
+                        style={{ bottom: `${tgtH}%` }}
+                        className="pointer-events-none absolute left-0 right-0 border-t-2 border-dashed border-amber-500"
+                        title={`Target: ${fmtUsd(m.target_revenue_usd)}`}
+                      />
+                    )}
                   </div>
-                  <span className="mt-1.5 text-[10px] text-slate-500">{m.month_ym.slice(5)}</span>
+                  <span className={`mt-1.5 text-[10px] ${m.within_target_period ? 'text-slate-500' : 'text-slate-400 italic'}`}>
+                    {m.month_ym.slice(2)}
+                  </span>
                 </div>
               );
             })}
@@ -235,11 +279,13 @@ export function CommandPipelineView({ onInspectSql }: { onInspectSql: (qid: stri
             <thead className="bg-slate-50 text-slate-600">
               <tr>
                 <th className="px-3 py-2 font-semibold">Vertical</th>
-                <th className="px-3 py-2 font-semibold">Realized Revenue</th>
+                <th className="px-3 py-2 font-semibold">Delivered Revenue</th>
                 <th className="px-3 py-2 font-semibold">Annual Target</th>
                 <th className="px-3 py-2 font-semibold">Attainment</th>
-                <th className="px-3 py-2 font-semibold">Qualified Pipeline</th>
-                <th className="px-3 py-2 font-semibold">Q4 Coverage</th>
+                <th className="px-3 py-2 font-semibold">Qualified Pipeline (All)</th>
+                <th className="px-3 py-2 font-semibold">Q4-Closing Pipeline</th>
+                <th className="px-3 py-2 font-semibold">Q4 Coverage vs Target</th>
+                <th className="px-3 py-2 font-semibold">Q4 Coverage vs Remaining Gap</th>
                 <th className="px-3 py-2 font-semibold">Blended ROAS</th>
               </tr>
             </thead>
@@ -251,7 +297,9 @@ export function CommandPipelineView({ onInspectSql }: { onInspectSql: (qid: stri
                   <td className="px-3 py-2.5 text-slate-600">{fmtUsd(v.annual_target_revenue_usd)}</td>
                   <td className="px-3 py-2.5 font-medium">{fmtPct(v.attainment_rate)}</td>
                   <td className="px-3 py-2.5">{fmtUsd(v.qualified_pipeline_usd)}</td>
-                  <td className="px-3 py-2.5">{v.q4_pipeline_coverage_x}x</td>
+                  <td className="px-3 py-2.5">{fmtUsd(v.q4_qualified_pipeline_usd)}</td>
+                  <td className="px-3 py-2.5">{fmtX(v.q4_coverage_vs_full_target_x)}</td>
+                  <td className="px-3 py-2.5">{fmtX(v.q4_coverage_vs_remaining_gap_x)}</td>
                   <td className="px-3 py-2.5 font-semibold text-emerald-700">{v.blended_roas}x</td>
                 </tr>
               ))}
@@ -308,8 +356,9 @@ export function CommandPipelineView({ onInspectSql }: { onInspectSql: (qid: stri
               <div>
                 <h2 className="text-sm font-semibold text-slate-900">High-ROAS Expansion Pool</h2>
                 <p className="text-[11px] text-slate-500">
-                  Est. near-term expansion sizing: <strong className="text-emerald-700">{fmtUsd(pipe.estimated_expansion_opportunity_usd)}</strong>
+                  Illustrative expansion sizing: <strong className="text-emerald-700">{fmtUsd(pipe.estimated_expansion_opportunity_usd)}</strong>
                 </p>
+                <p className="text-[10px] text-slate-400">{pipe.expansion_sizing_assumption}</p>
               </div>
             </div>
             <button onClick={() => onInspectSql('05_advertiser_spend_and_expansion')} className="text-xs font-medium text-indigo-600 hover:underline">

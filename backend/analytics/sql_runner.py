@@ -7,9 +7,11 @@ as live Google BigQuery execution.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -19,12 +21,14 @@ ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 SQL_DIR = ROOT_DIR / "sql" / "bigquery"
 DUCKDB_PATH = ROOT_DIR / "data" / "meridian" / "meridian.duckdb"
 MANIFEST_PATH = ROOT_DIR / "data" / "bigquery_snapshots" / "verification_manifest.json"
+CSV_DIR = ROOT_DIR / "data" / "meridian" / "csv"
+SQL_CHANGE_REGISTER_PATH = ROOT_DIR / "data" / "sql_change_register.json"
 
 QUERY_CATALOG: dict[str, dict[str, str]] = {
     "01_qualified_pipeline_coverage": {
         "title": "Qualified Pipeline Coverage & Attainment by Vertical",
         "domain": "Commercial Command",
-        "description": "Realized media revenue vs. annual targets, qualified open pipeline, Q4 coverage ratio, and blended ROAS.",
+        "description": "Delivered media spend vs. annual targets, qualified open pipeline, Q4-closing pipeline coverage (vs. full Q4 target and vs. remaining Q4 gap), and blended ROAS.",
     },
     "02_funnel_stage_conversion": {
         "title": "Sales Funnel Stage Conversion & Dwell Time",
@@ -62,14 +66,14 @@ QUERY_CATALOG: dict[str, dict[str, str]] = {
         "description": "Channel experiment conversion rates, absolute/relative lift, and observational causal-claim lock flags.",
     },
     "09_revenue_forecast_scenarios": {
-        "title": "Monthly Revenue Realization & Weighted Pipeline Forecast",
+        "title": "Monthly Delivered Spend vs. Target & Weighted Open Bookings",
         "domain": "Commercial Command",
-        "description": "Monthly realized spend combined with probability-weighted open pipeline against monthly revenue targets.",
+        "description": "Monthly delivered media spend vs. targets, shown separately from probability-weighted open bookings by expected close month (non-additive; includes months beyond the target period).",
     },
     "10_product_feedback_revenue_impact": {
         "title": "Product Roadmap RICE & Distinct-Account Revenue Exposure",
         "domain": "Product Intelligence",
-        "description": "Joins product opportunities and feedback themes to distinct-account open pipeline and trailing spend.",
+        "description": "Joins product opportunities to distinct-account open pipeline and dataset-window (Feb–Nov 2026) delivered spend. Exposure is non-additive across opportunities.",
     },
 }
 
@@ -121,9 +125,73 @@ def translate_bigquery_to_duckdb(sql: str) -> str:
 
 
 def load_verification_manifest() -> dict[str, Any]:
+    """Historical Stage 4 BigQuery Sandbox evidence (read-only; never rewritten)."""
     if MANIFEST_PATH.exists():
         return json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     return {"status": "pending_stage4_live_verification", "queries": {}}
+
+
+def load_sql_change_register() -> dict[str, Any]:
+    if SQL_CHANGE_REGISTER_PATH.exists():
+        return json.loads(SQL_CHANGE_REGISTER_PATH.read_text(encoding="utf-8"))
+    return {"changes": {}}
+
+
+def sql_sha256(query_id: str) -> str:
+    return hashlib.sha256((SQL_DIR / f"{query_id}.sql").read_text(encoding="utf-8").encode("utf-8")).hexdigest()
+
+
+@lru_cache(maxsize=1)
+def current_input_dataset_sha256() -> str:
+    """Same construction as scripts/run_bigquery_queries.py::_input_dataset_hash (CSV files are read-only at runtime)."""
+    digests = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(CSV_DIR.glob("*.csv"))}
+    return hashlib.sha256(json.dumps(digests, sort_keys=True, default=str).encode("utf-8")).hexdigest()
+
+
+def verification_status(query_id: str, manifest: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Runtime check: historical BigQuery parity applies ONLY if the SQL text and input data are unchanged."""
+    manifest = manifest if manifest is not None else load_verification_manifest()
+    bq_meta = manifest.get("queries", {}).get(query_id)
+    current_sql_sha = sql_sha256(query_id)
+    historical_ok = bool(
+        bq_meta and bq_meta.get("state") == "DONE" and bq_meta.get("duckdb_parity", {}).get("parity_match") is True
+    )
+    sql_match = bool(bq_meta) and bq_meta.get("sql_sha256") == current_sql_sha
+    data_match = manifest.get("input_dataset_sha256") == current_input_dataset_sha256()
+    if not bq_meta:
+        status = "unverified"
+    elif historical_ok and sql_match and data_match:
+        status = "verified_current"
+    elif not sql_match:
+        status = "pending_revalidation_sql_changed"
+    elif not data_match:
+        status = "pending_revalidation_data_changed"
+    else:
+        status = "historical_execution_not_verified"
+    return {
+        "status": status,
+        "current_sql_sha256": current_sql_sha,
+        "historical_sql_sha256": bq_meta.get("sql_sha256") if bq_meta else None,
+        "sql_hash_matches_historical": sql_match,
+        "input_data_hash_matches_historical": data_match,
+        "historical_job_id": bq_meta.get("job_id") if bq_meta else None,
+        "historical_state": bq_meta.get("state") if bq_meta else None,
+    }
+
+
+def _engine_badge(vstatus: dict[str, Any]) -> str:
+    job = (vstatus.get("historical_job_id") or "")[:8]
+    status = vstatus["status"]
+    if status == "verified_current":
+        return f"DuckDB Local SQL (Matches Historical BigQuery Sandbox Result — Job {job}…; SQL & data hashes re-checked)"
+    if status == "pending_revalidation_sql_changed":
+        return (
+            "DuckDB Local SQL (Corrected Query — Pending Renewed BigQuery Verification; "
+            f"historical Job {job}… verified a superseded SQL version)"
+        )
+    if status == "pending_revalidation_data_changed":
+        return "DuckDB Local SQL (Input Data Changed — Pending Renewed BigQuery Verification)"
+    return "DuckDB Local SQL (Canonical BigQuery Standard SQL — Unverified in Cloud)"
 
 
 class AnalyticsRunner:
@@ -139,18 +207,23 @@ class AnalyticsRunner:
 
     def list_queries(self) -> list[dict[str, Any]]:
         manifest = load_verification_manifest()
+        register = load_sql_change_register().get("changes", {})
         result = []
         for qid, meta in QUERY_CATALOG.items():
             sql_path = SQL_DIR / f"{qid}.sql"
-            bq_meta = manifest.get("queries", {}).get(qid)
+            vstatus = verification_status(qid, manifest)
             result.append({
                 "query_id": qid,
                 **meta,
                 "sql_path": f"sql/bigquery/{qid}.sql",
                 "bigquery_sql": sql_path.read_text(encoding="utf-8") if sql_path.exists() else "",
-                "bigquery_verified": bool(bq_meta and bq_meta.get("state") == "DONE" and bq_meta.get("duckdb_parity", {}).get("parity_match") is True),
-                "bigquery_state": bq_meta.get("state") if bq_meta else "UNVERIFIED",
-                "bigquery_job_id": bq_meta.get("job_id") if bq_meta else None,
+                "bigquery_verified": vstatus["status"] == "verified_current",
+                "verification_status": vstatus["status"],
+                "verification": vstatus,
+                "sql_change_record": register.get(qid),
+                "bigquery_state": vstatus["historical_state"] or "UNVERIFIED",
+                "bigquery_job_id": vstatus["historical_job_id"],
+                "engine_badge": _engine_badge(vstatus),
             })
         return result
 
@@ -161,6 +234,7 @@ class AnalyticsRunner:
         bq_sql = sql_path.read_text(encoding="utf-8")
         manifest = load_verification_manifest()
         bq_meta = manifest.get("queries", {}).get(query_id)
+        vstatus = verification_status(query_id, manifest)
 
         if self.backend == "bigquery":
             rows = self._run_live_bigquery(bq_sql)
@@ -168,12 +242,7 @@ class AnalyticsRunner:
             is_emulated = False
         else:
             rows = self._run_duckdb(translate_bigquery_to_duckdb(bq_sql))
-            if bq_meta and bq_meta.get("state") == "DONE" and bq_meta.get("duckdb_parity", {}).get("parity_match") is True:
-                engine_label = f"DuckDB Local SQL (Parity Verified vs. BigQuery Sandbox — Job {bq_meta['job_id'][:8]}…)"
-            elif bq_meta and bq_meta.get("state") == "BLOCKED_BY_50MB_CAP":
-                engine_label = f"DuckDB Local SQL (BigQuery Dry-Run Validated; Live Halted by 50MB Per-Query Cap)"
-            else:
-                engine_label = "DuckDB Local SQL (Canonical BigQuery Standard SQL — Unverified in Cloud)"
+            engine_label = _engine_badge(vstatus)
             is_emulated = True
 
         return {
@@ -186,6 +255,8 @@ class AnalyticsRunner:
             "is_local_emulation": is_emulated,
             "bigquery_sql": bq_sql,
             "bigquery_verification": bq_meta,
+            "verification_status": vstatus["status"],
+            "verification": vstatus,
             "row_count": len(rows),
             "rows": rows,
         }
@@ -226,7 +297,7 @@ class AnalyticsRunner:
         client = bigquery.Client(project=project)
         job_config = bigquery.QueryJobConfig(
             default_dataset=f"{project}.{dataset}",
-            maximum_bytes_billed=50_000_000,
+            maximum_bytes_billed=int(os.environ.get("BIGQUERY_MAX_BYTES_BILLED", "70000000")),
             use_query_cache=True,
         )
         result = client.query(sql, job_config=job_config).result()

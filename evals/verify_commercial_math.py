@@ -178,6 +178,69 @@ def verify_all() -> dict[str, Any]:
         and math.isclose(popp01_rice_py, float(q10["POPP-01"]["rice_score"]), abs_tol=0.01),
     }
 
+    # 7. Q4 2026 pipeline coverage (Stage 6 corrected definition) — eligible deals must close inside Q4
+    q4_start, q4_end = date(2026, 10, 1), date(2026, 12, 31)
+    qualified = [o for o in opps if o["stage"] in {"Qualified", "Proposal", "Negotiation"}]
+    q4_pipe_py = sum(float(o["amount_usd"]) for o in qualified if q4_start <= date.fromisoformat(o["close_date"]) <= q4_end)
+    post_q4_py = sum(float(o["amount_usd"]) for o in qualified if date.fromisoformat(o["close_date"]) > q4_end)
+    q4_target_py = sum(float(t["target_revenue_usd"]) for t in targets if t["quarter"] == "2026-Q4")
+    q4_delivered_py = sum(float(d["spend_usd"]) for d in delivery if q4_start <= date.fromisoformat(d["report_date"]) <= q4_end)
+    q4_gap_py = max(0.0, q4_target_py - q4_delivered_py)
+    q4_sql_pipe = sum(float(r["q4_qualified_pipeline_usd"]) for r in q01)
+    q4_sql_post = sum(float(r["post_q4_qualified_pipeline_usd"]) for r in q01)
+    per_vertical_ok = True
+    for r in q01:
+        v_q4 = sum(float(o["amount_usd"]) for o in qualified if accounts[o["account_id"]]["vertical"] == r["vertical"]
+                   and q4_start <= date.fromisoformat(o["close_date"]) <= q4_end)
+        v_tgt = sum(float(t["target_revenue_usd"]) for t in targets if t["quarter"] == "2026-Q4" and t["vertical"] == r["vertical"])
+        per_vertical_ok &= math.isclose(round(v_q4 / v_tgt, 3), float(r["q4_coverage_vs_full_target_x"]), abs_tol=0.0011)
+    checks["q4_pipeline_coverage"] = {
+        "q4_closing_qualified_pipeline_py": round(q4_pipe_py, 2),
+        "q4_closing_qualified_pipeline_sql": round(q4_sql_pipe, 2),
+        "post_q4_qualified_pipeline_py": round(post_q4_py, 2),
+        "post_q4_qualified_pipeline_sql": round(q4_sql_post, 2),
+        "q4_target_py": round(q4_target_py, 2),
+        "q4_delivered_spend_py": round(q4_delivered_py, 2),
+        "coverage_vs_full_target_py": round(q4_pipe_py / q4_target_py, 3),
+        "coverage_vs_remaining_gap_py": round(q4_pipe_py / q4_gap_py, 3),
+        "superseded_definition_value_x": round(sum(float(o["amount_usd"]) for o in qualified) / q4_target_py, 3),
+        "match": math.isclose(q4_pipe_py, q4_sql_pipe, abs_tol=0.01) and math.isclose(post_q4_py, q4_sql_post, abs_tol=0.01) and per_vertical_ok,
+    }
+
+    # 8. Forecast series separation and out-of-target-period pipeline (Stage 6 F-07)
+    q09 = runner.execute_allowlisted("09_revenue_forecast_scenarios")["rows"]
+    open_opps = [o for o in opps if o["stage"] not in {"Closed Won", "Closed Lost"}]
+    weighted_all_py = sum(float(o["amount_usd"]) * float(o["probability"]) for o in open_opps)
+    weighted_outside_py = sum(float(o["amount_usd"]) * float(o["probability"]) for o in open_opps if o["close_date"][:7] > "2026-12")
+    weighted_sql = sum(float(r["weighted_open_bookings_usd"]) for r in q09)
+    weighted_outside_sql = sum(float(r["weighted_open_bookings_usd"]) for r in q09 if not r["within_target_period"])
+    delivered_sql = sum(float(r["delivered_media_spend_usd"]) for r in q09)
+    checks["forecast_bookings_vs_delivered"] = {
+        "weighted_open_bookings_py": round(weighted_all_py, 2),
+        "weighted_open_bookings_sql": round(weighted_sql, 2),
+        "weighted_outside_target_period_py": round(weighted_outside_py, 2),
+        "weighted_outside_target_period_sql": round(weighted_outside_sql, 2),
+        "delivered_spend_sql": round(delivered_sql, 2),
+        "no_combined_projection_column": all("projected_total_usd" not in r for r in q09),
+        "match": math.isclose(weighted_all_py, weighted_sql, abs_tol=0.05)
+        and math.isclose(weighted_outside_py, weighted_outside_sql, abs_tol=0.05)
+        and math.isclose(spend_py, delivered_sql, abs_tol=0.05)
+        and all("projected_total_usd" not in r for r in q09),
+    }
+
+    # 9. Statistical engine reference values (published worked examples)
+    from backend.engines.experiments import fisher_exact_two_sided, newcombe_diff_ci
+
+    newcombe = newcombe_diff_ci(48, 80, 56, 70)  # Newcombe (1998): 56/70 vs 48/80 -> [0.0524, 0.3339]
+    fisher = fisher_exact_two_sided(1, 4, 3, 4)  # Fisher tea-tasting 3/4 vs 1/4 -> 0.4857
+    checks["statistical_reference_values"] = {
+        "newcombe_example": list(newcombe),
+        "newcombe_reference": [0.0524, 0.3339],
+        "fisher_example": round(fisher, 4),
+        "fisher_reference": 0.4857,
+        "match": newcombe == (0.0524, 0.3339) and math.isclose(fisher, 0.4857, abs_tol=1e-4),
+    }
+
     all_ok = all(v["match"] for v in checks.values())
     return {"all_independent_checks_passed": all_ok, "checks": checks}
 

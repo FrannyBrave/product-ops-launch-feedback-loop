@@ -345,6 +345,82 @@ def run_subset_with_authorized_cap(
     return manifest
 
 
+def run_stage6_revalidation(
+    project: str,
+    dataset: str,
+    query_ids: list[str],
+    out_dir: Path,
+    per_query_cap: int = 70_000_000,
+    aggregate_cap: int = 100_000_000,
+    location: str = "US",
+) -> dict[str, Any]:
+    """Re-verify CORRECTED queries in BigQuery, writing evidence ONLY to a new directory.
+
+    The historical Stage 4 manifest and snapshots in data/bigquery_snapshots/ are never modified.
+    Requires an explicit, separately authorized invocation; never runs in the public demo.
+    """
+    from google.cloud import bigquery
+
+    out_dir = out_dir.resolve()
+    if out_dir == SNAPSHOT_DIR.resolve():
+        raise RuntimeError("Refusing to write revalidation evidence into the historical snapshot directory.")
+    register = json.loads((ROOT_DIR / "data" / "sql_change_register.json").read_text(encoding="utf-8"))["changes"]
+    unknown = [q for q in query_ids if q not in register]
+    if unknown:
+        raise RuntimeError(f"Queries not in data/sql_change_register.json: {unknown}")
+
+    client = bigquery.Client(project=project, location=location)
+    duck = AnalyticsRunner(backend="duckdb")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    agg_billed = 0
+    agg_processed = 0
+    results: dict[str, Any] = {}
+    for qid in query_ids:
+        sql_text = (SQL_DIR / f"{qid}.sql").read_text(encoding="utf-8")
+        sql_sha = hashlib.sha256(sql_text.encode("utf-8")).hexdigest()
+        if sql_sha != register[qid]["corrected_sql_sha256"]:
+            raise RuntimeError(f"{qid}: current SQL does not match the registered corrected hash. Aborting.")
+        dry_job = client.query(sql_text, job_config=bigquery.QueryJobConfig(default_dataset=f"{project}.{dataset}", dry_run=True, use_query_cache=False))
+        est_bytes = int(dry_job.total_bytes_processed or 0)
+        if est_bytes > per_query_cap or (agg_billed + per_query_cap) > aggregate_cap:
+            raise RuntimeError(f"{qid}: per-query or aggregate cap would be exceeded. Aborting before execution.")
+        job = client.query(sql_text, job_config=bigquery.QueryJobConfig(
+            default_dataset=f"{project}.{dataset}", maximum_bytes_billed=per_query_cap, use_query_cache=False))
+        bq_rows = [
+            {k: (v.isoformat() if hasattr(v, "isoformat") else (float(v) if isinstance(v, Decimal) else v)) for k, v in dict(row.items()).items()}
+            for row in job.result()
+        ]
+        agg_processed += int(job.total_bytes_processed or 0)
+        agg_billed += int(job.total_bytes_billed or 0)
+        parity = _compare_rows(bq_rows, duck.execute_allowlisted(qid)["rows"])
+        (out_dir / f"{qid}.json").write_text(json.dumps(bq_rows, indent=2, default=str), encoding="utf-8")
+        results[qid] = {
+            "job_id": job.job_id,
+            "state": job.state,
+            "per_query_cap_bytes": per_query_cap,
+            "bytes_processed": int(job.total_bytes_processed or 0),
+            "bytes_billed": int(job.total_bytes_billed or 0),
+            "sql_sha256": sql_sha,
+            "superseded_sql_sha256": register[qid]["superseded_sql_sha256"],
+            "result_sha256": _canonical_hash(bq_rows),
+            "row_count": len(bq_rows),
+            "duckdb_parity": parity,
+        }
+    manifest = {
+        "status": "stage6_revalidation",
+        "verified_at": datetime.now(timezone.utc).isoformat(),
+        "gcp_project": project,
+        "dataset": dataset,
+        "input_dataset_sha256": _input_dataset_hash(),
+        "aggregate_cap_bytes": aggregate_cap,
+        "aggregate_bytes_processed": agg_processed,
+        "aggregate_bytes_billed": agg_billed,
+        "queries": results,
+    }
+    (out_dir / "revalidation_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    return manifest
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", required=True, help="GCP Project ID")
@@ -352,7 +428,23 @@ def main() -> None:
     parser.add_argument("--location", default="US", help="BigQuery location")
     parser.add_argument("--only", nargs="+", help="Run only specified query IDs (preserving prior manifest entries)")
     parser.add_argument("--per-query-cap", type=int, default=MAX_BYTES_PER_QUERY, help="Authorized per-query bytes billed cap")
+    parser.add_argument("--revalidate-stage6", nargs="+", metavar="QUERY_ID", help="Re-verify corrected queries into --out-dir (never touches historical evidence)")
+    parser.add_argument("--out-dir", type=Path, default=ROOT_DIR / "data" / "bigquery_revalidation" / "stage6")
+    parser.add_argument("--aggregate-cap", type=int, default=100_000_000)
+    parser.add_argument(
+        "--allow-historical-overwrite",
+        action="store_true",
+        help="Required for the legacy full/--only modes, which REWRITE data/bigquery_snapshots/ (historical Stage 4 evidence).",
+    )
     args = parser.parse_args()
+    if args.revalidate_stage6:
+        run_stage6_revalidation(
+            args.project, args.dataset, args.revalidate_stage6, args.out_dir,
+            per_query_cap=args.per_query_cap, aggregate_cap=args.aggregate_cap, location=args.location,
+        )
+        return
+    if not args.allow_historical_overwrite:
+        raise SystemExit("Legacy modes overwrite historical Stage 4 evidence. Use --revalidate-stage6, or pass --allow-historical-overwrite explicitly.")
     if args.only:
         run_subset_with_authorized_cap(args.project, args.dataset, args.only, per_query_cap=args.per_query_cap, location=args.location)
     else:

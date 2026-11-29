@@ -52,6 +52,14 @@ interface ReleaseBriefing {
   release_date: string;
   draft_banner: string;
   validation_warnings: string[];
+  validation_summary: {
+    internal_only_change_ids: string[];
+    internal_only_excluded_from_customer_notes: string[];
+    internal_only_leaked_ids: string[];
+    needs_info_change_ids: string[];
+    check_scope: string;
+  };
+  provenance: { mode: string; badge: string };
   approval: { approved: boolean; approved_at: string | null };
   result: {
     customer_release_notes: { change_id: string; headline: string; summary: string }[];
@@ -293,7 +301,8 @@ export function ProductIntelView({ onInspectSql }: { onInspectSql: (qid: string)
             <div>
               <h2 className="text-sm font-semibold text-slate-900">Revenue-Linked RICE Prioritization Roadmap</h2>
               <p className="text-xs text-slate-500">
-                Deterministic RICE = (Reach × Impact × Confidence) / Effort joined to distinct-account open pipeline & trailing spend.
+                Deterministic RICE = (Reach × Impact × Confidence) / Effort, shown with distinct-account revenue exposure (open pipeline +
+                Feb–Nov 2026 delivered spend). Exposure is not incremental impact and is non-additive across opportunities.
               </p>
             </div>
             <button onClick={() => onInspectSql('10_product_feedback_revenue_impact')} className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline">
@@ -353,8 +362,18 @@ export function ProductIntelView({ onInspectSql }: { onInspectSql: (qid: string)
                   Release {rel.release} ({rel.release_date}) — Enablement & Briefings
                 </h2>
                 <p className="text-xs text-slate-500">
-                  Internal-only change MTM-315 automatically excluded from customer release notes; missing fields on MTM-309 routed to Needs Info.
+                  {rel.validation_summary.internal_only_change_ids.length === 0
+                    ? 'No internal-only changes in this release.'
+                    : rel.validation_summary.internal_only_leaked_ids.length > 0
+                    ? `WARNING: internal-only change(s) ${rel.validation_summary.internal_only_leaked_ids.join(', ')} appear in customer notes.`
+                    : `Internal-only change(s) ${rel.validation_summary.internal_only_excluded_from_customer_notes.join(', ')} not present in customer release notes (ID check).`}{' '}
+                  {rel.validation_summary.needs_info_change_ids.length > 0 &&
+                    `Needs Info: ${rel.validation_summary.needs_info_change_ids.join(', ')}.`}
                 </p>
+                <p className="text-[10px] text-slate-400">{rel.validation_summary.check_scope}</p>
+                <span className="mt-1 inline-block rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-medium text-indigo-700">
+                  {rel.provenance.badge}
+                </span>
               </div>
               <button
                 onClick={() => toggleReleaseApproval(rel)}

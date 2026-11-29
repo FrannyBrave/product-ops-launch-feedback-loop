@@ -1,0 +1,30 @@
+{
+  "purpose": "Register of canonical SQL changes made AFTER the Stage 4 BigQuery Sandbox verification. Historical cloud evidence in data/bigquery_snapshots/ is preserved unchanged and applies only to the superseded SQL versions listed here. Corrected queries are verified against local DuckDB and independent source-record calculations only, and are PENDING renewed BigQuery verification.",
+  "historical_evidence_ref": {
+    "manifest": "data/bigquery_snapshots/verification_manifest.json",
+    "verified_at": "2026-11-29T19:24:40.882609+00:00",
+    "git_ref_of_superseded_sql": "eb5d859"
+  },
+  "changes": {
+    "01_qualified_pipeline_coverage": {
+      "finding": "Stage 6 F-01",
+      "reason": "Stage 6 F-01: Q4 coverage previously divided ALL open qualified pipeline (incl. $1.516M expected to close in 2027) by the full Q4 target. Corrected to Q4-closing pipeline only, reported against both the full Q4 target and the remaining Q4 target gap; post-Q4 and overdue pipeline surfaced separately.",
+      "superseded_sql_sha256": "2446ea6465a530f68928e2647ec1ca34a910f4d72dbf63f9b679a258df8d4080",
+      "historical_bigquery_job_id": "77ca395c-426c-4b14-baa9-a7ca64e83bfd",
+      "historical_bytes_billed": 52428800,
+      "corrected_sql_sha256": "eab0bb08e45862f7d043a33b1fc8f798f1e3bbfaa344e11e34e55b972175a5da",
+      "corrected_verification": "local DuckDB + independent pure-Python source-record recomputation (evals/verify_commercial_math.py)",
+      "bigquery_status": "PENDING_RENEWED_VERIFICATION"
+    },
+    "09_revenue_forecast_scenarios": {
+      "finding": "Stage 6 F-07",
+      "reason": "Stage 6 F-07: previous version added weighted open bookings to delivered spend as a 'projected total' and silently dropped 2027 close-month pipeline (no target rows). Corrected to report delivered spend and weighted open bookings as separate, non-additive series over all months, flagging months outside the target period.",
+      "superseded_sql_sha256": "aabeab7fdc25c3606fe878575c29b0fb31b52a992f097297e8fadcbe68a67166",
+      "historical_bigquery_job_id": "a66eff9c-ec9f-4f2e-a905-430a7111135b",
+      "historical_bytes_billed": 31457280,
+      "corrected_sql_sha256": "c4ef45ea222217c7cbfbeb9f82ceff1432e453c28c997439545c29b10c255644",
+      "corrected_verification": "local DuckDB + independent pure-Python source-record recomputation (evals/verify_commercial_math.py)",
+      "bigquery_status": "PENDING_RENEWED_VERIFICATION"
+    }
+  }
+}

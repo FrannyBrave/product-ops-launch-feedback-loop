@@ -1,11 +1,12 @@
 export async function apiFetch<T>(path: string, options?: RequestInit): Promise<T> {
+  // Spread caller options first so the merged headers below are not overwritten by options.headers.
   const res = await fetch(path, {
+    ...options,
     credentials: 'include',
     headers: {
       'Content-Type': 'application/json',
       ...(options?.headers || {}),
     },
-    ...options,
   });
   if (!res.ok) {
     const text = await res.text();

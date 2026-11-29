@@ -7,6 +7,7 @@ Always emits explicit uncertainty bounds and a non-guarantee disclaimer.
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
 PLACEMENT_MULTIPLIERS: dict[str, dict[str, float]] = {
@@ -37,14 +38,37 @@ NON_GUARANTEE_DISCLAIMER = (
 )
 
 
+# (cpm_factor, ctr_factor, cvr_factor) applied to the placement-adjusted base benchmarks.
+SCENARIO_FACTORS: dict[str, tuple[float, float, float]] = {
+    "conservative": (1.10, 0.90, 0.85),
+    "base": (1.00, 1.00, 1.00),
+    "upside": (0.92, 1.10, 1.15),
+}
+
+
+def _efficiency(cpm_f: float, ctr_f: float, cvr_f: float) -> float:
+    """Conversions per dollar relative to base (impressions/$ scale with 1/CPM)."""
+    return (ctr_f * cvr_f) / cpm_f
+
+
+def _scenario_label(name: str, cpm_f: float, ctr_f: float, cvr_f: float) -> str:
+    def pct(x: float) -> str:
+        return f"{(x - 1.0) * 100:+.0f}%"
+
+    return (
+        f"{name} (CPM {pct(cpm_f)}, CTR {pct(ctr_f)}, CVR {pct(cvr_f)} ≈ "
+        f"{pct(_efficiency(cpm_f, ctr_f, cvr_f))} conversions per $)"
+    )
+
+
 def simulate_media_plan(
     segment: dict[str, Any],
     budget_usd: float,
     flight_weeks: int,
     placement_mix: str = "app_native_search",
 ) -> dict[str, Any]:
-    if budget_usd <= 0:
-        raise ValueError("budget_usd must be positive.")
+    if not math.isfinite(budget_usd) or budget_usd <= 0:
+        raise ValueError("budget_usd must be a positive, finite number.")
     if flight_weeks < 1 or flight_weeks > 52:
         raise ValueError("flight_weeks must be between 1 and 52.")
 
@@ -77,6 +101,7 @@ def simulate_media_plan(
         impressions = min(unconstrained_impressions, max(1, addressable_impressions))
         inventory_capped = unconstrained_impressions > addressable_impressions
         effective_spend_usd = round((impressions / 1000.0) * s_cpm, 2) if inventory_capped else round(budget_usd, 2)
+        unspendable_budget_usd = round(max(0.0, budget_usd - effective_spend_usd), 2)
         clicks = int(round(impressions * s_ctr))
         conversions = max(0, int(round(clicks * s_cvr)))
         booking_value = round(conversions * avg_booking_val, 2)
@@ -91,7 +116,10 @@ def simulate_media_plan(
             "unconstrained_impressions": unconstrained_impressions,
             "estimated_impressions": impressions,
             "inventory_capped": inventory_capped,
+            "requested_budget_usd": round(budget_usd, 2),
             "effective_spend_usd": effective_spend_usd,
+            "unspendable_budget_usd": unspendable_budget_usd,
+            "budget_utilization_rate": round(effective_spend_usd / budget_usd, 4),
             "estimated_clicks": clicks,
             "estimated_cpc_usd": cpc,
             "estimated_conversions": conversions,
@@ -100,9 +128,9 @@ def simulate_media_plan(
             "estimated_roas": roas,
         }
 
-    conservative = _compute_scenario("Conservative (-20% efficiency)", 1.10, 0.90, 0.85)
-    base = _compute_scenario("Base (Historical Benchmark)", 1.00, 1.00, 1.00)
-    upside = _compute_scenario("Upside (+20% efficiency)", 0.92, 1.10, 1.15)
+    conservative = _compute_scenario(_scenario_label("Conservative", *SCENARIO_FACTORS["conservative"]), *SCENARIO_FACTORS["conservative"])
+    base = _compute_scenario("Base (Historical Benchmark)", *SCENARIO_FACTORS["base"])
+    upside = _compute_scenario(_scenario_label("Upside", *SCENARIO_FACTORS["upside"]), *SCENARIO_FACTORS["upside"])
 
     inventory_utilization = round(base["estimated_impressions"] / max(1, addressable_impressions), 3)
     saturation_warning = None
@@ -144,7 +172,13 @@ def simulate_media_plan(
             "clicks": "impressions * (benchmark_ctr * placement_ctr_multiplier)",
             "conversions": "clicks * (benchmark_cvr * placement_cvr_multiplier)",
             "attributed_booking_value": "conversions * avg_booking_value_usd",
-            "roas": "attributed_booking_value / budget_usd",
+            "roas": "attributed_booking_value / effective_spend_usd (deliverable spend, not requested budget)",
+            "effective_spend": "min(requested budget, addressable impressions / 1000 * effective_cpm)",
+            "scenario_conversions_per_dollar_factor": "(ctr_factor * cvr_factor) / cpm_factor relative to base",
+        },
+        "scenario_factors": {
+            k: {"cpm_factor": f[0], "ctr_factor": f[1], "cvr_factor": f[2], "conversions_per_dollar_vs_base": round(_efficiency(*f) - 1.0, 4)}
+            for k, f in SCENARIO_FACTORS.items()
         },
         "assumptions": [
             f"Uses trailing historical segment benchmarks from {segment.get('historical_campaigns', 0)} Meridian campaigns (eCPM ${base_cpm:.2f}, CTR {base_ctr*100:.2f}%, CVR {base_cvr*100:.2f}%).",

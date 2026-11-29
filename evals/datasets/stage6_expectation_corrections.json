@@ -1,0 +1,16 @@
+{
+  "purpose": "Stage 6 overlay for the Stage 3 deterministic regression fixture (evals/datasets/heldout_ground_truth.json). The original fixture file is preserved unchanged; run_eval.py applies these documented supersessions and reports them.",
+  "applies_to": "evals/datasets/heldout_ground_truth.json",
+  "experiment_verdict_supersessions": {
+    "EXP-001": {
+      "original_expected_verdict": "scale",
+      "corrected_expected_verdict": "iterate",
+      "reason": "Stage 6 F-02: the corrected engine removes the artificial 200/arm adequacy cap. EXP-001 is significant (p = 0.0093) but its smaller arm (340) is below the planned 394/arm for 80% power at the single 6 pp planning MDE, so it is 'Iterate (Significant but Underpowered — Replicate)', not 'Scale'."
+    },
+    "EXP-002": {
+      "original_expected_verdict": "iterate",
+      "corrected_expected_verdict": "in_progress",
+      "reason": "Stage 6 F-02: EXP-002 has status 'Running'; running fixed-horizon experiments receive no interim verdict."
+    }
+  }
+}

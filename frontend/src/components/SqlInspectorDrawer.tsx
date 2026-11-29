@@ -10,8 +10,16 @@ interface QueryMeta {
   sql_path: string;
   bigquery_sql: string;
   bigquery_verified: boolean;
+  verification_status: string;
   bigquery_job_id: string | null;
 }
+
+const STATUS_LABEL: Record<string, string> = {
+  verified_current: 'BigQuery-verified (current SQL & data)',
+  pending_revalidation_sql_changed: 'Corrected — pending BigQuery re-verification',
+  pending_revalidation_data_changed: 'Data changed — pending re-verification',
+  unverified: 'Not verified in BigQuery',
+};
 
 interface QueryExecResult {
   query_id: string;
@@ -101,6 +109,9 @@ export function SqlInspectorDrawer({
                   <div className="font-semibold">{q.query_id.slice(0, 2)} · {q.domain}</div>
                   <div className={`mt-0.5 line-clamp-2 ${selectedId === q.query_id ? 'text-indigo-100' : 'text-slate-500'}`}>
                     {q.title}
+                  </div>
+                  <div className={`mt-0.5 text-[10px] ${q.bigquery_verified ? 'text-emerald-600' : 'text-amber-600'} ${selectedId === q.query_id ? '!text-white/90' : ''}`}>
+                    {STATUS_LABEL[q.verification_status] ?? q.verification_status}
                   </div>
                 </button>
               ))}

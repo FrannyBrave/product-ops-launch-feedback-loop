@@ -91,7 +91,7 @@ def build_deduplicated_themes(
         distinct_acc_ids = sorted({r["account_id"] for r in items})
         distinct_acc_names = [accounts_by_id.get(aid, {}).get("account_name", aid) for aid in distinct_acc_ids]
         total_pipeline = round(sum(account_exposure_by_id.get(aid, {}).get("open_pipeline_usd", 0.0) for aid in distinct_acc_ids), 2)
-        total_spend = round(sum(account_exposure_by_id.get(aid, {}).get("trailing_spend_usd", 0.0) for aid in distinct_acc_ids), 2)
+        total_spend = round(sum(account_exposure_by_id.get(aid, {}).get("dataset_window_spend_usd", 0.0) for aid in distinct_acc_ids), 2)
         themes.append({
             "theme_id": f"THM-{opp_id}",
             "product_opp_id": opp_id,
@@ -102,7 +102,7 @@ def build_deduplicated_themes(
             "distinct_accounts": distinct_acc_names,
             "item_ids": [r["feedback_id"] for r in items],
             "linked_open_pipeline_usd": total_pipeline,
-            "linked_trailing_spend_usd": total_spend,
+            "linked_dataset_window_spend_usd": total_spend,
             "total_revenue_exposure_usd": round(total_pipeline + total_spend, 2),
         })
     return sorted(themes, key=lambda x: (-x["total_revenue_exposure_usd"], -x["distinct_account_count"]))
