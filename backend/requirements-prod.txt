@@ -1,0 +1,6 @@
+# Lean runtime dependencies for the locked public demo container (Render Free 512 MB RAM).
+# Live Anthropic and Google BigQuery SDKs are intentionally omitted from the public demo image.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.9
+duckdb>=1.1

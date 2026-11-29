@@ -1,0 +1,23 @@
+# Exclude secrets, local environments, caches, and unnecessary dev/git metadata
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+.venv
+venv
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+frontend/node_modules
+frontend/dist
+*.duckdb
+*.duckdb.wal
+docs/screenshots
+evals/reports
+tests

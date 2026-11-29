@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: growthpilot-ai-demo
+    runtime: docker
+    plan: free
+    branch: feat/growthpilot-ai
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: false
+    envVars:
+      - key: PUBLIC_DEMO_LOCK
+        value: "true"
+      - key: DEMO_MODE
+        value: "replay"
+      - key: ALLOW_LIVE_AI
+        value: "false"
+      - key: ANALYTICS_BACKEND
+        value: "duckdb"
+      - key: COOKIE_SECURE
+        value: "true"
