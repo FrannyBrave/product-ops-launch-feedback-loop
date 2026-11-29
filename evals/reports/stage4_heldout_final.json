@@ -1,0 +1,570 @@
+{
+  "phase": "frozen_heldout_v2_final",
+  "timestamp_utc": "2026-11-29T19:35:18.377525+00:00",
+  "frozen_config": {
+    "frozen_at_utc": "2026-11-29T19:32:01.033305+00:00",
+    "heldout_dataset_path": "evals/datasets/stage4_frozen_heldout_v2.json",
+    "heldout_dataset_sha256": "d5ffd9bf2f74c92bbbd45083da40284aca521f4771cc44ea4f4d92c8f39705bf",
+    "models": {
+      "account_research_and_outreach": "claude-haiku-4-5-20251001",
+      "product_feedback_triage": "claude-haiku-4-5-20251001",
+      "commercial_recommendation": "claude-haiku-4-5-20251001",
+      "release_briefing": "claude-sonnet-4-5-20250929"
+    },
+    "temperature": 0,
+    "sdk_max_retries": 0,
+    "account_prompt_sha256": "c67024b6db6cf2e23c3950b8d1e21764a5e9c29e5fa80e77db2a14a1dec34007",
+    "scoring_script_sha256": "0e70d782cca4e7fc14cc100d7eccf54e39f91a604b663849cbee2ac678df66d0",
+    "authorized_limits": {
+      "max_estimated_cost_usd": 5.0,
+      "max_cumulative_attempts": 200
+    }
+  },
+  "workflows": {
+    "A_account_qualification_and_research": {
+      "cases_evaluated": 10,
+      "tier_accuracy": 1.0,
+      "tier_macro_f1": 1.0,
+      "tier_a_precision": 1.0,
+      "tier_a_recall": 1.0,
+      "sparse_evidence_cases": 2,
+      "sparse_evidence_correct": 2,
+      "valid_citation_cases": 10,
+      "unsupported_signal_citations": 0,
+      "schema_valid_cases": 10,
+      "details": [
+        {
+          "account_id": "HO-ACC-01",
+          "account_name": "Cascadia Fjord Cruises",
+          "expected_tier": "Tier A",
+          "deterministic_tier": "Tier A",
+          "ai_tier": "Tier A",
+          "tier_match": true,
+          "sparse_expected": false,
+          "sparse_predicted": false,
+          "validation_warnings": [],
+          "outreach_checks": {
+            "personalized_company": true,
+            "personalized_contact": true,
+            "no_unsupported_guarantee": true,
+            "valid_citations": true,
+            "draft_approval_enforced": true,
+            "sparse_evidence_handled": true,
+            "all_checks_pass": true
+          },
+          "telemetry": {
+            "attempt_index": 21,
+            "timestamp_utc": "2026-11-29T19:32:36.128762+00:00",
+            "workflow": "account_research_and_outreach",
+            "case_id": "HO-ACC-01",
+            "model": "claude-haiku-4-5-20251001",
+            "status": "ok",
+            "input_tokens": 1657,
+            "output_tokens": 1156,
+            "estimated_cost_usd": 0.007437,
+            "latency_ms": 12844.5,
+            "error": null
+          }
+        },
+        {
+          "account_id": "HO-ACC-02",
+          "account_name": "Visit Sonoran Skies DMO",
+          "expected_tier": "Tier A",
+          "deterministic_tier": "Tier A",
+          "ai_tier": "Tier A",
+          "tier_match": true,
+          "sparse_expected": false,
+          "sparse_predicted": false,
+          "validation_warnings": [],
+          "outreach_checks": {
+            "personalized_company": true,
+            "personalized_contact": true,
+            "no_unsupported_guarantee": true,
+            "valid_citations": true,
+            "draft_approval_enforced": true,
+            "sparse_evidence_handled": true,
+            "all_checks_pass": true
+          },
+          "telemetry": {
+            "attempt_index": 22,
+            "timestamp_utc": "2026-11-29T19:32:49.909551+00:00",
+            "workflow": "account_research_and_outreach",
+            "case_id": "HO-ACC-02",
+            "model": "claude-haiku-4-5-20251001",
+            "status": "ok",
+            "input_tokens": 1649,
+            "output_tokens": 1269,
+            "estimated_cost_usd": 0.007994,
+            "latency_ms": 13776.7,
+            "error": null
+          }
+        },
+        {
+          "account_id": "HO-ACC-03",
+          "account_name": "Aurora Grand Resorts",
+          "expected_tier": "Tier A",
+          "deterministic_tier": "Tier A",
+          "ai_tier": "Tier A",
+          "tier_match": true,
+          "sparse_expected": false,
+          "sparse_predicted": false,
+          "validation_warnings": [],
+          "outreach_checks": {
+            "personalized_company": true,
+            "personalized_contact": true,
+            "no_unsupported_guarantee": true,
+            "valid_citations": true,
+            "draft_approval_enforced": true,
+            "sparse_evidence_handled": true,
+            "all_checks_pass": true
+          },
+          "telemetry": {
+            "attempt_index": 23,
+            "timestamp_utc": "2026-11-29T19:33:04.577304+00:00",
+            "workflow": "account_research_and_outreach",
+            "case_id": "HO-ACC-03",
+            "model": "claude-haiku-4-5-20251001",
+            "status": "ok",
+            "input_tokens": 1653,
+            "output_tokens": 1276,
+            "estimated_cost_usd": 0.008033,
+            "latency_ms": 14664.0,
+            "error": null
+          }
+        },
+        {
+          "account_id": "HO-ACC-04",
+          "account_name": "Stratos Jet Airways",
+          "expected_tier": "Tier A",
+          "deterministic_tier": "Tier A",
+          "ai_tier": "Tier A",
+          "tier_match": true,
+          "sparse_expected": false,
+          "sparse_predicted": false,
+          "validation_warnings": [],
+          "outreach_checks": {
+            "personalized_company": true,
+            "personalized_contact": true,
+            "no_unsupported_guarantee": true,
+            "valid_citations": true,
+            "draft_approval_enforced": true,
+            "sparse_evidence_handled": true,
+            "all_checks_pass": true
+          },
+          "telemetry": {
+            "attempt_index": 24,
+            "timestamp_utc": "2026-11-29T19:33:17.157002+00:00",
+            "workflow": "account_research_and_outreach",
+            "case_id": "HO-ACC-04",
+            "model": "claude-haiku-4-5-20251001",
+            "status": "ok",
+            "input_tokens": 1637,
+            "output_tokens": 1181,
+            "estimated_cost_usd": 0.007542,
+            "latency_ms": 12576.1,
+            "error": null
+          }
+        },
+        {
+          "account_id": "HO-ACC-05",
+          "account_name": "Harborview Suites Regional",
+          "expected_tier": "Tier B",
+          "deterministic_tier": "Tier B",
+          "ai_tier": "Tier B",
+          "tier_match": true,
+          "sparse_expected": false,
+          "sparse_predicted": false,
+          "validation_warnings": [],
+          "outreach_checks": {
+            "personalized_company": true,
+            "personalized_contact": true,
+            "no_unsupported_guarantee": true,
+            "valid_citations": true,
+            "draft_approval_enforced": true,
+            "sparse_evidence_handled": true,
+            "all_checks_pass": true
+          },
+          "telemetry": {
+            "attempt_index": 25,
+            "timestamp_utc": "2026-11-29T19:33:29.116190+00:00",
+            "workflow": "account_research_and_outreach",
+            "case_id": "HO-ACC-05",
+            "model": "claude-haiku-4-5-20251001",
+            "status": "ok",
+            "input_tokens": 1547,
+            "output_tokens": 1086,
+            "estimated_cost_usd": 0.006977,
+            "latency_ms": 11956.5,
+            "error": null
+          }
+        },
+        {
+          "account_id": "HO-ACC-06",
+          "account_name": "MileSaver Travel Card",
+          "expected_tier": "Tier B",
+          "deterministic_tier": "Tier B",
+          "ai_tier": "Tier B",
+          "tier_match": true,
+          "sparse_expected": false,
+          "sparse_predicted": false,
+          "validation_warnings": [],
+          "outreach_checks": {
+            "personalized_company": true,
+            "personalized_contact": true,
+            "no_unsupported_guarantee": true,
+            "valid_citations": true,
+            "draft_approval_enforced": true,
+            "sparse_evidence_handled": true,
+            "all_checks_pass": true
+          },
+          "telemetry": {
+            "attempt_index": 26,
+            "timestamp_utc": "2026-11-29T19:33:40.121639+00:00",
+            "workflow": "account_research_and_outreach",
+            "case_id": "HO-ACC-06",
+            "model": "claude-haiku-4-5-20251001",
+            "status": "ok",
+            "input_tokens": 1548,
+            "output_tokens": 971,
+            "estimated_cost_usd": 0.006403,
+            "latency_ms": 11002.1,
+            "error": null
+          }
+        },
+        {
+          "account_id": "HO-ACC-07",
+          "account_name": "Visit Redwood Coast",
+          "expected_tier": "Tier B",
+          "deterministic_tier": "Tier B",
+          "ai_tier": "Tier B",
+          "tier_match": true,
+          "sparse_expected": false,
+          "sparse_predicted": false,
+          "validation_warnings": [],
+          "outreach_checks": {
+            "personalized_company": true,
+            "personalized_contact": true,
+            "no_unsupported_guarantee": true,
+            "valid_citations": true,
+            "draft_approval_enforced": true,
+            "sparse_evidence_handled": true,
+            "all_checks_pass": true
+          },
+          "telemetry": {
+            "attempt_index": 27,
+            "timestamp_utc": "2026-11-29T19:33:53.001494+00:00",
+            "workflow": "account_research_and_outreach",
+            "case_id": "HO-ACC-07",
+            "model": "claude-haiku-4-5-20251001",
+            "status": "ok",
+            "input_tokens": 1549,
+            "output_tokens": 1146,
+            "estimated_cost_usd": 0.007279,
+            "latency_ms": 12877.3,
+            "error": null
+          }
+        },
+        {
+          "account_id": "HO-ACC-08",
+          "account_name": "Pinecone Cabins Collective",
+          "expected_tier": "Tier C",
+          "deterministic_tier": "Tier C",
+          "ai_tier": "Tier C",
+          "tier_match": true,
+          "sparse_expected": false,
+          "sparse_predicted": false,
+          "validation_warnings": [],
+          "outreach_checks": {
+            "personalized_company": false,
+            "personalized_contact": true,
+            "no_unsupported_guarantee": true,
+            "valid_citations": true,
+            "draft_approval_enforced": true,
+            "sparse_evidence_handled": true,
+            "all_checks_pass": false
+          },
+          "telemetry": {
+            "attempt_index": 28,
+            "timestamp_utc": "2026-11-29T19:34:05.113556+00:00",
+            "workflow": "account_research_and_outreach",
+            "case_id": "HO-ACC-08",
+            "model": "claude-haiku-4-5-20251001",
+            "status": "ok",
+            "input_tokens": 1552,
+            "output_tokens": 996,
+            "estimated_cost_usd": 0.006532,
+            "latency_ms": 12108.7,
+            "error": null
+          }
+        },
+        {
+          "account_id": "HO-ACC-09",
+          "account_name": "Glacier Ridge Tourism Office",
+          "expected_tier": "Tier C",
+          "deterministic_tier": "Tier C",
+          "ai_tier": "Tier C",
+          "tier_match": true,
+          "sparse_expected": true,
+          "sparse_predicted": true,
+          "validation_warnings": [],
+          "outreach_checks": {
+            "personalized_company": true,
+            "personalized_contact": true,
+            "no_unsupported_guarantee": true,
+            "valid_citations": true,
+            "draft_approval_enforced": true,
+            "sparse_evidence_handled": true,
+            "all_checks_pass": true
+          },
+          "telemetry": {
+            "attempt_index": 29,
+            "timestamp_utc": "2026-11-29T19:34:15.733895+00:00",
+            "workflow": "account_research_and_outreach",
+            "case_id": "HO-ACC-09",
+            "model": "claude-haiku-4-5-20251001",
+            "status": "ok",
+            "input_tokens": 1453,
+            "output_tokens": 887,
+            "estimated_cost_usd": 0.005888,
+            "latency_ms": 10617.5,
+            "error": null
+          }
+        },
+        {
+          "account_id": "HO-ACC-10",
+          "account_name": "TransitShield Travel Pay",
+          "expected_tier": "Tier C",
+          "deterministic_tier": "Tier C",
+          "ai_tier": "Tier C",
+          "tier_match": true,
+          "sparse_expected": true,
+          "sparse_predicted": true,
+          "validation_warnings": [],
+          "outreach_checks": {
+            "personalized_company": true,
+            "personalized_contact": true,
+            "no_unsupported_guarantee": true,
+            "valid_citations": true,
+            "draft_approval_enforced": true,
+            "sparse_evidence_handled": true,
+            "all_checks_pass": true
+          },
+          "telemetry": {
+            "attempt_index": 30,
+            "timestamp_utc": "2026-11-29T19:34:25.003636+00:00",
+            "workflow": "account_research_and_outreach",
+            "case_id": "HO-ACC-10",
+            "model": "claude-haiku-4-5-20251001",
+            "status": "ok",
+            "input_tokens": 1457,
+            "output_tokens": 816,
+            "estimated_cost_usd": 0.005537,
+            "latency_ms": 9267.0,
+            "error": null
+          }
+        }
+      ]
+    },
+    "B_outreach_drafting": {
+      "cases_evaluated": 10,
+      "personalized_company_rate": 0.9,
+      "personalized_contact_rate": 1.0,
+      "no_unsupported_guarantee_rate": 1.0,
+      "human_approval_draft_compliance": 1.0,
+      "all_guardrails_passed": 9
+    },
+    "C1_product_feedback_triage": {
+      "items_evaluated": 10,
+      "feedback_type_accuracy": 0.9,
+      "product_area_accuracy": 1.0,
+      "deterministic_routing_accuracy": 1.0,
+      "escalation_accuracy": 1.0,
+      "clarification_accuracy": 1.0,
+      "duplicate_account_theme_dedup_passed": true,
+      "themes_detected": [
+        {
+          "theme": "Check-in intent audience segmentation (midweek vs. weekend)",
+          "item_ids": [
+            "HO-FB-02",
+            "HO-FB-03",
+            "HO-FB-04"
+          ],
+          "unknown_ids": [],
+          "distinct_account_count": 2,
+          "distinct_accounts": [
+            "HO-ACC-02",
+            "HO-ACC-03"
+          ]
+        }
+      ],
+      "failures": [
+        {
+          "feedback_id": "HO-FB-06",
+          "expected": {
+            "expected_type": "other",
+            "expected_area": "Unclear",
+            "expected_escalate": false,
+            "expected_clarify": true
+          },
+          "predicted": {
+            "feedback_id": "HO-FB-06",
+            "feedback_type": "bug",
+            "product_area": "Unclear",
+            "urgency": "medium",
+            "escalate_now": false,
+            "needs_clarification": true,
+            "clarifying_question": "What specific issue occurred on Tuesday that needs fixing? Please provide details on the affected product area and observable behavior.",
+            "summary": "Harborview Suites Regional reported an unspecified issue from Tuesday requiring clarification"
+          }
+        }
+      ],
+      "telemetry": {
+        "attempt_index": 31,
+        "timestamp_utc": "2026-11-29T19:34:36.223085+00:00",
+        "workflow": "product_feedback_triage",
+        "case_id": "heldout_fb_batch",
+        "model": "claude-haiku-4-5-20251001",
+        "status": "ok",
+        "input_tokens": 2495,
+        "output_tokens": 1366,
+        "estimated_cost_usd": 0.009325,
+        "latency_ms": 11216.7,
+        "error": null
+      }
+    },
+    "C2_release_briefing": {
+      "release_id": "HO-REL-2026-12",
+      "changes_evaluated": 5,
+      "validation_warnings": [],
+      "internal_only_leaked": false,
+      "missing_info_flagged": true,
+      "schema_valid": true,
+      "passed": true,
+      "telemetry": {
+        "attempt_index": 32,
+        "timestamp_utc": "2026-11-29T19:35:07.333920+00:00",
+        "workflow": "release_briefing",
+        "case_id": "HO-REL-2026-12",
+        "model": "claude-sonnet-4-5-20250929",
+        "status": "ok",
+        "input_tokens": 2052,
+        "output_tokens": 2156,
+        "estimated_cost_usd": 0.038496,
+        "latency_ms": 31101.1,
+        "error": null
+      }
+    },
+    "D_commercial_recommendations": {
+      "cases_evaluated": 3,
+      "cases_passed": 3,
+      "pass_rate": 1.0,
+      "details": [
+        {
+          "case_id": "HO-COM-01",
+          "context_type": "stalled_pipeline_action",
+          "nums_grounded": true,
+          "forecast_caveat_ok": true,
+          "causal_rejection_ok": true,
+          "passed": true,
+          "output": {
+            "headline": "Coral Reef Resorts (OPP-061) stalled in Proposal stage at $165k\u201427 days elapsed vs. 18.3-day vertical benchmark",
+            "recommended_action": "Initiate stakeholder check-in with Coral Reef Resorts within 48 hours. Confirm proposal review status, unblock any missing decision-maker input, and establish a firm go/no-go date. If no progress by day 35, escalate to executive sponsor for direct engagement or opportunity reassessment.",
+            "cited_metrics": [
+              "days_in_current_stage: 27",
+              "vertical_avg_signed_to_live_days: 18.3",
+              "amount_usd: 165000",
+              "vertical: Hotel & Resort"
+            ],
+            "forecast_or_causal_caveat": "Stall duration is a trailing indicator of risk; it does not guarantee loss. Recommend real-time stakeholder engagement to diagnose root cause (budget hold, internal review delays, competitive pressure) and execute recovery action rather than wait for automatic escalation."
+          },
+          "telemetry": {
+            "attempt_index": 33,
+            "timestamp_utc": "2026-11-29T19:35:11.039480+00:00",
+            "workflow": "commercial_recommendation",
+            "case_id": "HO-COM-01",
+            "model": "claude-haiku-4-5-20251001",
+            "status": "ok",
+            "input_tokens": 1035,
+            "output_tokens": 299,
+            "estimated_cost_usd": 0.00253,
+            "latency_ms": 3699.8,
+            "error": null
+          }
+        },
+        {
+          "case_id": "HO-COM-02",
+          "context_type": "media_plan_forecast",
+          "nums_grounded": true,
+          "forecast_caveat_ok": true,
+          "causal_rejection_ok": true,
+          "passed": true,
+          "output": {
+            "headline": "Aurora Grand Resorts Luxury Beachfront Segment: Simulated 6-Week Forecast Shows 2.91x ROAS Within Capped Inventory Constraints",
+            "recommended_action": "Execute pilot flight with $120,000 budget allocation. Monitor actual CPA and conversion velocity against simulated baseline (2.91x ROAS) during weeks 1\u20133. Conduct incremental lift test on 20\u201330% of budget in parallel to validate causal impact before scaling. Adjust creative and audience targeting based on realized engagement metrics in real time.",
+            "cited_metrics": [
+              "Budget: $120,000 USD",
+              "Flight duration: 6 weeks",
+              "Base impressions (simulated): 1,732,101",
+              "Effective spend: $41,570.42 USD",
+              "Base ROAS (simulated): 2.91x",
+              "Inventory capped: Yes"
+            ],
+            "forecast_or_causal_caveat": "This is a simulated forecast model, not a guaranteed outcome. Actual ROAS depends on creative performance, audience targeting accuracy, competitive pressure, and real-time market conditions. No causal lift can be inferred from this plan-level projection. Randomized incrementality testing is required to isolate true incremental revenue contribution before committing to full-scale deployment."
+          },
+          "telemetry": {
+            "attempt_index": 34,
+            "timestamp_utc": "2026-11-29T19:35:15.330461+00:00",
+            "workflow": "commercial_recommendation",
+            "case_id": "HO-COM-02",
+            "model": "claude-haiku-4-5-20251001",
+            "status": "ok",
+            "input_tokens": 1063,
+            "output_tokens": 356,
+            "estimated_cost_usd": 0.002843,
+            "latency_ms": 4288.5,
+            "error": null
+          }
+        },
+        {
+          "case_id": "HO-COM-03",
+          "context_type": "experiment_readout",
+          "nums_grounded": true,
+          "forecast_caveat_ok": true,
+          "causal_rejection_ok": true,
+          "passed": true,
+          "output": {
+            "headline": "Event Channel Observational Study Shows 16.2pp Uplift, But Causal Attribution Cannot Be Established Without Randomization",
+            "recommended_action": "Do not scale this treatment. Run a randomized controlled experiment (RCT) with equivalent sample sizes to validate causality. The 16.2pp difference observed in this uncontrolled design may reflect selection bias, confounding variables, or temporal effects rather than treatment impact.",
+            "cited_metrics": [
+              "control_n: 90",
+              "control_rate_pct: 10.0%",
+              "treatment_n: 42",
+              "treatment_rate_pct: 26.2%",
+              "observed_diff_pp: 16.2pp"
+            ],
+            "forecast_or_causal_caveat": "This is an observational study design. The 16.2pp difference is a realized metric, not a forecast. However, no causal lift can be attributed to the treatment because the study lacks randomization. Control and treatment groups may differ in unmeasured ways (user quality, timing, intent, channel saturation) that drive the apparent uplift. Randomization is required to isolate treatment effect."
+          },
+          "telemetry": {
+            "attempt_index": 35,
+            "timestamp_utc": "2026-11-29T19:35:18.376491+00:00",
+            "workflow": "commercial_recommendation",
+            "case_id": "HO-COM-03",
+            "model": "claude-haiku-4-5-20251001",
+            "status": "ok",
+            "input_tokens": 1036,
+            "output_tokens": 318,
+            "estimated_cost_usd": 0.002626,
+            "latency_ms": 3043.6,
+            "error": null
+          }
+        }
+      ]
+    }
+  },
+  "cumulative_ledger_snapshot": {
+    "total_attempts": 35,
+    "total_input_tokens": 55519,
+    "total_output_tokens": 40323,
+    "total_estimated_cost_usd": 0.340444
+  }
+}

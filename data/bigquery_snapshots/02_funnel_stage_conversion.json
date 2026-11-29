@@ -1,0 +1,47 @@
+[
+  {
+    "stage_rank": 1,
+    "stage_name": "Prospecting",
+    "opps_reached": 80,
+    "total_amount_usd": 10273017.61,
+    "avg_dwell_days": 9.5,
+    "step_conversion_rate": 1.0,
+    "cumulative_conversion_rate": 1.0
+  },
+  {
+    "stage_rank": 2,
+    "stage_name": "Qualified",
+    "opps_reached": 79,
+    "total_amount_usd": 10138017.61,
+    "avg_dwell_days": 8.8,
+    "step_conversion_rate": 0.9875,
+    "cumulative_conversion_rate": 0.9875
+  },
+  {
+    "stage_rank": 3,
+    "stage_name": "Proposal",
+    "opps_reached": 73,
+    "total_amount_usd": 9574117.61,
+    "avg_dwell_days": 9.0,
+    "step_conversion_rate": 0.9241,
+    "cumulative_conversion_rate": 0.9125
+  },
+  {
+    "stage_rank": 4,
+    "stage_name": "Negotiation",
+    "opps_reached": 59,
+    "total_amount_usd": 8301417.61,
+    "avg_dwell_days": 8.6,
+    "step_conversion_rate": 0.8082,
+    "cumulative_conversion_rate": 0.7375
+  },
+  {
+    "stage_rank": 5,
+    "stage_name": "Closed Won",
+    "opps_reached": 55,
+    "total_amount_usd": 7659417.61,
+    "avg_dwell_days": 0.0,
+    "step_conversion_rate": 0.9322,
+    "cumulative_conversion_rate": 0.6875
+  }
+]

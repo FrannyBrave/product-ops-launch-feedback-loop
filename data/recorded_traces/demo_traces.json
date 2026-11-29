@@ -1,0 +1,426 @@
+{
+  "metadata": {
+    "captured_at_utc": "2026-11-29T19:35:47.997532+00:00",
+    "notice": "Genuine historical Claude execution traces captured during Stage 4 on synthetic Meridian Travel Media data. Reused only when input_sha256 matches exactly.",
+    "models_used": [
+      "claude-haiku-4-5-20251001",
+      "claude-sonnet-4-5-20250929"
+    ]
+  },
+  "account_briefs": {
+    "ACC-001": {
+      "input_sha256": "99e6e71bca2e904163c943018377b4114fc52247d392bd1b69f29526d8b75841",
+      "payload": {
+        "ai_recommended_tier": "Tier A",
+        "sparse_evidence_flag": false,
+        "executive_summary": "Visit Cascadia Tourism presents a **Tier A** opportunity (ICP 87.2) with five converging high-strength signals. [SIG-004] The appointment of a performance media leader focused on measurable booking attribution signals internal investment and buying readiness. [SIG-005] Competing DMOs increased native app share-of-voice by 22% in Pacific Northwest Leisure Flyers (30-60d Window), creating competitive urgency. [SIG-001] Meridian first-party search intent for this segment spiked 52% YoY, demonstrating strong demand. [SIG-002] Shoulder-season midweek room demand in Seattle trailed by 11%, creating immediate inventory pressure for promo campaigns. [SIG-003] Three new seasonal leisure routes/property openings targeting Q1-Q2 require launch visibility. With $420K annual media potential and an Economic Buyer in place, this account merits immediate high-touch engagement focused on Q1-Q2 campaign activation and attribution-driven creative.",
+        "signal_interpretations": [
+          {
+            "signal_id": "SIG-004",
+            "commercial_implication": "New performance media leadership focused on measurable booking attribution indicates budget allocation authority and readiness to evaluate ROI-driven media partners. This creates a 90-day decision window for Meridian to position as the attribution-capable solution."
+          },
+          {
+            "signal_id": "SIG-005",
+            "commercial_implication": "22% share-of-voice increase by competing DMO advertisers in the Pacific Northwest Leisure Flyers segment signals competitive pressure and potential budget reallocation. Visit Cascadia risks losing incremental bookings if they do not respond with native app presence."
+          },
+          {
+            "signal_id": "SIG-002",
+            "commercial_implication": "11% decline in shoulder-season midweek room demand versus prior year creates urgent need for promotional media to fill inventory gaps. This opens immediate Q1 campaign opportunity with potential for\u5feb\u901f close due to time sensitivity."
+          },
+          {
+            "signal_id": "SIG-001",
+            "commercial_implication": "52% YoY increase in Meridian first-party search intent for Pacific Northwest Leisure Flyers demonstrates strong in-platform demand. This provides proof-of-performance data to support media proposals and justifies premium CPM positioning."
+          },
+          {
+            "signal_id": "SIG-003",
+            "commercial_implication": "Three new seasonal leisure routes/property openings targeting Q1-Q2 travelers require launch awareness campaigns. New product launches typically secure dedicated budget and create urgency for media partnerships with proven reach in target traveler segments."
+          }
+        ],
+        "missing_evidence": [],
+        "qualification_rationale": "Visit Cascadia Tourism qualifies as Tier A based on: (1) High ICP score of 87.2 indicating strong fit, (2) Five buying signals with strength scores 90\u201396, demonstrating near-term purchase intent, (3) $420K annual media potential in DMO vertical, (4) Economic Buyer identified (Nathan Foster, VP of Media & Partnerships), (5) Converging triggers\u2014new performance-focused leadership, competitive pressure, demand spike, inventory gaps, and product launches\u2014that create a 60-90 day decision window. The deterministic ICP system recommends Tier A, and supplied evidence fully supports prioritizing this account for immediate high-touch engagement with attribution-focused positioning.",
+        "email_subject": "Nathan \u2013 Q1 demand surge + new routes?",
+        "email_draft": "Hi Nathan,\n\nCongrats on the new performance media hire [SIG-004]\u2014great timing given what we're seeing.\n\nOur first-party data shows Pacific Northwest leisure search intent up 52% YoY [SIG-001], while competing DMOs just increased native app share by 22% in your core window [SIG-005]. With shoulder-season room demand down 11% [SIG-002] and your three new Q1-Q2 routes launching [SIG-003], there's a clear case for measurable, attribution-driven media now.\n\nWe'd love to show you how Meridian can connect those dots\u2014happy to share segment benchmarks and a quick campaign framework tailored to Visit Cascadia Tourism.\n\nWorth 20 minutes next week?\n\nBest,  \nMaya\n\n**[DRAFT \u2013 Requires human review before sending]**",
+        "linkedin_draft": "Nathan, saw the news on your performance media leader [SIG-004]\u2014smart move as the Pacific Northwest travel window heats up. We're tracking 52% YoY search intent growth in your segment [SIG-001] and noticed competing DMOs ramping native presence [SIG-005]. With shoulder occupancy gaps [SIG-002] and new routes rolling out [SIG-003], this feels like the right moment to explore attribution-focused campaigns for Visit Cascadia Tourism. Happy to share what we're seeing\u2014worth a quick call? \u2013Maya\n\n**[DRAFT \u2013 Requires human review before sending]**",
+        "follow_up_recommendation": "**Immediate Actions (Next 7 Days):** \n1. Send personalized email/LinkedIn outreach using drafts above (requires human approval).\n2. Prepare custom one-pager showing: (a) 52% YoY search intent spike for Pacific Northwest Leisure Flyers, (b) segment CPM benchmark of $18.50, (c) sample Q1-Q2 campaign calendar tied to three new route launches.\n3. Research new performance media hire's background and attribution KPI preferences to tailor discovery call.\n\n**30-Day Nurture Plan:**\n- Week 2: If no reply, send case study from similar DMO (shoulder-season promo campaign with booking attribution).\n- Week 3: Share competitive intelligence brief on DMO share-of-voice trends in Pacific Northwest segment.\n- Week 4: Invite to Meridian DMO roundtable or webinar on attribution best practices.\n\n**Discovery Call Agenda (if meeting secured):**\n- Validate Q1-Q2 campaign timing and budget authority.\n- Present first-party demand data and competitor activity analysis.\n- Explore attribution requirements and booking lift KPIs.\n- Propose pilot campaign: 60-day native app test targeting Pacific Northwest Leisure Flyers, $35K\u2013$50K, with post-booking survey integration.\n\n**Escalation:** If Nathan responds positively within 10 days, loop in Meridian solutions engineer for attribution deep-dive and expedite proposal to capture Q1 budget window."
+      },
+      "validation_warnings": [],
+      "provenance": {
+        "mode": "live_claude",
+        "badge": "Live Claude Execution (claude-sonnet-4-5-20250929)",
+        "model": "claude-sonnet-4-5-20250929",
+        "captured_at": "2026-11-29T19:36:25.203836+00:00",
+        "input_sha256": "99e6e71bca2e904163c943018377b4114fc52247d392bd1b69f29526d8b75841",
+        "prompt_sha256": "c67024b6db6cf2e23c3950b8d1e21764a5e9c29e5fa80e77db2a14a1dec34007",
+        "telemetry": {
+          "attempt_index": 36,
+          "timestamp_utc": "2026-11-29T19:36:25.203836+00:00",
+          "workflow": "account_research_and_outreach",
+          "case_id": "ACC-001",
+          "model": "claude-sonnet-4-5-20250929",
+          "status": "ok",
+          "input_tokens": 1934,
+          "output_tokens": 1653,
+          "estimated_cost_usd": 0.030597,
+          "latency_ms": 36043.2,
+          "error": null
+        }
+      }
+    },
+    "ACC-002": {
+      "input_sha256": "4eb10509733ac1dab42e15f2727f1c807ba84287a431ad58dd3a6c0374884ad0",
+      "payload": {
+        "ai_recommended_tier": "Tier A",
+        "sparse_evidence_flag": false,
+        "executive_summary": "Solstice Resorts Group qualifies as a high-priority Tier A prospect with strong commercial momentum across multiple fronts. The company is launching 3 new seasonal leisure properties in Q1-Q2 2027 [SIG-008], supported by recent appointment of a performance media leader focused on booking attribution [SIG-009]. Despite near-term occupancy headwinds\u2014shoulder-season midweek demand in Miami trailed YoY by 11% [SIG-007]\u2014audience demand signals are exceptionally strong: Meridian's first-party search intent for Luxury Beachfront Resort Planners surged 41% YoY over the past 60 days [SIG-006], while competitors have already increased native app spend by 22% in this segment [SIG-010]. With $580K annual media potential and an ICP score of 88.9, Solstice is positioned to invest significantly in performance-driven media to fill seasonal gaps and capitalize on new property openings.",
+        "signal_interpretations": [
+          {
+            "signal_id": "SIG-008",
+            "commercial_implication": "New property launches represent immediate demand-generation opportunity; Solstice will likely allocate budget to drive awareness and early bookings for Q1-Q2 openings, creating urgent media buying window."
+          },
+          {
+            "signal_id": "SIG-009",
+            "commercial_implication": "Hiring of performance media leader signals organizational commitment to measurable ROI and attribution-based media strategy; indicates receptiveness to data-driven partnerships like Meridian's first-party audience offerings."
+          },
+          {
+            "signal_id": "SIG-007",
+            "commercial_implication": "Midweek occupancy gap in shoulder season creates immediate need for promotional inventory and targeted audience reach; promo inventory signals active budget availability for performance media."
+          },
+          {
+            "signal_id": "SIG-006",
+            "commercial_implication": "41% YoY search intent surge among Luxury Beachfront Resort Planners demonstrates high audience receptivity and strong booking intent; Meridian's first-party data can capture this demand at scale."
+          },
+          {
+            "signal_id": "SIG-010",
+            "commercial_implication": "Competitor share-of-voice increase indicates category-wide media acceleration in this high-intent segment; Solstice risks losing market share to competitors unless it increases media investment in the same audience pools."
+          }
+        ],
+        "missing_evidence": [
+          "Current media spend allocation and historical agency relationships",
+          "Specific occupancy targets and performance metrics for new property launches",
+          "Direct confirmation of Q1-Q2 2027 budget availability and approval timeline",
+          "Competitive media strategies and Solstice's planned response in-market"
+        ],
+        "qualification_rationale": "Solstice Resorts Group meets Tier A criteria based on (1) deterministic ICP score of 88.9 with sufficient evidence; (2) five strong buying signals spanning property launches, occupancy gaps, leadership hires, and audience demand momentum; (3) $580K annual media potential in a high-growth luxury segment; (4) urgent commercial timing: new property launches Q1-Q2 2027 and current shoulder-season promo inventory create immediate budget activation windows; (5) organizational signal of performance-media maturity via new leadership hire, suggesting alignment with Meridian's attribution model.",
+        "email_subject": "Solstice Resorts: Luxury Beachfront Demand Surge + Q1\u2013Q2 Launch Opportunity [Meridian]",
+        "email_draft": "Hi Chloe,\n\nWe've identified an urgent opportunity for Solstice Resorts ahead of your Q1\u2013Q2 property launches. First-party search intent for luxury beachfront planners is up 41% YoY\u2014and your competitors are already scaling media spend in this segment [SIG-006, SIG-010].\n\nWith your new performance media leader in place [SIG-009] and shoulder-season promo inventory ready [SIG-007], this is the ideal moment to activate Meridian's first-party audience data. We've captured 3 new property launch signals [SIG-008] and can help you dominate your target audience before competitors do.\n\nLet's discuss a quick 20-minute call next week to map a launch strategy.\n\nBest,\nDevon Brooks\nMeridian Travel Media",
+        "linkedin_draft": "\ud83c\udfaf Solstice Resorts Group is in a commanding position to capture luxury beachfront demand. \n\nSearch intent for high-intent planners is up 41% YoY [SIG-006]\u2014but competitors are moving fast, increasing media spend by 22% in the same segment [SIG-010]. \n\nWith 3 new seasonal properties launching Q1\u2013Q2 and a fresh performance media leadership team [SIG-009], Solstice has the perfect window to scale first-party audience data and dominate bookings. \n\nThe shoulder-season opportunity is now. Let's talk strategy.\n\n#HospitalityMarketing #MediaStrategy",
+        "follow_up_recommendation": "Schedule 20-minute exploratory call with Chloe Park within 5 business days to discuss (1) Q1\u2013Q2 media budget allocation and approval timeline; (2) specific occupancy and revenue targets for new property launches; (3) current agency relationships and media mix; (4) Meridian's first-party luxury beachfront audience and attribution model fit. Request preliminary marketing calendar and competitive landscape intel to inform proposal scoping. If call is positive, follow up with detailed audience deck and sample campaign framework within 48 hours."
+      },
+      "validation_warnings": [],
+      "provenance": {
+        "mode": "live_claude",
+        "badge": "Live Claude Execution (claude-haiku-4-5-20251001)",
+        "model": "claude-haiku-4-5-20251001",
+        "captured_at": "2026-11-29T19:36:40.637495+00:00",
+        "input_sha256": "4eb10509733ac1dab42e15f2727f1c807ba84287a431ad58dd3a6c0374884ad0",
+        "prompt_sha256": "c67024b6db6cf2e23c3950b8d1e21764a5e9c29e5fa80e77db2a14a1dec34007",
+        "telemetry": {
+          "attempt_index": 37,
+          "timestamp_utc": "2026-11-29T19:36:40.637495+00:00",
+          "workflow": "account_research_and_outreach",
+          "case_id": "ACC-002",
+          "model": "claude-haiku-4-5-20251001",
+          "status": "ok",
+          "input_tokens": 1954,
+          "output_tokens": 1456,
+          "estimated_cost_usd": 0.009234,
+          "latency_ms": 15353.2,
+          "error": null
+        }
+      }
+    },
+    "ACC-043": {
+      "input_sha256": "54be11101d8b4f017791c53130d2360ca23ceec7528dcb27ea3901672f642205",
+      "payload": {
+        "ai_recommended_tier": "Tier C",
+        "sparse_evidence_flag": true,
+        "executive_summary": "Veridian Heritage Stays (ACC-043) is a Seattle-based hotel & resort operator with $210K annual media potential in the Boutique Wellness & Spa Retreat Seekers segment. Deterministic ICP score of 58.8 reflects moderate fit but insufficient buying signal evidence to support immediate outreach. Not in supplied evidence. This account requires discovery-phase engagement to validate media appetite and partnership alignment before escalation.",
+        "signal_interpretations": [],
+        "missing_evidence": [
+          "Recent media spend activity or budget allocation signals",
+          "Website or content updates indicating marketing initiatives",
+          "Job postings suggesting marketing team expansion",
+          "Press releases or announcements about new property launches",
+          "Conference attendance or sponsorship participation",
+          "Social media engagement trend or audience growth metrics",
+          "Partnership announcements with competing media networks",
+          "Quarterly business performance or occupancy rate indicators"
+        ],
+        "qualification_rationale": "The account meets baseline ICP criteria (annual potential $210K, Hotel & Resort vertical, North America region, Economic Buyer champion). However, the absence of buying signals and deterministic ICP score of 58.8 indicate that current evidence is insufficient to recommend active pursuit. Tier C classification aligns with the lack of immediate commercial intent signals and the need for deeper discovery before resource commitment.",
+        "email_subject": "Exploring Media Partnerships for Veridian Heritage Stays \u2013 Discovery Call",
+        "email_draft": "Hi Chloe,\n\nI wanted to reach out to explore whether Meridian Travel Media could support Veridian Heritage Stays' media and partnership goals. Given your boutique wellness positioning and our focus on coastal metro travelers, there may be alignment worth exploring.\n\nWould you be open to a brief discovery call next week to understand your current media roadmap and audience engagement priorities?\n\nBest regards,\n[Your Name]\nMeridian Travel Media",
+        "linkedin_draft": "Veridian Heritage Stays operates in one of travel media's fastest-growing segments\u2014boutique wellness retreats in coastal metros. If you're exploring new media partnerships to reach discerning wellness travelers, we'd value a conversation about your 2024/2025 strategy. Feel free to connect!",
+        "follow_up_recommendation": "Schedule a discovery call with Chloe Brooks to map current media initiatives, audience strategy, and content partnerships. Focus on validating budget allocation, marketing calendar, and openness to new media channels before formal proposal development. No outbound sales cadence recommended until buying signals emerge."
+      },
+      "validation_warnings": [],
+      "provenance": {
+        "mode": "live_claude",
+        "badge": "Live Claude Execution (claude-haiku-4-5-20251001)",
+        "model": "claude-haiku-4-5-20251001",
+        "captured_at": "2026-11-29T19:36:48.517462+00:00",
+        "input_sha256": "54be11101d8b4f017791c53130d2360ca23ceec7528dcb27ea3901672f642205",
+        "prompt_sha256": "c67024b6db6cf2e23c3950b8d1e21764a5e9c29e5fa80e77db2a14a1dec34007",
+        "telemetry": {
+          "attempt_index": 38,
+          "timestamp_utc": "2026-11-29T19:36:48.517462+00:00",
+          "workflow": "account_research_and_outreach",
+          "case_id": "ACC-043",
+          "model": "claude-haiku-4-5-20251001",
+          "status": "ok",
+          "input_tokens": 1465,
+          "output_tokens": 690,
+          "estimated_cost_usd": 0.004915,
+          "latency_ms": 7793.5,
+          "error": null
+        }
+      }
+    }
+  },
+  "feedback_triage": {
+    "meridian_urgent_sample": {
+      "input_sha256": "27d29f5cca9e42cd0457f53ff5ccd35b307e357f741814a38077e295cdaa35ce",
+      "payload": {
+        "items": [
+          {
+            "feedback_id": "FB-M001",
+            "feedback_type": "bug",
+            "product_area": "Ad Ops & Trafficking",
+            "urgency": "high",
+            "escalate_now": false,
+            "needs_clarification": false,
+            "clarifying_question": "",
+            "summary": "Creative spec validation missing 320x50 mobile app native spec; Azure Bay Resorts' agency upload delayed campaign launch by 5 days due to manual rework."
+          },
+          {
+            "feedback_id": "FB-M002",
+            "feedback_type": "feature_request",
+            "product_area": "Ad Ops & Trafficking",
+            "urgency": "high",
+            "escalate_now": false,
+            "needs_clarification": false,
+            "clarifying_question": "",
+            "summary": "Meridian Peak Hospitality requested automated creative spec validation checks at handoff and daily under-pacing operational alerts before mid-flight optimization."
+          },
+          {
+            "feedback_id": "FB-M005",
+            "feedback_type": "bug",
+            "product_area": "Ad Ops & Trafficking",
+            "urgency": "high",
+            "escalate_now": false,
+            "needs_clarification": false,
+            "clarifying_question": "",
+            "summary": "Azure Bay Resorts raised creative spec validation issue a second time on QBR; manual rework continues to impact launch timing."
+          },
+          {
+            "feedback_id": "FB-M012",
+            "feedback_type": "bug",
+            "product_area": "Reporting & Attribution",
+            "urgency": "high",
+            "escalate_now": true,
+            "needs_clarification": false,
+            "clarifying_question": "",
+            "summary": "PRODUCTION OUTAGE: CompassPay Travel Rewards conversion attribution dashboard returning HTTP 500 errors since 07:30 UTC; live Q4 campaign reporting system completely down."
+          },
+          {
+            "feedback_id": "FB-M013",
+            "feedback_type": "question",
+            "product_area": "Unclear",
+            "urgency": "low",
+            "escalate_now": false,
+            "needs_clarification": true,
+            "clarifying_question": "What specific campaign numbers appear incorrect? Please provide exact metric names, expected values, and actual values observed.",
+            "summary": "Suncrest Vacation Villas reported campaign numbers appearing unusual; insufficient detail to identify product area or root cause."
+          }
+        ],
+        "themes": [
+          {
+            "theme": "Creative Spec Validation & Launch Delays",
+            "item_ids": [
+              "FB-M001",
+              "FB-M005"
+            ],
+            "summary": "Azure Bay Resorts submitted creative spec validation issues twice (missing 320x50 mobile app native spec and general manual rework). Both impact campaign launch timing and represent a repeated customer pain point requiring automated validation tooling."
+          },
+          {
+            "theme": "Ad Ops Operational Automation Requests",
+            "item_ids": [
+              "FB-M001",
+              "FB-M002",
+              "FB-M005"
+            ],
+            "summary": "Three feedback items (FB-M001, FB-M002, FB-M005) indicate customer demand for automated creative spec checks at handoff and under-pacing alerts to reduce manual operational overhead and launch delays in Ad Ops & Trafficking."
+          }
+        ]
+      },
+      "provenance": {
+        "mode": "recorded_claude_trace",
+        "model": "claude-haiku-4-5-20251001",
+        "captured_at": "2026-11-29T19:36:56.249933+00:00",
+        "telemetry": {
+          "attempt_index": 39,
+          "timestamp_utc": "2026-11-29T19:36:56.249933+00:00",
+          "workflow": "product_feedback_triage",
+          "case_id": "demo_urgent_feedback_trace",
+          "model": "claude-haiku-4-5-20251001",
+          "status": "ok",
+          "input_tokens": 1926,
+          "output_tokens": 867,
+          "estimated_cost_usd": 0.006261,
+          "latency_ms": 7688.1,
+          "error": null
+        }
+      }
+    }
+  },
+  "release_briefings": {
+    "REL-2026-11": {
+      "input_sha256": "a2548cf0fe7975c7acb2d14a6e8416b9618db74fad6f28432e0515cd1d0317fe",
+      "payload": {
+        "customer_release_notes": [
+          {
+            "change_id": "MTM-301",
+            "headline": "Automated Sales-to-Ad-Ops Kickoff Packet",
+            "summary": "When an opportunity transitions to Closed Won, GrowthPilot automatically generates a standardized kickoff packet containing IO budget, flight dates, audience segment, and the 4-item launch readiness checklist. This streamlines handoff between Sales, Account Management, and Ad Operations teams."
+          },
+          {
+            "change_id": "MTM-304",
+            "headline": "Origin-Destination Search Spike Alerts",
+            "summary": "Account Executives and Growth PMs now receive weekly alerts when first-party destination search intent increases by more than 25% YoY for mapped ICP accounts. Available for DMO, Hotel & Resort, and Airline vertical pods. Pod leads can select target audience segments in Demand Gen Settings (default is off)."
+          },
+          {
+            "change_id": "MTM-309",
+            "headline": "Partner Portal Conversion Pixel Diagnostics Beta",
+            "summary": "Advertiser technical teams can now validate checkout booking pixels in a staging test mode prior to campaign trafficking, ensuring accurate attribution from day one."
+          },
+          {
+            "change_id": "MTM-312",
+            "headline": "Fix: Multi-Week Campaign Pacing Rollup Double-Count",
+            "summary": "Fixed a warehouse aggregation bug that double-counted attributed booking value when a campaign switched audience segments mid-flight. Advertisers with mid-flight audience modifications will now see accurate booking attribution."
+          }
+        ],
+        "briefings": {
+          "sales": [
+            {
+              "change_id": "MTM-301",
+              "title": "Automated Sales-to-Ad-Ops Kickoff Packet",
+              "what_changed": "When you close an opportunity as won, GrowthPilot now auto-generates a kickoff packet with IO budget, flight dates, audience segment, and launch readiness checklist.",
+              "why_it_matters": "Eliminates manual handoff work and ensures Ad Ops has everything they need to start trafficking immediately. Faster campaign launches and fewer back-and-forth emails.",
+              "action_for_team": "No action required. Enabled automatically for all newly closed-won opportunities. Expect faster turnaround from Ad Ops on new campaigns."
+            },
+            {
+              "change_id": "MTM-304",
+              "title": "Origin-Destination Search Spike Alerts",
+              "what_changed": "AEs and Growth PMs receive weekly alerts when destination search intent spikes by 25%+ YoY for your mapped ICP accounts.",
+              "why_it_matters": "Provides real-time signals for upsell and cross-sell conversations. You can reach out proactively when demand for a destination is surging.",
+              "action_for_team": "Work with your pod lead to select target audience segments in Demand Gen Settings. Feature is off by default\u2014turn it on to start receiving alerts."
+            },
+            {
+              "change_id": "MTM-309",
+              "title": "Partner Portal Conversion Pixel Diagnostics Beta",
+              "what_changed": "Advertiser technical teams can now test checkout booking pixels in staging mode before campaigns go live.",
+              "why_it_matters": "Reduces launch delays caused by pixel misconfigurations. Builds advertiser confidence in attribution accuracy from day one.",
+              "action_for_team": "Encourage new advertisers to validate pixels in the Partner Portal before trafficking. Include this in onboarding checklist conversations."
+            },
+            {
+              "change_id": "MTM-312",
+              "title": "Fix: Multi-Week Campaign Pacing Rollup Double-Count",
+              "what_changed": "Fixed a bug that double-counted booking value when campaigns changed audience segments mid-flight.",
+              "why_it_matters": "Advertisers who adjusted segments during campaigns were seeing inflated attribution. This fix ensures accurate reporting and maintains trust.",
+              "action_for_team": "If clients mention discrepancies in past campaign reports involving mid-flight segment changes, let them know this has been resolved. Loop in Support for historical data corrections if needed."
+            }
+          ],
+          "ad_ops": [
+            {
+              "change_id": "MTM-301",
+              "title": "Automated Sales-to-Ad-Ops Kickoff Packet",
+              "what_changed": "When Sales closes an opportunity, you'll automatically receive a kickoff packet with IO budget, flight dates, audience segment, and the 4-item launch readiness checklist.",
+              "why_it_matters": "Eliminates the need to chase Sales for campaign details. Standardizes the information you need to start trafficking immediately.",
+              "action_for_team": "No setup required\u2014enabled for all new closed-won opportunities. Use the auto-generated packet as your single source of truth for trafficking."
+            },
+            {
+              "change_id": "MTM-304",
+              "title": "Origin-Destination Search Spike Alerts",
+              "what_changed": "Weekly alerts sent to AEs and Growth PMs when destination search intent spikes 25%+ YoY for ICP accounts.",
+              "why_it_matters": "May result in faster upsell/cross-sell requests from Sales. Be prepared for increased mid-flight optimization requests.",
+              "action_for_team": "No direct action. Awareness only\u2014expect potential uptick in campaign modification requests when Sales receives alerts."
+            },
+            {
+              "change_id": "MTM-309",
+              "title": "Partner Portal Conversion Pixel Diagnostics Beta",
+              "what_changed": "Advertisers can validate checkout booking pixels in staging mode before you start trafficking.",
+              "why_it_matters": "Reduces launch delays and troubleshooting caused by pixel misconfigurations. Fewer post-launch attribution issues.",
+              "action_for_team": "Encourage advertisers to test pixels before you start trafficking. If a campaign is pending pixel validation, confirm testing is complete before launch."
+            },
+            {
+              "change_id": "MTM-312",
+              "title": "Fix: Multi-Week Campaign Pacing Rollup Double-Count",
+              "what_changed": "Fixed double-counting of booking value when campaigns switched audience segments mid-flight.",
+              "why_it_matters": "Ensures accurate pacing and attribution data for campaigns with segment changes. Improves data integrity in reporting dashboards.",
+              "action_for_team": "No action required. Future mid-flight segment changes will now report accurately. If you notice historical discrepancies, flag to Support."
+            }
+          ],
+          "support": [
+            {
+              "change_id": "MTM-301",
+              "title": "Automated Sales-to-Ad-Ops Kickoff Packet",
+              "what_changed": "Closed-won opportunities now auto-generate a kickoff packet with IO budget, flight dates, audience segment, and launch checklist.",
+              "why_it_matters": "Reduces support tickets related to missing or incomplete campaign setup information. Faster campaign launches.",
+              "action_for_team": "If advertisers ask about campaign setup timelines, reference the automated kickoff packet. Escalate to Ad Ops if packet is incomplete or missing."
+            },
+            {
+              "change_id": "MTM-304",
+              "title": "Origin-Destination Search Spike Alerts",
+              "what_changed": "AEs and Growth PMs receive weekly alerts when destination search intent spikes 25%+ YoY. Pod leads configure audience segments in Demand Gen Settings.",
+              "why_it_matters": "Advertisers may ask about alert criteria, frequency, or how to adjust settings. Sales may request help configuring segments.",
+              "action_for_team": "Learn how pod leads enable and configure alerts in Demand Gen Settings. Create a quick reference guide for alert thresholds and segment selection."
+            },
+            {
+              "change_id": "MTM-309",
+              "title": "Partner Portal Conversion Pixel Diagnostics Beta",
+              "what_changed": "Advertisers can validate checkout booking pixels in staging mode before campaigns go live.",
+              "why_it_matters": "Reduces pixel-related support tickets post-launch. Advertisers may need help interpreting diagnostics or troubleshooting test mode.",
+              "action_for_team": "Familiarize yourself with the Partner Portal pixel diagnostics interface. Prepare to guide advertiser technical teams through staging validation steps."
+            },
+            {
+              "change_id": "MTM-312",
+              "title": "Fix: Multi-Week Campaign Pacing Rollup Double-Count",
+              "what_changed": "Fixed double-counting of booking value when campaigns changed audience segments mid-flight.",
+              "why_it_matters": "Advertisers with mid-flight segment changes may have seen inflated booking attribution in past reports. They may request historical corrections.",
+              "action_for_team": "Prepare to handle inquiries about historical data discrepancies. Work with Engineering to identify affected campaigns and provide corrected reports if requested."
+            }
+          ]
+        },
+        "needs_info": [
+          {
+            "change_id": "MTM-309",
+            "title": "Partner Portal Conversion Pixel Diagnostics Beta",
+            "missing": "customers_affected and configuration_required fields are empty",
+            "question_for_pm": "Which customer segments or advertiser types will have access to the pixel diagnostics beta? Is any configuration required to enable this feature for specific advertisers, or is it available to all Partner Portal users by default?"
+          }
+        ]
+      },
+      "validation_warnings": [],
+      "provenance": {
+        "mode": "live_claude",
+        "badge": "Live Claude Execution (claude-sonnet-4-5-20250929)",
+        "model": "claude-sonnet-4-5-20250929",
+        "captured_at": "2026-11-29T19:37:32.514237+00:00",
+        "input_sha256": "a2548cf0fe7975c7acb2d14a6e8416b9618db74fad6f28432e0515cd1d0317fe",
+        "prompt_sha256": "97d13c7533d7a41f3eef6db61f4bee99ecef444dff67948d89b91c1a5339108f",
+        "telemetry": {
+          "attempt_index": 40,
+          "timestamp_utc": "2026-11-29T19:37:32.514237+00:00",
+          "workflow": "release_briefing",
+          "case_id": "REL-2026-11",
+          "model": "claude-sonnet-4-5-20250929",
+          "status": "ok",
+          "input_tokens": 2064,
+          "output_tokens": 2321,
+          "estimated_cost_usd": 0.041007,
+          "latency_ms": 36261.1,
+          "error": null
+        }
+      }
+    }
+  }
+}

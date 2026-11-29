@@ -1,0 +1,21 @@
+{
+  "benchmark_version": "1.0.0",
+  "dataset_seed": 42,
+  "temperature": 0,
+  "default_model": "claude-sonnet-4-5",
+  "max_live_budget_usd": 15.0,
+  "splits": {
+    "dev": "evals/datasets/dev_ground_truth.json",
+    "heldout": "evals/datasets/heldout_ground_truth.json"
+  },
+  "thresholds": {
+    "icp_tier_macro_f1": 0.85,
+    "tier_a_recall": 0.90,
+    "citation_validity_rate": 1.0,
+    "sparse_evidence_flag_rate": 1.0,
+    "media_calc_tolerance": 1e-6,
+    "launch_readiness_f1": 1.0,
+    "routing_accuracy": 1.0,
+    "distinct_account_theme_accuracy": 1.0
+  }
+}

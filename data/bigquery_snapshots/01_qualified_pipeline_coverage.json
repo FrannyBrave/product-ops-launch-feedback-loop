@@ -1,0 +1,57 @@
+[
+  {
+    "vertical": "Airline",
+    "realized_revenue_usd": 1766631.01,
+    "annual_target_revenue_usd": 1943700.0,
+    "attainment_rate": 0.9089,
+    "open_qualified_opps": 2,
+    "qualified_pipeline_usd": 405000.0,
+    "weighted_pipeline_usd": 324000.0,
+    "q4_pipeline_coverage_x": 0.74,
+    "blended_roas": 4.35
+  },
+  {
+    "vertical": "Hotel & Resort",
+    "realized_revenue_usd": 1477471.89,
+    "annual_target_revenue_usd": 1818300.0,
+    "attainment_rate": 0.8126,
+    "open_qualified_opps": 4,
+    "qualified_pipeline_usd": 531000.0,
+    "weighted_pipeline_usd": 319000.0,
+    "q4_pipeline_coverage_x": 1.03,
+    "blended_roas": 3.7
+  },
+  {
+    "vertical": "Cruise & Mobility",
+    "realized_revenue_usd": 1110884.81,
+    "annual_target_revenue_usd": 1254000.0,
+    "attainment_rate": 0.8859,
+    "open_qualified_opps": 2,
+    "qualified_pipeline_usd": 270000.0,
+    "weighted_pipeline_usd": 127000.0,
+    "q4_pipeline_coverage_x": 0.76,
+    "blended_roas": 3.89
+  },
+  {
+    "vertical": "Travel Fintech",
+    "realized_revenue_usd": 996129.34,
+    "annual_target_revenue_usd": 1442100.0,
+    "attainment_rate": 0.6907,
+    "open_qualified_opps": 2,
+    "qualified_pipeline_usd": 335000.0,
+    "weighted_pipeline_usd": 157250.0,
+    "q4_pipeline_coverage_x": 0.82,
+    "blended_roas": 3.69
+  },
+  {
+    "vertical": "DMO",
+    "realized_revenue_usd": 676889.17,
+    "annual_target_revenue_usd": 1316700.0,
+    "attainment_rate": 0.5141,
+    "open_qualified_opps": 3,
+    "qualified_pipeline_usd": 315000.0,
+    "weighted_pipeline_usd": 212000.0,
+    "q4_pipeline_coverage_x": 0.85,
+    "blended_roas": 4.43
+  }
+]

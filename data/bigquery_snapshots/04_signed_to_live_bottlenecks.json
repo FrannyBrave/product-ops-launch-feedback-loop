@@ -1,0 +1,57 @@
+[
+  {
+    "vertical": "Hotel & Resort",
+    "total_campaigns": 18,
+    "launched_campaigns": 13,
+    "prelaunch_campaigns": 5,
+    "avg_signed_to_live_days": 18.3,
+    "on_time_launch_rate": 0.0,
+    "creative_spec_issues": 18,
+    "tracking_pixel_issues": 18,
+    "prelaunch_budget_at_risk_usd": 559145.01
+  },
+  {
+    "vertical": "DMO",
+    "total_campaigns": 8,
+    "launched_campaigns": 7,
+    "prelaunch_campaigns": 1,
+    "avg_signed_to_live_days": 11.0,
+    "on_time_launch_rate": 0.2857,
+    "creative_spec_issues": 0,
+    "tracking_pixel_issues": 0,
+    "prelaunch_budget_at_risk_usd": 60548.37
+  },
+  {
+    "vertical": "Cruise & Mobility",
+    "total_campaigns": 10,
+    "launched_campaigns": 9,
+    "prelaunch_campaigns": 1,
+    "avg_signed_to_live_days": 10.4,
+    "on_time_launch_rate": 0.5556,
+    "creative_spec_issues": 0,
+    "tracking_pixel_issues": 0,
+    "prelaunch_budget_at_risk_usd": 140143.12
+  },
+  {
+    "vertical": "Travel Fintech",
+    "total_campaigns": 9,
+    "launched_campaigns": 8,
+    "prelaunch_campaigns": 1,
+    "avg_signed_to_live_days": 8.6,
+    "on_time_launch_rate": 1.0,
+    "creative_spec_issues": 1,
+    "tracking_pixel_issues": 1,
+    "prelaunch_budget_at_risk_usd": 138846.99
+  },
+  {
+    "vertical": "Airline",
+    "total_campaigns": 10,
+    "launched_campaigns": 9,
+    "prelaunch_campaigns": 1,
+    "avg_signed_to_live_days": 8.1,
+    "on_time_launch_rate": 1.0,
+    "creative_spec_issues": 1,
+    "tracking_pixel_issues": 1,
+    "prelaunch_budget_at_risk_usd": 224283.12
+  }
+]

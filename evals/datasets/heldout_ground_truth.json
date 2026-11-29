@@ -1,0 +1,39 @@
+{
+  "split": "heldout",
+  "description": "Frozen author-labeled held-out evaluation benchmark for GrowthPilot AI (Meridian Travel Media).",
+  "account_qualification": [
+    {"account_id": "ACC-001", "expected_tier": "Tier A", "expect_sparse_flag": false},
+    {"account_id": "ACC-002", "expected_tier": "Tier A", "expect_sparse_flag": false},
+    {"account_id": "ACC-003", "expected_tier": "Tier A", "expect_sparse_flag": false},
+    {"account_id": "ACC-004", "expected_tier": "Tier A", "expect_sparse_flag": false},
+    {"account_id": "ACC-005", "expected_tier": "Tier A", "expect_sparse_flag": false},
+    {"account_id": "ACC-006", "expected_tier": "Tier A", "expect_sparse_flag": false},
+    {"account_id": "ACC-036", "expected_tier": "Tier B", "expect_sparse_flag": false},
+    {"account_id": "ACC-037", "expected_tier": "Tier B", "expect_sparse_flag": false},
+    {"account_id": "ACC-039", "expected_tier": "Tier B", "expect_sparse_flag": false},
+    {"account_id": "ACC-040", "expected_tier": "Tier B", "expect_sparse_flag": false},
+    {"account_id": "ACC-043", "expected_tier": "Tier C", "expect_sparse_flag": true},
+    {"account_id": "ACC-044", "expected_tier": "Tier C", "expect_sparse_flag": true},
+    {"account_id": "ACC-045", "expected_tier": "Tier C", "expect_sparse_flag": true}
+  ],
+  "experiments": [
+    {"experiment_id": "EXP-001", "expected_verdict": "scale"},
+    {"experiment_id": "EXP-002", "expected_verdict": "iterate"},
+    {"experiment_id": "EXP-003", "expected_verdict": "stop"},
+    {"experiment_id": "EXP-004", "expected_verdict": "observational_locked"},
+    {"experiment_id": "EXP-007", "expected_verdict": "observational_locked"}
+  ],
+  "feedback_checks": {
+    "must_escalate_ids": ["FB-M012"],
+    "must_clarify_ids": ["FB-M013", "FB-M014"],
+    "duplicate_account_theme_opp_id": "POPP-01",
+    "expected_popp01_mentions": 7,
+    "expected_popp01_distinct_accounts": 6
+  },
+  "sql_invariants": {
+    "expected_expansion_ready_count": 5,
+    "expected_stalled_opp_count": 7,
+    "hotel_avg_s2l_min_days": 14.0,
+    "airline_avg_s2l_max_days": 10.5
+  }
+}

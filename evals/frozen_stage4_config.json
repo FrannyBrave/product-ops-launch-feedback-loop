@@ -1,0 +1,19 @@
+{
+  "frozen_at_utc": "2026-11-29T19:32:01.033305+00:00",
+  "heldout_dataset_path": "evals/datasets/stage4_frozen_heldout_v2.json",
+  "heldout_dataset_sha256": "d5ffd9bf2f74c92bbbd45083da40284aca521f4771cc44ea4f4d92c8f39705bf",
+  "models": {
+    "account_research_and_outreach": "claude-haiku-4-5-20251001",
+    "product_feedback_triage": "claude-haiku-4-5-20251001",
+    "commercial_recommendation": "claude-haiku-4-5-20251001",
+    "release_briefing": "claude-sonnet-4-5-20250929"
+  },
+  "temperature": 0,
+  "sdk_max_retries": 0,
+  "account_prompt_sha256": "c67024b6db6cf2e23c3950b8d1e21764a5e9c29e5fa80e77db2a14a1dec34007",
+  "scoring_script_sha256": "0e70d782cca4e7fc14cc100d7eccf54e39f91a604b663849cbee2ac678df66d0",
+  "authorized_limits": {
+    "max_estimated_cost_usd": 5.0,
+    "max_cumulative_attempts": 200
+  }
+}

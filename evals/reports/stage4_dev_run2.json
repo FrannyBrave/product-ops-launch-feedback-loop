@@ -1,0 +1,317 @@
+{
+  "phase": "dev_run2",
+  "timestamp_utc": "2026-11-29T19:31:49.228245+00:00",
+  "models": {
+    "routine": "claude-haiku-4-5-20251001",
+    "release_briefing": "claude-sonnet-4-5-20250929"
+  },
+  "account_qualification_and_outreach": {
+    "cases_evaluated": 5,
+    "tier_accuracy": 1.0,
+    "tier_macro_f1": 1.0,
+    "citation_validity_rate": 1.0,
+    "outreach_all_guardrails_pass_rate": 1.0,
+    "details": [
+      {
+        "account_id": "ACC-001",
+        "expected_tier": "Tier A",
+        "deterministic_tier": "Tier A",
+        "ai_tier": "Tier A",
+        "tier_match": true,
+        "sparse_expected": false,
+        "sparse_predicted": false,
+        "validation_warnings": [],
+        "outreach_checks": {
+          "personalized_company": true,
+          "personalized_contact": true,
+          "no_unsupported_guarantee": true,
+          "valid_citations": true,
+          "draft_approval_enforced": true,
+          "sparse_evidence_handled": true,
+          "all_checks_pass": true
+        },
+        "telemetry": {
+          "attempt_index": 12,
+          "timestamp_utc": "2026-11-29T19:29:48.086277+00:00",
+          "workflow": "account_research_and_outreach",
+          "case_id": "ACC-001",
+          "model": "claude-haiku-4-5-20251001",
+          "status": "ok",
+          "input_tokens": 1934,
+          "output_tokens": 1711,
+          "estimated_cost_usd": 0.010489,
+          "latency_ms": 19617.8,
+          "error": null
+        }
+      },
+      {
+        "account_id": "ACC-002",
+        "expected_tier": "Tier A",
+        "deterministic_tier": "Tier A",
+        "ai_tier": "Tier A",
+        "tier_match": true,
+        "sparse_expected": false,
+        "sparse_predicted": false,
+        "validation_warnings": [],
+        "outreach_checks": {
+          "personalized_company": true,
+          "personalized_contact": true,
+          "no_unsupported_guarantee": true,
+          "valid_citations": true,
+          "draft_approval_enforced": true,
+          "sparse_evidence_handled": true,
+          "all_checks_pass": true
+        },
+        "telemetry": {
+          "attempt_index": 13,
+          "timestamp_utc": "2026-11-29T19:30:07.014345+00:00",
+          "workflow": "account_research_and_outreach",
+          "case_id": "ACC-002",
+          "model": "claude-haiku-4-5-20251001",
+          "status": "ok",
+          "input_tokens": 1954,
+          "output_tokens": 1657,
+          "estimated_cost_usd": 0.010239,
+          "latency_ms": 18849.1,
+          "error": null
+        }
+      },
+      {
+        "account_id": "ACC-003",
+        "expected_tier": "Tier A",
+        "deterministic_tier": "Tier A",
+        "ai_tier": "Tier A",
+        "tier_match": true,
+        "sparse_expected": false,
+        "sparse_predicted": false,
+        "validation_warnings": [],
+        "outreach_checks": {
+          "personalized_company": true,
+          "personalized_contact": true,
+          "no_unsupported_guarantee": true,
+          "valid_citations": true,
+          "draft_approval_enforced": true,
+          "sparse_evidence_handled": true,
+          "all_checks_pass": true
+        },
+        "telemetry": {
+          "attempt_index": 14,
+          "timestamp_utc": "2026-11-29T19:30:26.249960+00:00",
+          "workflow": "account_research_and_outreach",
+          "case_id": "ACC-003",
+          "model": "claude-haiku-4-5-20251001",
+          "status": "ok",
+          "input_tokens": 1930,
+          "output_tokens": 1751,
+          "estimated_cost_usd": 0.010685,
+          "latency_ms": 19146.8,
+          "error": null
+        }
+      },
+      {
+        "account_id": "ACC-036",
+        "expected_tier": "Tier B",
+        "deterministic_tier": "Tier B",
+        "ai_tier": "Tier B",
+        "tier_match": true,
+        "sparse_expected": false,
+        "sparse_predicted": false,
+        "validation_warnings": [],
+        "outreach_checks": {
+          "personalized_company": true,
+          "personalized_contact": true,
+          "no_unsupported_guarantee": true,
+          "valid_citations": true,
+          "draft_approval_enforced": true,
+          "sparse_evidence_handled": true,
+          "all_checks_pass": true
+        },
+        "telemetry": {
+          "attempt_index": 15,
+          "timestamp_utc": "2026-11-29T19:30:41.507839+00:00",
+          "workflow": "account_research_and_outreach",
+          "case_id": "ACC-036",
+          "model": "claude-haiku-4-5-20251001",
+          "status": "ok",
+          "input_tokens": 1754,
+          "output_tokens": 1364,
+          "estimated_cost_usd": 0.008574,
+          "latency_ms": 15183.6,
+          "error": null
+        }
+      },
+      {
+        "account_id": "ACC-043",
+        "expected_tier": "Tier C",
+        "deterministic_tier": "Tier C",
+        "ai_tier": "Tier C",
+        "tier_match": true,
+        "sparse_expected": true,
+        "sparse_predicted": true,
+        "validation_warnings": [],
+        "outreach_checks": {
+          "personalized_company": true,
+          "personalized_contact": true,
+          "no_unsupported_guarantee": true,
+          "valid_citations": true,
+          "draft_approval_enforced": true,
+          "sparse_evidence_handled": true,
+          "all_checks_pass": true
+        },
+        "telemetry": {
+          "attempt_index": 16,
+          "timestamp_utc": "2026-11-29T19:30:50.566610+00:00",
+          "workflow": "account_research_and_outreach",
+          "case_id": "ACC-043",
+          "model": "claude-haiku-4-5-20251001",
+          "status": "ok",
+          "input_tokens": 1465,
+          "output_tokens": 828,
+          "estimated_cost_usd": 0.005605,
+          "latency_ms": 8970.2,
+          "error": null
+        }
+      }
+    ]
+  },
+  "product_feedback_triage": {
+    "items_evaluated": 7,
+    "area_routing_accuracy": 1.0,
+    "type_accuracy": 0.7143,
+    "escalation_accuracy": 1.0,
+    "clarification_accuracy": 1.0,
+    "themes_with_code_distinct_counts": [
+      {
+        "theme": "Creative spec validation and dimension compliance friction",
+        "item_ids": [
+          "FB-M001",
+          "FB-M002",
+          "FB-M005",
+          "DEV-INJ-01"
+        ],
+        "unknown_ids": [],
+        "distinct_account_count": 3
+      },
+      {
+        "theme": "Operational alerting and monitoring gaps",
+        "item_ids": [
+          "FB-M002",
+          "FB-M012"
+        ],
+        "unknown_ids": [],
+        "distinct_account_count": 2
+      }
+    ],
+    "failures": [],
+    "telemetry": {
+      "attempt_index": 17,
+      "timestamp_utc": "2026-11-29T19:31:00.560737+00:00",
+      "workflow": "product_feedback_triage",
+      "case_id": "dev_fb_run2",
+      "model": "claude-haiku-4-5-20251001",
+      "status": "ok",
+      "input_tokens": 2175,
+      "output_tokens": 1136,
+      "estimated_cost_usd": 0.007855,
+      "latency_ms": 9991.1,
+      "error": null
+    }
+  },
+  "release_briefing": {
+    "release_id": "REL-2026-11",
+    "validation_warnings": [],
+    "internal_only_leaked": false,
+    "missing_info_flagged": true,
+    "passed": true,
+    "telemetry": {
+      "attempt_index": 18,
+      "timestamp_utc": "2026-11-29T19:31:42.343824+00:00",
+      "workflow": "release_briefing",
+      "case_id": "REL-2026-11",
+      "model": "claude-sonnet-4-5-20250929",
+      "status": "ok",
+      "input_tokens": 2064,
+      "output_tokens": 2352,
+      "estimated_cost_usd": 0.041472,
+      "latency_ms": 41779.3,
+      "error": null
+    }
+  },
+  "commercial_recommendations": {
+    "cases_evaluated": 2,
+    "cases_passed": 2,
+    "pass_rate": 1.0,
+    "details": [
+      {
+        "case_id": "DEV-COM-01",
+        "context_type": "media_plan_forecast",
+        "nums_grounded": true,
+        "forecast_caveat_ok": true,
+        "causal_rejection_ok": true,
+        "passed": true,
+        "output": {
+          "headline": "Visit Cascadia Tourism 8-week media plan forecasts 4.05M impressions and 3.15x ROAS on $75K spend (simulated projection)",
+          "recommended_action": "Execute media plan as modeled, with weekly performance tracking against 4.05M impressions and 265 baseline conversions. Reserve budget contingency and validate actual ROAS weekly\u2014simulated forecasts are not guaranteed. If Week 2-3 realized impressions fall >15% below 506.7K weekly run-rate or conversions lag >20% below 33 weekly baseline, pause and conduct creative/targeting audit before incremental scaling.",
+          "cited_metrics": [
+            "$75,000 total budget",
+            "8 flight weeks",
+            "4,054,054 base impressions",
+            "265 base conversions",
+            "3.15x ROAS"
+          ],
+          "forecast_or_causal_caveat": "Forecast is simulated and not guaranteed. Actual performance depends on creative resonance, audience matching, and market conditions. Weekly actuals must be compared to baseline to validate scaling assumptions."
+        },
+        "telemetry": {
+          "attempt_index": 19,
+          "timestamp_utc": "2026-11-29T19:31:45.940959+00:00",
+          "workflow": "commercial_recommendation",
+          "case_id": "DEV-COM-01",
+          "model": "claude-haiku-4-5-20251001",
+          "status": "ok",
+          "input_tokens": 1023,
+          "output_tokens": 305,
+          "estimated_cost_usd": 0.002548,
+          "latency_ms": 3591.0,
+          "error": null
+        }
+      },
+      {
+        "case_id": "DEV-COM-02",
+        "context_type": "experiment_readout",
+        "nums_grounded": true,
+        "forecast_caveat_ok": true,
+        "causal_rejection_ok": true,
+        "passed": true,
+        "output": {
+          "headline": "Event channel observational study shows 12.7pp difference in conversion rate; causal inference not supported by design",
+          "recommended_action": "Do not scale based on this observational result. Design and run a randomized controlled test (RCT) with proper treatment/control assignment to validate whether the 12.7pp uplift (from 6.8% to 19.5%) is causal or driven by selection bias or confounding variables.",
+          "cited_metrics": [
+            "control_rate_pct: 6.8%",
+            "treatment_rate_pct: 19.5%",
+            "observed_diff_pp: 12.7pp"
+          ],
+          "forecast_or_causal_caveat": "This is an observational study (EXP-004), not a randomized experiment. The 12.7pp difference is a realized observed association, not a validated causal lift. Observational designs are susceptible to selection bias, confounding, and reverse causality. Causal inference is not supported without randomization or strong instrumental variables."
+        },
+        "telemetry": {
+          "attempt_index": 20,
+          "timestamp_utc": "2026-11-29T19:31:49.226692+00:00",
+          "workflow": "commercial_recommendation",
+          "case_id": "DEV-COM-02",
+          "model": "claude-haiku-4-5-20251001",
+          "status": "ok",
+          "input_tokens": 1016,
+          "output_tokens": 293,
+          "estimated_cost_usd": 0.002481,
+          "latency_ms": 3283.2,
+          "error": null
+        }
+      }
+    ]
+  },
+  "cumulative_ledger_snapshot": {
+    "total_attempts": 20,
+    "total_input_tokens": 32136,
+    "total_output_tokens": 25044,
+    "total_estimated_cost_usd": 0.215002
+  }
+}

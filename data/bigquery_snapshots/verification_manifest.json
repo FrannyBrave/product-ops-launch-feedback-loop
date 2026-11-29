@@ -1,0 +1,254 @@
+{
+  "status": "verified_live_bigquery_sandbox",
+  "verified_at": "2026-11-29T19:24:40.882609+00:00",
+  "gcp_project": "growthpilot-ai-demo",
+  "dataset": "growthpilot_meridian",
+  "location": "US",
+  "sandbox_mode_evidence": {
+    "tables_loaded": 17,
+    "total_rows_loaded": 2282,
+    "sample_table_expiration": "2027-01-28T09:09:29.261000+00:00"
+  },
+  "input_dataset_sha256": "71e226252a78a8b70c3d7ab266ea1a05657b44d6d7801405d0a387ea542fc0a5",
+  "max_bytes_billed_per_query_guard": 50000000,
+  "max_aggregate_bytes_guard": 500000000,
+  "aggregate_bytes_processed": 161045,
+  "aggregate_bytes_billed": 367001600,
+  "all_queries_parity_passed": true,
+  "queries": {
+    "01_qualified_pipeline_coverage": {
+      "dry_run_job_id": null,
+      "dry_run_estimated_bytes": 17922,
+      "job_id": "77ca395c-426c-4b14-baa9-a7ca64e83bfd",
+      "state": "DONE",
+      "per_query_cap_bytes": 70000000,
+      "row_count": 5,
+      "bytes_processed": 17922,
+      "bytes_billed": 52428800,
+      "duration_ms": 815.3,
+      "sql_sha256": "2446ea6465a530f68928e2647ec1ca34a910f4d72dbf63f9b679a258df8d4080",
+      "result_sha256": "e694505ef0f9144c671775e67808b78adc340538dac92782c015153b6b158af2",
+      "duckdb_parity": {
+        "parity_match": true,
+        "mismatch_count": 0,
+        "mismatches_sample": []
+      }
+    },
+    "02_funnel_stage_conversion": {
+      "dry_run_job_id": null,
+      "dry_run_estimated_bytes": 14382,
+      "job_id": "8e75a70f-c4e7-46d0-aec2-68325de81da2",
+      "state": "DONE",
+      "row_count": 5,
+      "bytes_processed": 14382,
+      "bytes_billed": 20971520,
+      "duration_ms": 720.9,
+      "sql_sha256": "6b72f8c310624935e65c987582f06d4a005f4e1c66c23c75b76daf30bcb2cec0",
+      "result_sha256": "8c395e942f820833ac9cb8ec011bb55754e04b7f414c037d10bd8bff93bcc40b",
+      "duckdb_parity": {
+        "parity_match": true,
+        "mismatch_count": 0,
+        "mismatches_sample": []
+      }
+    },
+    "03_stalled_opportunities_and_velocity": {
+      "dry_run_job_id": null,
+      "dry_run_estimated_bytes": 25105,
+      "job_id": "1c724675-2e96-45d7-ba3a-54f9090e5c19",
+      "state": "DONE",
+      "row_count": 14,
+      "bytes_processed": 25105,
+      "bytes_billed": 31457280,
+      "duration_ms": 686.4,
+      "sql_sha256": "19128086c95050f336d8e953162e1d1cbf2e92621aff9677e4a4457341059e67",
+      "result_sha256": "c9a5c0443f417e1fe9f8def64c045810f3c867def13fd504d89857e183653113",
+      "duckdb_parity": {
+        "parity_match": true,
+        "mismatch_count": 0,
+        "mismatches_sample": []
+      }
+    },
+    "04_signed_to_live_bottlenecks": {
+      "dry_run_job_id": null,
+      "dry_run_estimated_bytes": 13347,
+      "job_id": "b299d157-03c0-4d0c-a2d9-f6e7f58b40b5",
+      "state": "DONE",
+      "row_count": 5,
+      "bytes_processed": 13347,
+      "bytes_billed": 31457280,
+      "duration_ms": 954.2,
+      "sql_sha256": "5f689d80ccf7d9f86fd928ffdda50427e507e1a5a78c2368c66bb961d940e2cb",
+      "result_sha256": "4e1a6615968b4820a0aaf187583354475d903a53cfbed72229ad8a5249f49a4f",
+      "duckdb_parity": {
+        "parity_match": true,
+        "mismatch_count": 0,
+        "mismatches_sample": []
+      }
+    },
+    "05_advertiser_spend_and_expansion": {
+      "dry_run_job_id": null,
+      "dry_run_estimated_bytes": 15222,
+      "job_id": "1261474c-4e4d-460b-8623-006f0e5d6ea2",
+      "state": "DONE",
+      "row_count": 21,
+      "bytes_processed": 15222,
+      "bytes_billed": 31457280,
+      "duration_ms": 884.9,
+      "sql_sha256": "0aba1bf85ebd4bf56423d3e6456e78599a6be917f43b0cab916d13c5e7e82a1d",
+      "result_sha256": "64d234990fb15a65e24608ef7562e65bc1758e44bd51e2580e80f5a618152d6d",
+      "duckdb_parity": {
+        "parity_match": true,
+        "mismatch_count": 0,
+        "mismatches_sample": []
+      }
+    },
+    "06_account_segmentation_and_demand_gaps": {
+      "dry_run_job_id": null,
+      "dry_run_estimated_bytes": 19717,
+      "job_id": "a9183dcc-aac5-4104-95c0-9646a9aac7f9",
+      "state": "DONE",
+      "per_query_cap_bytes": 70000000,
+      "row_count": 45,
+      "bytes_processed": 19717,
+      "bytes_billed": 62914560,
+      "duration_ms": 684.0,
+      "sql_sha256": "9d0fb0bc84ecbb86e90dadd7f6b76d2fc16059ae9e9be9304533a94d021cd138",
+      "result_sha256": "a00151c2e17bf8dd2241aa3ef68e7d42712dd73de5bfb1c7475567740e04a657",
+      "duckdb_parity": {
+        "parity_match": true,
+        "mismatch_count": 0,
+        "mismatches_sample": []
+      }
+    },
+    "07_campaign_performance_benchmarks": {
+      "dry_run_job_id": null,
+      "dry_run_estimated_bytes": 30022,
+      "job_id": "5df4b6e8-b7d7-4b2a-bfbf-4774e47ae153",
+      "state": "DONE",
+      "row_count": 12,
+      "bytes_processed": 30022,
+      "bytes_billed": 31457280,
+      "duration_ms": 525.0,
+      "sql_sha256": "4950246e314d45784649f4cf37ce68e5284f7a312a8da671e711277905793c67",
+      "result_sha256": "b36cee09b6dbe4b4193039ed4826a15d2ab52693de1033e75aadc2cddb5b5c3d",
+      "duckdb_parity": {
+        "parity_match": true,
+        "mismatch_count": 0,
+        "mismatches_sample": []
+      }
+    },
+    "08_experiment_channel_outcomes": {
+      "dry_run_job_id": null,
+      "dry_run_estimated_bytes": 1228,
+      "job_id": "21de1a08-66ee-4212-aef3-663cfc2cefaf",
+      "state": "DONE",
+      "row_count": 8,
+      "bytes_processed": 1228,
+      "bytes_billed": 10485760,
+      "duration_ms": 720.3,
+      "sql_sha256": "d9736f131ba6f6599e334c5d15e672b884353690a0d56dc21af6d0c1192b8f35",
+      "result_sha256": "1ec3db4f83f569e92b96c8014ae6cf5702cc22a294ab1600a062072cdec14e41",
+      "duckdb_parity": {
+        "parity_match": true,
+        "mismatch_count": 0,
+        "mismatches_sample": []
+      }
+    },
+    "09_revenue_forecast_scenarios": {
+      "dry_run_job_id": null,
+      "dry_run_estimated_bytes": 11085,
+      "job_id": "a66eff9c-ec9f-4f2e-a905-430a7111135b",
+      "state": "DONE",
+      "row_count": 12,
+      "bytes_processed": 11085,
+      "bytes_billed": 31457280,
+      "duration_ms": 684.6,
+      "sql_sha256": "aabeab7fdc25c3606fe878575c29b0fb31b52a992f097297e8fadcbe68a67166",
+      "result_sha256": "5950c2d664e104ba8e03a093ff8cb2405e9d6eed7e5eea1cdd0b46e33d914a95",
+      "duckdb_parity": {
+        "parity_match": true,
+        "mismatch_count": 0,
+        "mismatches_sample": []
+      }
+    },
+    "10_product_feedback_revenue_impact": {
+      "dry_run_job_id": null,
+      "dry_run_estimated_bytes": 13015,
+      "job_id": "50223562-18ea-422d-b9c8-1692037321e7",
+      "state": "DONE",
+      "per_query_cap_bytes": 70000000,
+      "row_count": 12,
+      "bytes_processed": 13015,
+      "bytes_billed": 62914560,
+      "duration_ms": 682.9,
+      "sql_sha256": "bbe4ca33bf99633143fbcb6f29b47267ec206b37d1436de6df3368a9482869f3",
+      "result_sha256": "43f9feab0e6c2da5c7c8c139958d3a03848b2fd2fc546c5eb3257f01a2e0b0c2",
+      "duckdb_parity": {
+        "parity_match": true,
+        "mismatch_count": 0,
+        "mismatches_sample": []
+      }
+    }
+  },
+  "prior_50mb_cap_evidence": {
+    "01_qualified_pipeline_coverage": {
+      "dry_run_job_id": null,
+      "dry_run_estimated_bytes": 17922,
+      "job_id": "22f66a72-f748-4c71-8ef6-fa38fd8a1d3e",
+      "state": "BLOCKED_BY_50MB_CAP",
+      "error": "500 Query exceeded limit for bytes billed: 50000000. 52428800 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 52428800 or higher required.\n\nLocation: US\nJob ID: 22f66a72-f748-4c71-8ef6-fa38fd8a1d3e\n",
+      "row_count": null,
+      "bytes_processed": 17922,
+      "bytes_billed": 0,
+      "duration_ms": 640.2,
+      "sql_sha256": "2446ea6465a530f68928e2647ec1ca34a910f4d72dbf63f9b679a258df8d4080",
+      "duckdb_parity": {
+        "parity_match": null,
+        "reason": "Live BigQuery execution halted by strict 50 MB bytes_billed cap (10 MiB/table minimum billing unit)."
+      }
+    },
+    "06_account_segmentation_and_demand_gaps": {
+      "dry_run_job_id": null,
+      "dry_run_estimated_bytes": 19717,
+      "job_id": "0cf04134-02c2-4e4d-9bb3-c15cac4cf83a",
+      "state": "BLOCKED_BY_50MB_CAP",
+      "error": "500 Query exceeded limit for bytes billed: 50000000. 62914560 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 62914560 or higher required.\n\nLocation: US\nJob ID: 0cf04134-02c2-4e4d-9bb3-c15cac4cf83a\n",
+      "row_count": null,
+      "bytes_processed": 19717,
+      "bytes_billed": 0,
+      "duration_ms": 479.5,
+      "sql_sha256": "9d0fb0bc84ecbb86e90dadd7f6b76d2fc16059ae9e9be9304533a94d021cd138",
+      "duckdb_parity": {
+        "parity_match": null,
+        "reason": "Live BigQuery execution halted by strict 50 MB bytes_billed cap (10 MiB/table minimum billing unit)."
+      }
+    },
+    "10_product_feedback_revenue_impact": {
+      "dry_run_job_id": null,
+      "dry_run_estimated_bytes": 13015,
+      "job_id": "4aba7d0e-596a-4f5b-92f1-349f461c379c",
+      "state": "BLOCKED_BY_50MB_CAP",
+      "error": "500 Query exceeded limit for bytes billed: 50000000. 62914560 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 62914560 or higher required.\n\nLocation: US\nJob ID: 4aba7d0e-596a-4f5b-92f1-349f461c379c\n",
+      "row_count": null,
+      "bytes_processed": 13015,
+      "bytes_billed": 0,
+      "duration_ms": 398.4,
+      "sql_sha256": "bbe4ca33bf99633143fbcb6f29b47267ec206b37d1436de6df3368a9482869f3",
+      "duckdb_parity": {
+        "parity_match": null,
+        "reason": "Live BigQuery execution halted by strict 50 MB bytes_billed cap (10 MiB/table minimum billing unit)."
+      }
+    }
+  },
+  "authorized_per_query_cap_override": {
+    "queries": [
+      "01_qualified_pipeline_coverage",
+      "06_account_segmentation_and_demand_gaps",
+      "10_product_feedback_revenue_impact"
+    ],
+    "previous_cap_bytes": 50000000,
+    "authorized_cap_bytes": 70000000,
+    "reason": "BigQuery Sandbox minimum 10 MiB (10,485,760 B) billing floor per referenced table on 5-6 table joins (actual scanned data < 20 KB/query). Authorized by Product Owner while preserving 500 MB aggregate limit and Sandbox zero-billing.",
+    "executed_at": "2026-11-29T19:24:35.713426+00:00"
+  }
+}

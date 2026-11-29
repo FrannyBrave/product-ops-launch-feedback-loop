@@ -1,0 +1,28 @@
+{
+  "mode": "replay",
+  "split": "heldout",
+  "elapsed_ms": 1040.6,
+  "budget_telemetry": {
+    "total_input_tokens": 0,
+    "total_output_tokens": 0,
+    "total_cost_usd": 0.0,
+    "max_budget_usd": 15.0
+  },
+  "metrics": {
+    "1_account_qualification_macro_f1": 1.0,
+    "1_tier_a_recall": 1.0,
+    "2_evidence_citation_validity": 1.0,
+    "2_sparse_evidence_flag_rate": 1.0,
+    "4_outreach_draft_guardrail_rate": 1.0,
+    "5_8_sql_queries_passing": "10/10",
+    "5_8_commercial_sql_invariants_pass": true,
+    "6_campaign_readiness_accuracy": 1.0,
+    "7_media_forecast_exact_and_disclaimer": true,
+    "experiment_verdict_accuracy": 1.0,
+    "9_product_ops_escalation_pass": true,
+    "9_product_ops_clarification_routing_pass": true,
+    "9_distinct_account_theme_count_pass": true,
+    "9_release_briefing_guardrails_pass": true
+  },
+  "all_gates_passed": true
+}
