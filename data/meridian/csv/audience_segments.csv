@@ -1,0 +1,13 @@
+segment_id,segment_name,travel_vertical,origin_region,intent_window,benchmark_cpm,benchmark_ctr,benchmark_cvr,avg_booking_value_usd
+SEG-01,Pacific Northwest Leisure Flyers (30-60d Window),DMO,US West & Midwest,30-60 days,18.5,0.0115,0.0052,890.0
+SEG-02,Luxury Beachfront Resort Planners (60-90d Window),Hotel & Resort,US Northeast & Canada,60-90 days,24.0,0.0105,0.0038,1650.0
+SEG-03,Winter Alpine & Ski Destination Searchers,DMO,US National,45-90 days,20.0,0.012,0.0044,1240.0
+SEG-04,Direct Transatlantic Fare Shoppers,Airline,US East Coast,30-75 days,21.5,0.0125,0.0048,1120.0
+SEG-05,Last-Minute Weekend City Hotel Bookers (0-14d),Hotel & Resort,US Major Metros,0-14 days,19.0,0.014,0.0072,540.0
+SEG-06,Caribbean & Mediterranean Cruise Intenders,Cruise & Mobility,US Southeast & Midwest,90-150 days,22.5,0.0095,0.0031,2150.0
+SEG-07,Airport Car Rental & Mobility Add-On Shoppers,Cruise & Mobility,US National,7-30 days,15.5,0.0145,0.0085,340.0
+SEG-08,Frequent Flyer Travel Rewards Card Prospects,Travel Fintech,US High-Income Metros,15-60 days,26.0,0.011,0.0042,1450.0
+SEG-09,Southwest Cultural & Desert Getaway Searchers,DMO,US West & South,30-60 days,17.5,0.0118,0.0056,780.0
+SEG-10,Boutique Wellness & Spa Retreat Seekers,Hotel & Resort,US Coastal Metros,45-90 days,25.0,0.0102,0.0036,1820.0
+SEG-11,Domestic Hub-to-Leisure Nonstop Route Shoppers,Airline,US National,14-45 days,18.0,0.0135,0.0078,470.0
+SEG-12,Trip Protection & Flexible Fare Upgrade Buyers,Travel Fintech,US & Canada,0-30 days,16.5,0.013,0.0082,390.0

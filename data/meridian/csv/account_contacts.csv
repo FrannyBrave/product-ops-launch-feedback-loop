@@ -1,0 +1,111 @@
+contact_id,account_id,full_name,role_title,buying_role,synthetic_email,linkedin_handle
+CON-001,ACC-001,Nathan Foster,VP of Media & Partnerships,Economic Buyer,nathan.foster@visitcascadiatouri.example,in/nathan-foster-001
+CON-002,ACC-001,Omar Takahashi,Director of Digital Acquisition,Champion,omar.takahashi@visitcascadiatouri.example,in/omar-takahashi-002
+CON-003,ACC-001,Ethan Sato,Head of Campaign Operations,Technical Evaluator,ethan.sato@visitcascadiatouri.example,in/ethan-sato-003
+CON-004,ACC-002,Chloe Park,VP of Media & Partnerships,Economic Buyer,chloe.park@solsticeresortsgro.example,in/chloe-park-004
+CON-005,ACC-002,Audrey Nguyen,Director of Digital Acquisition,Champion,audrey.nguyen@solsticeresortsgro.example,in/audrey-nguyen-005
+CON-006,ACC-002,Naomi Delgado,Head of Campaign Operations,Technical Evaluator,naomi.delgado@solsticeresortsgro.example,in/naomi-delgado-006
+CON-007,ACC-003,Gavin Hollis,VP of Media & Partnerships,Economic Buyer,gavin.hollis@alpenglowmountaind.example,in/gavin-hollis-007
+CON-008,ACC-003,Jordan Vargas,Director of Digital Acquisition,Champion,jordan.vargas@alpenglowmountaind.example,in/jordan-vargas-008
+CON-009,ACC-003,David Kowalski,Head of Campaign Operations,Technical Evaluator,david.kowalski@alpenglowmountaind.example,in/david-kowalski-009
+CON-010,ACC-004,Tessa Al-Mansoor,VP of Media & Partnerships,Economic Buyer,tessa.al-mansoor@redrockmesatourism.example,in/tessa-al-mansoor-010
+CON-011,ACC-004,Sofia Brooks,Director of Digital Acquisition,Champion,sofia.brooks@redrockmesatourism.example,in/sofia-brooks-011
+CON-012,ACC-004,Kendra Whitman,Head of Campaign Operations,Technical Evaluator,kendra.whitman@redrockmesatourism.example,in/kendra-whitman-012
+CON-013,ACC-005,Samir Reeves,VP of Media & Partnerships,Economic Buyer,samir.reeves@serenitycovewellne.example,in/samir-reeves-013
+CON-014,ACC-005,Trevor Foster,Director of Digital Acquisition,Champion,trevor.foster@serenitycovewellne.example,in/trevor-foster-014
+CON-015,ACC-005,Lucas Takahashi,Head of Campaign Operations,Technical Evaluator,lucas.takahashi@serenitycovewellne.example,in/lucas-takahashi-015
+CON-016,ACC-006,Claire Chatterjee,VP of Media & Partnerships,Economic Buyer,claire.chatterjee@cobaltskyregionala.example,in/claire-chatterjee-016
+CON-017,ACC-006,Hannah Park,Director of Digital Acquisition,Champion,hannah.park@cobaltskyregionala.example,in/hannah-park-017
+CON-018,ACC-006,Rachel Nguyen,Head of Campaign Operations,Technical Evaluator,rachel.nguyen@cobaltskyregionala.example,in/rachel-nguyen-018
+CON-019,ACC-007,Liam Sinclair,VP of Media & Partnerships,Economic Buyer,liam.sinclair@aeronovaairlines.example,in/liam-sinclair-019
+CON-020,ACC-007,Nikhil Hollis,Director of Digital Acquisition,Champion,nikhil.hollis@aeronovaairlines.example,in/nikhil-hollis-020
+CON-021,ACC-007,Carlos Vargas,Head of Campaign Operations,Technical Evaluator,carlos.vargas@aeronovaairlines.example,in/carlos-vargas-021
+CON-022,ACC-008,Mei Bennett,VP of Media & Partnerships,Economic Buyer,mei.bennett@azurebayresorts.example,in/mei-bennett-022
+CON-023,ACC-008,Aisha Al-Mansoor,Director of Digital Acquisition,Champion,aisha.al-mansoor@azurebayresorts.example,in/aisha-al-mansoor-023
+CON-024,ACC-008,Priya Brooks,Head of Campaign Operations,Technical Evaluator,priya.brooks@azurebayresorts.example,in/priya-brooks-024
+CON-025,ACC-009,Nathan Ramirez,VP of Media & Partnerships,Economic Buyer,nathan.ramirez@compasspaytravelre.example,in/nathan-ramirez-025
+CON-026,ACC-009,Omar Reeves,Director of Digital Acquisition,Champion,omar.reeves@compasspaytravelre.example,in/omar-reeves-026
+CON-027,ACC-009,Ethan Foster,Head of Campaign Operations,Technical Evaluator,ethan.foster@compasspaytravelre.example,in/ethan-foster-027
+CON-028,ACC-010,Chloe Kim,VP of Media & Partnerships,Economic Buyer,chloe.kim@harborlinecruises.example,in/chloe-kim-028
+CON-029,ACC-010,Audrey Chatterjee,Director of Digital Acquisition,Champion,audrey.chatterjee@harborlinecruises.example,in/audrey-chatterjee-029
+CON-030,ACC-010,Naomi Park,Head of Campaign Operations,Technical Evaluator,naomi.park@harborlinecruises.example,in/naomi-park-030
+CON-031,ACC-011,Gavin Patel,VP of Media & Partnerships,Economic Buyer,gavin.patel@visitemeraldcoastd.example,in/gavin-patel-031
+CON-032,ACC-011,Jordan Sinclair,Director of Digital Acquisition,Champion,jordan.sinclair@visitemeraldcoastd.example,in/jordan-sinclair-032
+CON-033,ACC-011,David Hollis,Head of Campaign Operations,Technical Evaluator,david.hollis@visitemeraldcoastd.example,in/david-hollis-033
+CON-034,ACC-012,Tessa Keller,VP of Media & Partnerships,Economic Buyer,tessa.keller@meridianpeakhospit.example,in/tessa-keller-034
+CON-035,ACC-012,Sofia Bennett,Director of Digital Acquisition,Champion,sofia.bennett@meridianpeakhospit.example,in/sofia-bennett-035
+CON-036,ACC-012,Kendra Al-Mansoor,Head of Campaign Operations,Technical Evaluator,kendra.al-mansoor@meridianpeakhospit.example,in/kendra-al-mansoor-036
+CON-037,ACC-013,Samir O'Connor,VP of Media & Partnerships,Economic Buyer,samir.o'connor@vanguardjetways.example,in/samir-o'connor-037
+CON-038,ACC-013,Trevor Ramirez,Director of Digital Acquisition,Champion,trevor.ramirez@vanguardjetways.example,in/trevor-ramirez-038
+CON-039,ACC-013,Lucas Reeves,Head of Campaign Operations,Technical Evaluator,lucas.reeves@vanguardjetways.example,in/lucas-reeves-039
+CON-040,ACC-014,Claire Morales,VP of Media & Partnerships,Economic Buyer,claire.morales@suncrestvacationvi.example,in/claire-morales-040
+CON-041,ACC-014,Hannah Kim,Director of Digital Acquisition,Champion,hannah.kim@suncrestvacationvi.example,in/hannah-kim-041
+CON-042,ACC-015,Tessa Brooks,VP of Media & Partnerships,Economic Buyer,tessa.brooks@metrodrivemobility.example,in/tessa-brooks-042
+CON-043,ACC-015,Sofia Whitman,Director of Digital Acquisition,Champion,sofia.whitman@metrodrivemobility.example,in/sofia-whitman-043
+CON-044,ACC-015,Kendra Morales,Head of Campaign Operations,Technical Evaluator,kendra.morales@metrodrivemobility.example,in/kendra-morales-044
+CON-045,ACC-016,Samir Foster,VP of Media & Partnerships,Economic Buyer,samir.foster@shieldtripinsuranc.example,in/samir-foster-045
+CON-046,ACC-016,Trevor Takahashi,Director of Digital Acquisition,Champion,trevor.takahashi@shieldtripinsuranc.example,in/trevor-takahashi-046
+CON-047,ACC-017,Gavin Ramirez,VP of Media & Partnerships,Economic Buyer,gavin.ramirez@visitcoastalpines.example,in/gavin-ramirez-047
+CON-048,ACC-017,Jordan Reeves,Director of Digital Acquisition,Champion,jordan.reeves@visitcoastalpines.example,in/jordan-reeves-048
+CON-049,ACC-018,Nathan Kowalski,VP of Media & Partnerships,Economic Buyer,nathan.kowalski@pacificcresthotels.example,in/nathan-kowalski-049
+CON-050,ACC-018,Omar O'Connor,Director of Digital Acquisition,Champion,omar.o'connor@pacificcresthotels.example,in/omar-o'connor-050
+CON-051,ACC-018,Ethan Ramirez,Head of Campaign Operations,Technical Evaluator,ethan.ramirez@pacificcresthotels.example,in/ethan-ramirez-051
+CON-052,ACC-019,Chloe Whitman,VP of Media & Partnerships,Economic Buyer,chloe.whitman@bluehorizonvoyages.example,in/chloe-whitman-052
+CON-053,ACC-019,Audrey Morales,Director of Digital Acquisition,Champion,audrey.morales@bluehorizonvoyages.example,in/audrey-morales-053
+CON-054,ACC-019,Naomi Kim,Head of Campaign Operations,Technical Evaluator,naomi.kim@bluehorizonvoyages.example,in/naomi-kim-054
+CON-055,ACC-020,Gavin Takahashi,VP of Media & Partnerships,Economic Buyer,gavin.takahashi@skybridgeexpress.example,in/gavin-takahashi-055
+CON-056,ACC-020,Jordan Sato,Director of Digital Acquisition,Champion,jordan.sato@skybridgeexpress.example,in/jordan-sato-056
+CON-057,ACC-020,David Patel,Head of Campaign Operations,Technical Evaluator,david.patel@skybridgeexpress.example,in/david-patel-057
+CON-058,ACC-021,Tessa Nguyen,VP of Media & Partnerships,Economic Buyer,tessa.nguyen@nomadcardfinancial.example,in/tessa-nguyen-058
+CON-059,ACC-021,Sofia Delgado,Director of Digital Acquisition,Champion,sofia.delgado@nomadcardfinancial.example,in/sofia-delgado-059
+CON-060,ACC-021,Kendra Keller,Head of Campaign Operations,Technical Evaluator,kendra.keller@nomadcardfinancial.example,in/kendra-keller-060
+CON-061,ACC-022,Samir Vargas,VP of Media & Partnerships,Economic Buyer,samir.vargas@goldendunesresorts.example,in/samir-vargas-061
+CON-062,ACC-022,Trevor Kowalski,Director of Digital Acquisition,Champion,trevor.kowalski@goldendunesresorts.example,in/trevor-kowalski-062
+CON-063,ACC-022,Lucas O'Connor,Head of Campaign Operations,Technical Evaluator,lucas.o'connor@goldendunesresorts.example,in/lucas-o'connor-063
+CON-064,ACC-023,Claire Brooks,VP of Media & Partnerships,Economic Buyer,claire.brooks@visitcanyonlandsco.example,in/claire-brooks-064
+CON-065,ACC-023,Hannah Whitman,Director of Digital Acquisition,Champion,hannah.whitman@visitcanyonlandsco.example,in/hannah-whitman-065
+CON-066,ACC-024,Tessa Bennett,VP of Media & Partnerships,Economic Buyer,tessa.bennett@northstaraviation.example,in/tessa-bennett-066
+CON-067,ACC-024,Sofia Al-Mansoor,Director of Digital Acquisition,Champion,sofia.al-mansoor@northstaraviation.example,in/sofia-al-mansoor-067
+CON-068,ACC-024,Kendra Brooks,Head of Campaign Operations,Technical Evaluator,kendra.brooks@northstaraviation.example,in/kendra-brooks-068
+CON-069,ACC-025,Samir Ramirez,VP of Media & Partnerships,Economic Buyer,samir.ramirez@driftwoodboutiquei.example,in/samir-ramirez-069
+CON-070,ACC-025,Trevor Reeves,Director of Digital Acquisition,Champion,trevor.reeves@driftwoodboutiquei.example,in/trevor-reeves-070
+CON-071,ACC-026,Gavin Kowalski,VP of Media & Partnerships,Economic Buyer,gavin.kowalski@clearroutecarrenta.example,in/gavin-kowalski-071
+CON-072,ACC-026,Jordan O'Connor,Director of Digital Acquisition,Champion,jordan.o'connor@clearroutecarrenta.example,in/jordan-o'connor-072
+CON-073,ACC-027,Nathan Hollis,VP of Media & Partnerships,Economic Buyer,nathan.hollis@flexfareprotection.example,in/nathan-hollis-073
+CON-074,ACC-027,Omar Vargas,Director of Digital Acquisition,Champion,omar.vargas@flexfareprotection.example,in/omar-vargas-074
+CON-075,ACC-028,Liam Patel,VP of Media & Partnerships,Economic Buyer,liam.patel@summitvalleytouris.example,in/liam-patel-075
+CON-076,ACC-028,Nikhil Sinclair,Director of Digital Acquisition,Champion,nikhil.sinclair@summitvalleytouris.example,in/nikhil-sinclair-076
+CON-077,ACC-029,Samir Takahashi,VP of Media & Partnerships,Economic Buyer,samir.takahashi@coralreefresorts.example,in/samir-takahashi-077
+CON-078,ACC-029,Trevor Sato,Director of Digital Acquisition,Champion,trevor.sato@coralreefresorts.example,in/trevor-sato-078
+CON-079,ACC-029,Lucas Patel,Head of Campaign Operations,Technical Evaluator,lucas.patel@coralreefresorts.example,in/lucas-patel-079
+CON-080,ACC-030,Claire Nguyen,VP of Media & Partnerships,Economic Buyer,claire.nguyen@silverwingairlines.example,in/claire-nguyen-080
+CON-081,ACC-030,Hannah Delgado,Director of Digital Acquisition,Champion,hannah.delgado@silverwingairlines.example,in/hannah-delgado-081
+CON-082,ACC-030,Rachel Keller,Head of Campaign Operations,Technical Evaluator,rachel.keller@silverwingairlines.example,in/rachel-keller-082
+CON-083,ACC-031,Liam Vargas,VP of Media & Partnerships,Economic Buyer,liam.vargas@seascapecruiseline.example,in/liam-vargas-083
+CON-084,ACC-031,Nikhil Kowalski,Director of Digital Acquisition,Champion,nikhil.kowalski@seascapecruiseline.example,in/nikhil-kowalski-084
+CON-085,ACC-032,Samir Sinclair,VP of Media & Partnerships,Economic Buyer,samir.sinclair@jetsetloyaltybank.example,in/samir-sinclair-085
+CON-086,ACC-032,Trevor Hollis,Director of Digital Acquisition,Champion,trevor.hollis@jetsetloyaltybank.example,in/trevor-hollis-086
+CON-087,ACC-032,Lucas Vargas,Head of Campaign Operations,Technical Evaluator,lucas.vargas@jetsetloyaltybank.example,in/lucas-vargas-087
+CON-088,ACC-033,Claire Bennett,VP of Media & Partnerships,Economic Buyer,claire.bennett@visitharborbay.example,in/claire-bennett-088
+CON-089,ACC-033,Hannah Al-Mansoor,Director of Digital Acquisition,Champion,hannah.al-mansoor@visitharborbay.example,in/hannah-al-mansoor-089
+CON-090,ACC-034,Tessa Delgado,VP of Media & Partnerships,Economic Buyer,tessa.delgado@timberlinelodgegro.example,in/tessa-delgado-090
+CON-091,ACC-034,Sofia Keller,Director of Digital Acquisition,Champion,sofia.keller@timberlinelodgegro.example,in/sofia-keller-091
+CON-092,ACC-035,Chloe Park,VP of Media & Partnerships,Economic Buyer,chloe.park@atlasurbanstays.example,in/chloe-park-092
+CON-093,ACC-035,Audrey Nguyen,Director of Digital Acquisition,Champion,audrey.nguyen@atlasurbanstays.example,in/audrey-nguyen-093
+CON-094,ACC-036,Mei Kim,VP of Media & Partnerships,Economic Buyer,mei.kim@breezewaymobility.example,in/mei-kim-094
+CON-095,ACC-036,Aisha Chatterjee,Director of Digital Acquisition,Champion,aisha.chatterjee@breezewaymobility.example,in/aisha-chatterjee-095
+CON-096,ACC-037,Claire Whitman,VP of Media & Partnerships,Economic Buyer,claire.whitman@visithighsierra.example,in/claire-whitman-096
+CON-097,ACC-037,Hannah Morales,Director of Digital Acquisition,Champion,hannah.morales@visithighsierra.example,in/hannah-morales-097
+CON-098,ACC-038,Tessa Al-Mansoor,VP of Media & Partnerships,Economic Buyer,tessa.al-mansoor@crestlinetravelcre.example,in/tessa-al-mansoor-098
+CON-099,ACC-038,Sofia Brooks,Director of Digital Acquisition,Champion,sofia.brooks@crestlinetravelcre.example,in/sofia-brooks-099
+CON-100,ACC-039,Chloe Keller,VP of Media & Partnerships,Economic Buyer,chloe.keller@canyonaircharter.example,in/chloe-keller-100
+CON-101,ACC-039,Audrey Bennett,Director of Digital Acquisition,Champion,audrey.bennett@canyonaircharter.example,in/audrey-bennett-101
+CON-102,ACC-040,Mei Nguyen,VP of Media & Partnerships,Economic Buyer,mei.nguyen@mapleleafinns.example,in/mei-nguyen-102
+CON-103,ACC-040,Aisha Delgado,Director of Digital Acquisition,Champion,aisha.delgado@mapleleafinns.example,in/aisha-delgado-103
+CON-104,ACC-041,Claire Chatterjee,VP of Media & Partnerships,Economic Buyer,claire.chatterjee@riverbendtourismbu.example,in/claire-chatterjee-104
+CON-105,ACC-041,Hannah Park,Director of Digital Acquisition,Champion,hannah.park@riverbendtourismbu.example,in/hannah-park-105
+CON-106,ACC-042,Tessa Morales,VP of Media & Partnerships,Economic Buyer,tessa.morales@bayfrontshuttlenet.example,in/tessa-morales-106
+CON-107,ACC-042,Sofia Kim,Director of Digital Acquisition,Champion,sofia.kim@bayfrontshuttlenet.example,in/sofia-kim-107
+CON-108,ACC-043,Chloe Brooks,VP of Media & Partnerships,Economic Buyer,chloe.brooks@veridianheritagest.example,in/chloe-brooks-108
+CON-109,ACC-044,Samir Sato,VP of Media & Partnerships,Economic Buyer,samir.sato@tidewaterregionalt.example,in/samir-sato-109
+CON-110,ACC-045,Mei Bennett,VP of Media & Partnerships,Economic Buyer,mei.bennett@orbitpasstravelwal.example,in/mei-bennett-110

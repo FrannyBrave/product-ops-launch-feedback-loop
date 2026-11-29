@@ -1,0 +1,13 @@
+product_opp_id,title,product_area,summary,reach,impact,confidence,effort,status,target_release
+POPP-01,Automated Creative Spec Validator & Pacing Alerts,Ad Ops & Trafficking,Pre-flight creative dimension/format checker at Sales handoff plus automated under-pacing alerts for Account Managers.,9,3.0,0.9,2.0,Planned (Q1),2026.12
+POPP-02,Self-Serve Booking Pixel Diagnostics Sandbox,Reporting & Attribution,Live test tool for advertiser dev teams to validate partner checkout conversion pixels before campaign launch.,8,3.0,0.85,2.5,In Discovery,2027.01
+POPP-03,Interactive Advertiser Media Plan Link Export,Campaign Buying,Shareable read-only scenario brief with transparent CPM/CVR assumptions for AE pitches.,8,2.5,0.9,2.0,Planned (Q1),2026.12
+POPP-04,Origin-Destination Route Search Spike Alerts,Targeting & Audience Data,Automated weekly alert when destination search volume rises >25% YoY for target accounts.,7,2.5,0.85,1.5,Shipped,2026.11
+POPP-05,Multi-Currency Insertion Order & Co-Op Billing Split,Campaign Buying,Support CAD/EUR billing and split invoicing between DMOs and local hotel co-op partners.,5,2.0,0.75,3.5,Backlog,2027.02
+POPP-06,CRM Bi-Directional Signal Sync (Draft-Only),Demand Gen Tools,Sync approved AI outreach drafts and buying-signal citations into rep CRM views without auto-sending.,7,2.0,0.8,2.5,In Discovery,2027.01
+POPP-07,Closed-Loop Incrementality Holdout Templates,Reporting & Attribution,Geo-holdout campaign templates for enterprise airline and hotel advertisers demanding incrementality proof.,6,3.0,0.7,4.0,Backlog,2027.02
+POPP-08,Dynamic Flight Price Overlay in Native App Units,Campaign Buying,Inject live route lead-in fares into native search placements to boost CTR.,6,2.5,0.75,3.0,Planned (Q1),2027.01
+POPP-09,Automated Sales-to-Ad-Ops Kickoff Packet,Ad Ops & Trafficking,"Auto-assemble IO terms, target segment, and creative checklist the moment an opportunity hits Closed Won.",9,2.5,0.9,1.5,Shipped,2026.11
+POPP-10,Audience Frequency Cap Controls by Partner Surface,Targeting & Audience Data,Per-partner impression frequency capping across consumer app and white-label bank portals.,6,1.5,0.85,2.0,Backlog,2027.02
+POPP-11,Spanish & French Localized Creative Preview,Campaign Buying,Preview bilingual travel ads for Canadian and Latin American resort advertisers.,4,1.5,0.8,2.0,Backlog,2027.03
+POPP-12,Automated Experiment Power Calculator Guardrails,Demand Gen Tools,Require minimum sample size calculation before launching outbound channel tests.,5,1.5,0.95,1.0,Planned (Q1),2026.12

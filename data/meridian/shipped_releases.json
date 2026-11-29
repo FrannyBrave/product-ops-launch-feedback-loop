@@ -1,0 +1,60 @@
+[
+  {
+    "release_id": "REL-2026-11",
+    "company": "Meridian Travel Media (fictional B2B travel media network)",
+    "release": "2026.11",
+    "release_date": "2026-11-20",
+    "changes": [
+      {
+        "id": "MTM-301",
+        "title": "Automated Sales-to-Ad-Ops Kickoff Packet",
+        "type": "feature",
+        "product_area": "Ad Ops & Trafficking",
+        "description": "When an opportunity transitions to Closed Won, GrowthPilot automatically generates a standardized kickoff packet containing IO budget, flight dates, audience segment, and the 4-item launch readiness checklist.",
+        "customers_affected": "All Sales, Account Management, and Ad Operations teams",
+        "configuration_required": "No. Enabled automatically for all newly closed-won opportunities.",
+        "internal_only": false
+      },
+      {
+        "id": "MTM-304",
+        "title": "Origin-Destination Search Spike Alerts",
+        "type": "feature",
+        "product_area": "Targeting & Audience Data",
+        "description": "Account Executives and Growth PMs receive weekly alerts when first-party destination search intent increases by more than 25% YoY for mapped ICP accounts.",
+        "customers_affected": "DMO, Hotel & Resort, and Airline vertical pods",
+        "configuration_required": "Yes. Pod leads select target audience segments in Demand Gen Settings. Default is off.",
+        "internal_only": false
+      },
+      {
+        "id": "MTM-309",
+        "title": "Partner Portal Conversion Pixel Diagnostics Beta",
+        "type": "improvement",
+        "product_area": "Reporting & Attribution",
+        "description": "Advertiser technical teams can validate checkout booking pixels in a staging test mode prior to campaign trafficking.",
+        "customers_affected": "",
+        "configuration_required": "",
+        "internal_only": false
+      },
+      {
+        "id": "MTM-312",
+        "title": "Fix: Multi-Week Campaign Pacing Rollup Double-Count",
+        "type": "fix",
+        "product_area": "Reporting & Attribution",
+        "description": "Fixed a warehouse aggregation bug that double-counted attributed booking value when a campaign switched audience segments mid-flight.",
+        "customers_affected": "Advertisers with mid-flight audience modifications",
+        "configuration_required": "No",
+        "internal_only": false
+      },
+      {
+        "id": "MTM-315",
+        "title": "Warehouse Partition Compaction for Delivery Tables",
+        "type": "improvement",
+        "product_area": "Platform Infrastructure",
+        "description": "Migrated daily delivery ingestion to clustered Parquet partitions to reduce warehouse query scan costs by 35%.",
+        "customers_affected": "None directly",
+        "configuration_required": "No",
+        "internal_only": true
+      }
+    ]
+  }
+]

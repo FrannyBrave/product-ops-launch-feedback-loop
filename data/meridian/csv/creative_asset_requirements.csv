@@ -1,0 +1,221 @@
+asset_id,campaign_id,asset_type,status,due_date,completed_date,blocker_reason
+AST-0001,CMP-001,creative_spec,Approved,2026-02-18,2026-02-18,
+AST-0002,CMP-001,tracking_pixel,Approved,2026-02-20,2026-02-19,
+AST-0003,CMP-001,landing_url,Approved,2026-02-18,2026-02-18,
+AST-0004,CMP-001,brand_approval,Approved,2026-02-20,2026-02-19,
+AST-0005,CMP-002,creative_spec,Approved,2026-05-25,2026-05-25,
+AST-0006,CMP-002,tracking_pixel,Approved,2026-05-27,2026-05-25,
+AST-0007,CMP-002,landing_url,Approved,2026-05-25,2026-05-25,
+AST-0008,CMP-002,brand_approval,Approved,2026-05-27,2026-05-25,
+AST-0009,CMP-003,creative_spec,Approved,2026-08-10,2026-08-10,
+AST-0010,CMP-003,tracking_pixel,Approved,2026-08-12,2026-08-12,
+AST-0011,CMP-003,landing_url,Approved,2026-08-10,2026-08-10,
+AST-0012,CMP-003,brand_approval,Approved,2026-08-12,2026-08-12,
+AST-0013,CMP-004,creative_spec,Approved,2026-03-06,2026-03-14,Late mobile native creative revision
+AST-0014,CMP-004,tracking_pixel,Approved,2026-03-08,2026-03-16,Tracking pixel verification delay
+AST-0015,CMP-004,landing_url,Approved,2026-03-06,2026-03-06,
+AST-0016,CMP-004,brand_approval,Approved,2026-03-08,2026-03-08,
+AST-0017,CMP-005,creative_spec,Approved,2026-06-21,2026-07-04,Late mobile native creative revision
+AST-0018,CMP-005,tracking_pixel,Approved,2026-06-23,2026-07-06,Tracking pixel verification delay
+AST-0019,CMP-005,landing_url,Approved,2026-06-21,2026-06-21,
+AST-0020,CMP-005,brand_approval,Approved,2026-06-23,2026-06-23,
+AST-0021,CMP-006,creative_spec,Approved,2026-09-25,2026-10-08,Late mobile native creative revision
+AST-0022,CMP-006,tracking_pixel,Approved,2026-09-27,2026-10-10,Tracking pixel verification delay
+AST-0023,CMP-006,landing_url,Approved,2026-09-25,2026-09-25,
+AST-0024,CMP-006,brand_approval,Approved,2026-09-27,2026-09-27,
+AST-0025,CMP-007,creative_spec,Approved,2026-05-04,2026-05-04,
+AST-0026,CMP-007,tracking_pixel,Approved,2026-05-06,2026-05-05,
+AST-0027,CMP-007,landing_url,Approved,2026-05-04,2026-05-04,
+AST-0028,CMP-007,brand_approval,Approved,2026-05-06,2026-05-05,
+AST-0029,CMP-008,creative_spec,Approved,2026-07-25,2026-07-25,
+AST-0030,CMP-008,tracking_pixel,Approved,2026-07-27,2026-07-27,
+AST-0031,CMP-008,landing_url,Approved,2026-07-25,2026-07-25,
+AST-0032,CMP-008,brand_approval,Approved,2026-07-27,2026-07-27,
+AST-0033,CMP-009,creative_spec,Approved,2026-10-06,2026-10-06,
+AST-0034,CMP-009,tracking_pixel,Approved,2026-10-08,2026-10-08,
+AST-0035,CMP-009,landing_url,Approved,2026-10-06,2026-10-06,
+AST-0036,CMP-009,brand_approval,Approved,2026-10-08,2026-10-08,
+AST-0037,CMP-010,creative_spec,Approved,2026-02-03,2026-02-03,
+AST-0038,CMP-010,tracking_pixel,Approved,2026-02-05,2026-02-05,
+AST-0039,CMP-010,landing_url,Approved,2026-02-03,2026-02-03,
+AST-0040,CMP-010,brand_approval,Approved,2026-02-05,2026-02-05,
+AST-0041,CMP-011,creative_spec,Approved,2026-05-24,2026-05-24,
+AST-0042,CMP-011,tracking_pixel,Approved,2026-05-26,2026-05-26,
+AST-0043,CMP-011,landing_url,Approved,2026-05-24,2026-05-24,
+AST-0044,CMP-011,brand_approval,Approved,2026-05-26,2026-05-26,
+AST-0045,CMP-012,creative_spec,Approved,2026-08-17,2026-08-17,
+AST-0046,CMP-012,tracking_pixel,Approved,2026-08-19,2026-08-19,
+AST-0047,CMP-012,landing_url,Approved,2026-08-17,2026-08-17,
+AST-0048,CMP-012,brand_approval,Approved,2026-08-19,2026-08-19,
+AST-0049,CMP-013,creative_spec,Approved,2026-03-19,2026-03-19,
+AST-0050,CMP-013,tracking_pixel,Approved,2026-03-21,2026-03-21,
+AST-0051,CMP-013,landing_url,Approved,2026-03-19,2026-03-19,
+AST-0052,CMP-013,brand_approval,Approved,2026-03-21,2026-03-21,
+AST-0053,CMP-014,creative_spec,Approved,2026-06-23,2026-06-23,
+AST-0054,CMP-014,tracking_pixel,Approved,2026-06-25,2026-06-25,
+AST-0055,CMP-014,landing_url,Approved,2026-06-23,2026-06-23,
+AST-0056,CMP-014,brand_approval,Approved,2026-06-25,2026-06-25,
+AST-0057,CMP-015,creative_spec,Approved,2026-09-09,2026-09-09,
+AST-0058,CMP-015,tracking_pixel,Approved,2026-09-11,2026-09-11,
+AST-0059,CMP-015,landing_url,Approved,2026-09-09,2026-09-09,
+AST-0060,CMP-015,brand_approval,Approved,2026-09-11,2026-09-11,
+AST-0061,CMP-016,creative_spec,Approved,2026-04-26,2026-05-06,Late mobile native creative revision
+AST-0062,CMP-016,tracking_pixel,Approved,2026-04-28,2026-05-08,Tracking pixel verification delay
+AST-0063,CMP-016,landing_url,Approved,2026-04-26,2026-04-26,
+AST-0064,CMP-016,brand_approval,Approved,2026-04-28,2026-04-28,
+AST-0065,CMP-017,creative_spec,Approved,2026-07-15,2026-07-26,Late mobile native creative revision
+AST-0066,CMP-017,tracking_pixel,Approved,2026-07-17,2026-07-28,Tracking pixel verification delay
+AST-0067,CMP-017,landing_url,Approved,2026-07-15,2026-07-15,
+AST-0068,CMP-017,brand_approval,Approved,2026-07-17,2026-07-17,
+AST-0069,CMP-018,creative_spec,Approved,2026-02-16,2026-02-16,
+AST-0070,CMP-018,tracking_pixel,Approved,2026-02-18,2026-02-18,
+AST-0071,CMP-018,landing_url,Approved,2026-02-16,2026-02-16,
+AST-0072,CMP-018,brand_approval,Approved,2026-02-18,2026-02-18,
+AST-0073,CMP-019,creative_spec,Approved,2026-06-07,2026-06-07,
+AST-0074,CMP-019,tracking_pixel,Approved,2026-06-09,2026-06-09,
+AST-0075,CMP-019,landing_url,Approved,2026-06-07,2026-06-07,
+AST-0076,CMP-019,brand_approval,Approved,2026-06-09,2026-06-09,
+AST-0077,CMP-020,creative_spec,Approved,2026-03-17,2026-03-25,Late mobile native creative revision
+AST-0078,CMP-020,tracking_pixel,Approved,2026-03-19,2026-03-27,Tracking pixel verification delay
+AST-0079,CMP-020,landing_url,Approved,2026-03-17,2026-03-17,
+AST-0080,CMP-020,brand_approval,Approved,2026-03-19,2026-03-19,
+AST-0081,CMP-021,creative_spec,Approved,2026-06-09,2026-06-22,Late mobile native creative revision
+AST-0082,CMP-021,tracking_pixel,Approved,2026-06-11,2026-06-24,Tracking pixel verification delay
+AST-0083,CMP-021,landing_url,Approved,2026-06-09,2026-06-09,
+AST-0084,CMP-021,brand_approval,Approved,2026-06-11,2026-06-11,
+AST-0085,CMP-022,creative_spec,Approved,2026-04-30,2026-04-30,
+AST-0086,CMP-022,tracking_pixel,Approved,2026-05-02,2026-05-02,
+AST-0087,CMP-022,landing_url,Approved,2026-04-30,2026-04-30,
+AST-0088,CMP-022,brand_approval,Approved,2026-05-02,2026-05-02,
+AST-0089,CMP-023,creative_spec,Approved,2026-07-15,2026-07-15,
+AST-0090,CMP-023,tracking_pixel,Approved,2026-07-17,2026-07-17,
+AST-0091,CMP-023,landing_url,Approved,2026-07-15,2026-07-15,
+AST-0092,CMP-023,brand_approval,Approved,2026-07-17,2026-07-17,
+AST-0093,CMP-024,creative_spec,Approved,2026-02-04,2026-02-04,
+AST-0094,CMP-024,tracking_pixel,Approved,2026-02-06,2026-02-04,
+AST-0095,CMP-024,landing_url,Approved,2026-02-04,2026-02-04,
+AST-0096,CMP-024,brand_approval,Approved,2026-02-06,2026-02-04,
+AST-0097,CMP-025,creative_spec,Approved,2026-05-21,2026-05-21,
+AST-0098,CMP-025,tracking_pixel,Approved,2026-05-23,2026-05-23,
+AST-0099,CMP-025,landing_url,Approved,2026-05-21,2026-05-21,
+AST-0100,CMP-025,brand_approval,Approved,2026-05-23,2026-05-23,
+AST-0101,CMP-026,creative_spec,Approved,2026-03-14,2026-03-14,
+AST-0102,CMP-026,tracking_pixel,Approved,2026-03-16,2026-03-16,
+AST-0103,CMP-026,landing_url,Approved,2026-03-14,2026-03-14,
+AST-0104,CMP-026,brand_approval,Approved,2026-03-16,2026-03-16,
+AST-0105,CMP-027,creative_spec,Approved,2026-06-15,2026-06-15,
+AST-0106,CMP-027,tracking_pixel,Approved,2026-06-17,2026-06-17,
+AST-0107,CMP-027,landing_url,Approved,2026-06-15,2026-06-15,
+AST-0108,CMP-027,brand_approval,Approved,2026-06-17,2026-06-17,
+AST-0109,CMP-028,creative_spec,Approved,2026-03-31,2026-04-13,Late mobile native creative revision
+AST-0110,CMP-028,tracking_pixel,Approved,2026-04-02,2026-04-15,Tracking pixel verification delay
+AST-0111,CMP-028,landing_url,Approved,2026-03-31,2026-03-31,
+AST-0112,CMP-028,brand_approval,Approved,2026-04-02,2026-04-02,
+AST-0113,CMP-029,creative_spec,Approved,2026-07-12,2026-07-20,Late mobile native creative revision
+AST-0114,CMP-029,tracking_pixel,Approved,2026-07-14,2026-07-22,Tracking pixel verification delay
+AST-0115,CMP-029,landing_url,Approved,2026-07-12,2026-07-12,
+AST-0116,CMP-029,brand_approval,Approved,2026-07-14,2026-07-14,
+AST-0117,CMP-030,creative_spec,Approved,2026-01-29,2026-01-29,
+AST-0118,CMP-030,tracking_pixel,Approved,2026-01-31,2026-01-31,
+AST-0119,CMP-030,landing_url,Approved,2026-01-29,2026-01-29,
+AST-0120,CMP-030,brand_approval,Approved,2026-01-31,2026-01-31,
+AST-0121,CMP-031,creative_spec,Approved,2026-05-11,2026-05-11,
+AST-0122,CMP-031,tracking_pixel,Approved,2026-05-13,2026-05-13,
+AST-0123,CMP-031,landing_url,Approved,2026-05-11,2026-05-11,
+AST-0124,CMP-031,brand_approval,Approved,2026-05-13,2026-05-13,
+AST-0125,CMP-032,creative_spec,Approved,2026-03-02,2026-03-02,
+AST-0126,CMP-032,tracking_pixel,Approved,2026-03-04,2026-03-02,
+AST-0127,CMP-032,landing_url,Approved,2026-03-02,2026-03-02,
+AST-0128,CMP-032,brand_approval,Approved,2026-03-04,2026-03-02,
+AST-0129,CMP-033,creative_spec,Approved,2026-06-14,2026-06-14,
+AST-0130,CMP-033,tracking_pixel,Approved,2026-06-16,2026-06-15,
+AST-0131,CMP-033,landing_url,Approved,2026-06-14,2026-06-14,
+AST-0132,CMP-033,brand_approval,Approved,2026-06-16,2026-06-15,
+AST-0133,CMP-034,creative_spec,Approved,2026-03-30,2026-03-30,
+AST-0134,CMP-034,tracking_pixel,Approved,2026-04-01,2026-04-01,
+AST-0135,CMP-034,landing_url,Approved,2026-03-30,2026-03-30,
+AST-0136,CMP-034,brand_approval,Approved,2026-04-01,2026-04-01,
+AST-0137,CMP-035,creative_spec,Approved,2026-07-23,2026-07-23,
+AST-0138,CMP-035,tracking_pixel,Approved,2026-07-25,2026-07-25,
+AST-0139,CMP-035,landing_url,Approved,2026-07-23,2026-07-23,
+AST-0140,CMP-035,brand_approval,Approved,2026-07-25,2026-07-25,
+AST-0141,CMP-036,creative_spec,Approved,2026-02-08,2026-02-19,Late mobile native creative revision
+AST-0142,CMP-036,tracking_pixel,Approved,2026-02-10,2026-02-21,Tracking pixel verification delay
+AST-0143,CMP-036,landing_url,Approved,2026-02-08,2026-02-08,
+AST-0144,CMP-036,brand_approval,Approved,2026-02-10,2026-02-10,
+AST-0145,CMP-037,creative_spec,Approved,2026-05-22,2026-05-28,Late mobile native creative revision
+AST-0146,CMP-037,tracking_pixel,Approved,2026-05-24,2026-05-30,Tracking pixel verification delay
+AST-0147,CMP-037,landing_url,Approved,2026-05-22,2026-05-22,
+AST-0148,CMP-037,brand_approval,Approved,2026-05-24,2026-05-24,
+AST-0149,CMP-038,creative_spec,Approved,2026-03-16,2026-03-16,
+AST-0150,CMP-038,tracking_pixel,Approved,2026-03-18,2026-03-18,
+AST-0151,CMP-038,landing_url,Approved,2026-03-16,2026-03-16,
+AST-0152,CMP-038,brand_approval,Approved,2026-03-18,2026-03-18,
+AST-0153,CMP-039,creative_spec,Approved,2026-06-13,2026-06-13,
+AST-0154,CMP-039,tracking_pixel,Approved,2026-06-15,2026-06-15,
+AST-0155,CMP-039,landing_url,Approved,2026-06-13,2026-06-13,
+AST-0156,CMP-039,brand_approval,Approved,2026-06-15,2026-06-15,
+AST-0157,CMP-040,creative_spec,Approved,2026-03-31,2026-03-31,
+AST-0158,CMP-040,tracking_pixel,Approved,2026-04-02,2026-04-02,
+AST-0159,CMP-040,landing_url,Approved,2026-03-31,2026-03-31,
+AST-0160,CMP-040,brand_approval,Approved,2026-04-02,2026-04-02,
+AST-0161,CMP-041,creative_spec,Approved,2026-07-16,2026-07-16,
+AST-0162,CMP-041,tracking_pixel,Approved,2026-07-18,2026-07-18,
+AST-0163,CMP-041,landing_url,Approved,2026-07-16,2026-07-16,
+AST-0164,CMP-041,brand_approval,Approved,2026-07-18,2026-07-18,
+AST-0165,CMP-042,creative_spec,Approved,2026-02-25,2026-03-07,Late mobile native creative revision
+AST-0166,CMP-042,tracking_pixel,Approved,2026-02-27,2026-03-09,Tracking pixel verification delay
+AST-0167,CMP-042,landing_url,Approved,2026-02-25,2026-02-25,
+AST-0168,CMP-042,brand_approval,Approved,2026-02-27,2026-02-27,
+AST-0169,CMP-043,creative_spec,Approved,2026-05-16,2026-05-26,Late mobile native creative revision
+AST-0170,CMP-043,tracking_pixel,Approved,2026-05-18,2026-05-28,Tracking pixel verification delay
+AST-0171,CMP-043,landing_url,Approved,2026-05-16,2026-05-16,
+AST-0172,CMP-043,brand_approval,Approved,2026-05-18,2026-05-18,
+AST-0173,CMP-044,creative_spec,Approved,2026-03-02,2026-03-02,
+AST-0174,CMP-044,tracking_pixel,Approved,2026-03-04,2026-03-04,
+AST-0175,CMP-044,landing_url,Approved,2026-03-02,2026-03-02,
+AST-0176,CMP-044,brand_approval,Approved,2026-03-04,2026-03-04,
+AST-0177,CMP-045,creative_spec,Approved,2026-06-11,2026-06-11,
+AST-0178,CMP-045,tracking_pixel,Approved,2026-06-13,2026-06-13,
+AST-0179,CMP-045,landing_url,Approved,2026-06-11,2026-06-11,
+AST-0180,CMP-045,brand_approval,Approved,2026-06-13,2026-06-13,
+AST-0181,CMP-046,creative_spec,Approved,2026-04-06,2026-04-06,
+AST-0182,CMP-046,tracking_pixel,Approved,2026-04-08,2026-04-08,
+AST-0183,CMP-046,landing_url,Approved,2026-04-06,2026-04-06,
+AST-0184,CMP-046,brand_approval,Approved,2026-04-08,2026-04-08,
+AST-0185,CMP-047,creative_spec,Missing,2026-11-27,,Advertiser agency submitted desktop banner without 320x50 mobile app native spec.
+AST-0186,CMP-047,tracking_pixel,Pending QA,2026-11-29,,Booking confirmation conversion pixel not firing on partner checkout test.
+AST-0187,CMP-047,landing_url,Approved,2026-11-27,2026-11-26,
+AST-0188,CMP-047,brand_approval,Approved,2026-11-29,2026-11-26,
+AST-0189,CMP-048,creative_spec,Missing,2026-11-14,,Advertiser agency submitted desktop banner without 320x50 mobile app native spec.
+AST-0190,CMP-048,tracking_pixel,Pending QA,2026-11-16,,Booking confirmation conversion pixel not firing on partner checkout test.
+AST-0191,CMP-048,landing_url,Approved,2026-11-14,2026-11-13,
+AST-0192,CMP-048,brand_approval,Approved,2026-11-16,2026-11-13,
+AST-0193,CMP-049,creative_spec,Missing,2026-11-14,,Advertiser agency submitted desktop banner without 320x50 mobile app native spec.
+AST-0194,CMP-049,tracking_pixel,Pending QA,2026-11-16,,Booking confirmation conversion pixel not firing on partner checkout test.
+AST-0195,CMP-049,landing_url,Approved,2026-11-14,2026-11-13,
+AST-0196,CMP-049,brand_approval,Approved,2026-11-16,2026-11-13,
+AST-0197,CMP-050,creative_spec,Missing,2026-11-14,,Advertiser agency submitted desktop banner without 320x50 mobile app native spec.
+AST-0198,CMP-050,tracking_pixel,Pending QA,2026-11-16,,Booking confirmation conversion pixel not firing on partner checkout test.
+AST-0199,CMP-050,landing_url,Approved,2026-11-14,2026-11-13,
+AST-0200,CMP-050,brand_approval,Approved,2026-11-16,2026-11-13,
+AST-0201,CMP-051,creative_spec,Missing,2026-11-22,,Advertiser agency submitted desktop banner without 320x50 mobile app native spec.
+AST-0202,CMP-051,tracking_pixel,Pending QA,2026-11-24,,Booking confirmation conversion pixel not firing on partner checkout test.
+AST-0203,CMP-051,landing_url,Approved,2026-11-22,2026-11-21,
+AST-0204,CMP-051,brand_approval,Approved,2026-11-24,2026-11-21,
+AST-0205,CMP-052,creative_spec,Approved,2026-11-21,2026-11-20,
+AST-0206,CMP-052,tracking_pixel,Approved,2026-11-23,2026-11-20,
+AST-0207,CMP-052,landing_url,Approved,2026-11-21,2026-11-20,
+AST-0208,CMP-052,brand_approval,Pending QA,2026-11-23,,Awaiting final legal disclaimer sign-off from advertiser brand team.
+AST-0209,CMP-053,creative_spec,Missing,2026-11-26,,Advertiser agency submitted desktop banner without 320x50 mobile app native spec.
+AST-0210,CMP-053,tracking_pixel,Pending QA,2026-11-28,,Booking confirmation conversion pixel not firing on partner checkout test.
+AST-0211,CMP-053,landing_url,Approved,2026-11-26,2026-11-25,
+AST-0212,CMP-053,brand_approval,Approved,2026-11-28,2026-11-25,
+AST-0213,CMP-054,creative_spec,Approved,2026-11-14,2026-11-13,
+AST-0214,CMP-054,tracking_pixel,Approved,2026-11-16,2026-11-13,
+AST-0215,CMP-054,landing_url,Approved,2026-11-14,2026-11-13,
+AST-0216,CMP-054,brand_approval,Pending QA,2026-11-16,,Awaiting final legal disclaimer sign-off from advertiser brand team.
+AST-0217,CMP-055,creative_spec,Missing,2026-11-27,,Advertiser agency submitted desktop banner without 320x50 mobile app native spec.
+AST-0218,CMP-055,tracking_pixel,Pending QA,2026-11-29,,Booking confirmation conversion pixel not firing on partner checkout test.
+AST-0219,CMP-055,landing_url,Approved,2026-11-27,2026-11-26,
+AST-0220,CMP-055,brand_approval,Approved,2026-11-29,2026-11-26,

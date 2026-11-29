@@ -1,0 +1,27 @@
+export async function apiFetch<T>(path: string, options?: RequestInit): Promise<T> {
+  const res = await fetch(path, {
+    credentials: 'include',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options?.headers || {}),
+    },
+    ...options,
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`API ${res.status}: ${text}`);
+  }
+  return res.json() as Promise<T>;
+}
+
+export function fmtUsd(val: number | null | undefined): string {
+  if (val == null || Number.isNaN(val)) return '—';
+  if (Math.abs(val) >= 1_000_000) return `$${(val / 1_000_000).toFixed(2)}M`;
+  if (Math.abs(val) >= 1_000) return `$${Math.round(val).toLocaleString()}`;
+  return `$${val.toFixed(2)}`;
+}
+
+export function fmtPct(val: number | null | undefined, digits = 1): string {
+  if (val == null || Number.isNaN(val)) return '—';
+  return `${(val * 100).toFixed(digits)}%`;
+}

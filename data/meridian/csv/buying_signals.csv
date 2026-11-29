@@ -1,0 +1,156 @@
+signal_id,account_id,segment_id,signal_type,signal_date,evidence_text,strength_score,source_tag
+SIG-001,ACC-001,SEG-01,search_demand_spike,2026-11-13,Meridian first-party search intent for Pacific Northwest Leisure Flyers (30-60d Window) rose 52% YoY over the last 60 days.,90,first_party_demand
+SIG-002,ACC-001,SEG-01,seasonal_occupancy_gap,2026-11-25,"Shoulder-season midweek room demand in Seattle, WA trailed prior-year pace by 11%, opening immediate promo inventory.",92,commercial_intelligence
+SIG-003,ACC-001,SEG-01,route_or_property_launch,2026-11-02,Visit Cascadia Tourism announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,90,commercial_intelligence
+SIG-004,ACC-001,SEG-01,marketing_leadership_hire,2026-11-21,Visit Cascadia Tourism appointed a new performance media leader focused on measurable booking attribution.,96,commercial_intelligence
+SIG-005,ACC-001,SEG-01,competitor_share_shift,2026-11-09,Competing DMO advertisers increased native app share-of-voice by 22% in Pacific Northwest Leisure Flyers (30-60d Window).,95,commercial_intelligence
+SIG-006,ACC-002,SEG-02,search_demand_spike,2026-11-09,Meridian first-party search intent for Luxury Beachfront Resort Planners (60-90d Window) rose 41% YoY over the last 60 days.,85,first_party_demand
+SIG-007,ACC-002,SEG-02,seasonal_occupancy_gap,2026-11-24,"Shoulder-season midweek room demand in Miami, FL trailed prior-year pace by 11%, opening immediate promo inventory.",86,commercial_intelligence
+SIG-008,ACC-002,SEG-02,route_or_property_launch,2026-11-09,Solstice Resorts Group announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,93,commercial_intelligence
+SIG-009,ACC-002,SEG-02,marketing_leadership_hire,2026-11-08,Solstice Resorts Group appointed a new performance media leader focused on measurable booking attribution.,86,commercial_intelligence
+SIG-010,ACC-002,SEG-02,competitor_share_shift,2026-11-13,Competing Hotel & Resort advertisers increased native app share-of-voice by 22% in Luxury Beachfront Resort Planners (60-90d Window).,83,commercial_intelligence
+SIG-011,ACC-003,SEG-03,search_demand_spike,2026-11-17,Meridian first-party search intent for Winter Alpine & Ski Destination Searchers rose 45% YoY over the last 60 days.,83,first_party_demand
+SIG-012,ACC-003,SEG-03,seasonal_occupancy_gap,2026-11-15,"Shoulder-season midweek room demand in Denver, CO trailed prior-year pace by 11%, opening immediate promo inventory.",89,commercial_intelligence
+SIG-013,ACC-003,SEG-03,route_or_property_launch,2026-11-05,Alpenglow Mountain Destinations announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,93,commercial_intelligence
+SIG-014,ACC-003,SEG-03,marketing_leadership_hire,2026-11-02,Alpenglow Mountain Destinations appointed a new performance media leader focused on measurable booking attribution.,95,commercial_intelligence
+SIG-015,ACC-003,SEG-03,competitor_share_shift,2026-11-07,Competing DMO advertisers increased native app share-of-voice by 22% in Winter Alpine & Ski Destination Searchers.,86,commercial_intelligence
+SIG-016,ACC-004,SEG-09,search_demand_spike,2026-11-19,Meridian first-party search intent for Southwest Cultural & Desert Getaway Searchers rose 46% YoY over the last 60 days.,87,first_party_demand
+SIG-017,ACC-004,SEG-09,seasonal_occupancy_gap,2026-11-01,"Shoulder-season midweek room demand in Chicago, IL trailed prior-year pace by 11%, opening immediate promo inventory.",87,commercial_intelligence
+SIG-018,ACC-004,SEG-09,route_or_property_launch,2026-11-13,RedRock Mesa Tourism Board announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,87,commercial_intelligence
+SIG-019,ACC-004,SEG-09,marketing_leadership_hire,2026-11-03,RedRock Mesa Tourism Board appointed a new performance media leader focused on measurable booking attribution.,95,commercial_intelligence
+SIG-020,ACC-004,SEG-09,competitor_share_shift,2026-11-01,Competing DMO advertisers increased native app share-of-voice by 22% in Southwest Cultural & Desert Getaway Searchers.,89,commercial_intelligence
+SIG-021,ACC-005,SEG-10,search_demand_spike,2026-11-18,Meridian first-party search intent for Boutique Wellness & Spa Retreat Seekers rose 45% YoY over the last 60 days.,85,first_party_demand
+SIG-022,ACC-005,SEG-10,seasonal_occupancy_gap,2026-11-14,"Shoulder-season midweek room demand in Boston, MA trailed prior-year pace by 11%, opening immediate promo inventory.",83,commercial_intelligence
+SIG-023,ACC-005,SEG-10,route_or_property_launch,2026-11-11,Serenity Cove Wellness Hotels announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,88,commercial_intelligence
+SIG-024,ACC-005,SEG-10,marketing_leadership_hire,2026-10-31,Serenity Cove Wellness Hotels appointed a new performance media leader focused on measurable booking attribution.,93,commercial_intelligence
+SIG-025,ACC-005,SEG-10,competitor_share_shift,2026-11-17,Competing Hotel & Resort advertisers increased native app share-of-voice by 22% in Boutique Wellness & Spa Retreat Seekers.,89,commercial_intelligence
+SIG-026,ACC-006,SEG-11,search_demand_spike,2026-11-19,Meridian first-party search intent for Domestic Hub-to-Leisure Nonstop Route Shoppers rose 24% YoY over the last 60 days.,88,first_party_demand
+SIG-027,ACC-006,SEG-11,seasonal_occupancy_gap,2026-11-14,"Shoulder-season midweek room demand in Austin, TX trailed prior-year pace by 11%, opening immediate promo inventory.",90,commercial_intelligence
+SIG-028,ACC-006,SEG-11,route_or_property_launch,2026-11-24,Cobalt Sky Regional Air announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,90,commercial_intelligence
+SIG-029,ACC-006,SEG-11,marketing_leadership_hire,2026-11-15,Cobalt Sky Regional Air appointed a new performance media leader focused on measurable booking attribution.,94,commercial_intelligence
+SIG-030,ACC-006,SEG-11,competitor_share_shift,2026-11-05,Competing Airline advertisers increased native app share-of-voice by 22% in Domestic Hub-to-Leisure Nonstop Route Shoppers.,92,commercial_intelligence
+SIG-031,ACC-007,SEG-04,search_demand_spike,2026-11-20,Meridian first-party search intent for Direct Transatlantic Fare Shoppers rose 26% YoY over the last 60 days.,76,first_party_demand
+SIG-032,ACC-007,SEG-04,seasonal_occupancy_gap,2026-11-01,"Shoulder-season midweek room demand in Seattle, WA trailed prior-year pace by 11%, opening immediate promo inventory.",76,commercial_intelligence
+SIG-033,ACC-007,SEG-04,route_or_property_launch,2026-11-19,AeroNova Airlines announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,87,commercial_intelligence
+SIG-034,ACC-007,SEG-04,marketing_leadership_hire,2026-09-29,AeroNova Airlines appointed a new performance media leader focused on measurable booking attribution.,91,commercial_intelligence
+SIG-035,ACC-008,SEG-02,search_demand_spike,2026-10-14,Meridian first-party search intent for Luxury Beachfront Resort Planners (60-90d Window) rose 44% YoY over the last 60 days.,87,first_party_demand
+SIG-036,ACC-008,SEG-02,seasonal_occupancy_gap,2026-09-19,"Shoulder-season midweek room demand in Miami, FL trailed prior-year pace by 11%, opening immediate promo inventory.",80,commercial_intelligence
+SIG-037,ACC-008,SEG-02,route_or_property_launch,2026-09-11,Azure Bay Resorts announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,76,commercial_intelligence
+SIG-038,ACC-008,SEG-02,marketing_leadership_hire,2026-11-18,Azure Bay Resorts appointed a new performance media leader focused on measurable booking attribution.,81,commercial_intelligence
+SIG-039,ACC-009,SEG-08,search_demand_spike,2026-11-23,Meridian first-party search intent for Frequent Flyer Travel Rewards Card Prospects rose 33% YoY over the last 60 days.,85,first_party_demand
+SIG-040,ACC-009,SEG-08,seasonal_occupancy_gap,2026-10-29,"Shoulder-season midweek room demand in Denver, CO trailed prior-year pace by 11%, opening immediate promo inventory.",81,commercial_intelligence
+SIG-041,ACC-009,SEG-08,route_or_property_launch,2026-11-15,CompassPay Travel Rewards announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,78,commercial_intelligence
+SIG-042,ACC-009,SEG-08,marketing_leadership_hire,2026-09-05,CompassPay Travel Rewards appointed a new performance media leader focused on measurable booking attribution.,89,commercial_intelligence
+SIG-043,ACC-010,SEG-06,search_demand_spike,2026-11-08,Meridian first-party search intent for Caribbean & Mediterranean Cruise Intenders rose 38% YoY over the last 60 days.,77,first_party_demand
+SIG-044,ACC-010,SEG-06,seasonal_occupancy_gap,2026-09-20,"Shoulder-season midweek room demand in Chicago, IL trailed prior-year pace by 11%, opening immediate promo inventory.",89,commercial_intelligence
+SIG-045,ACC-010,SEG-06,route_or_property_launch,2026-10-02,Harborline Cruises announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,80,commercial_intelligence
+SIG-046,ACC-010,SEG-06,marketing_leadership_hire,2026-10-17,Harborline Cruises appointed a new performance media leader focused on measurable booking attribution.,72,commercial_intelligence
+SIG-047,ACC-011,SEG-01,search_demand_spike,2026-10-30,Meridian first-party search intent for Pacific Northwest Leisure Flyers (30-60d Window) rose 49% YoY over the last 60 days.,89,first_party_demand
+SIG-048,ACC-011,SEG-01,seasonal_occupancy_gap,2026-10-06,"Shoulder-season midweek room demand in Boston, MA trailed prior-year pace by 11%, opening immediate promo inventory.",91,commercial_intelligence
+SIG-049,ACC-011,SEG-01,route_or_property_launch,2026-11-01,Visit Emerald Coast DMO announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,86,commercial_intelligence
+SIG-050,ACC-011,SEG-01,marketing_leadership_hire,2026-10-16,Visit Emerald Coast DMO appointed a new performance media leader focused on measurable booking attribution.,85,commercial_intelligence
+SIG-051,ACC-012,SEG-05,search_demand_spike,2026-11-23,Meridian first-party search intent for Last-Minute Weekend City Hotel Bookers (0-14d) rose 32% YoY over the last 60 days.,77,first_party_demand
+SIG-052,ACC-012,SEG-05,seasonal_occupancy_gap,2026-10-28,"Shoulder-season midweek room demand in Austin, TX trailed prior-year pace by 11%, opening immediate promo inventory.",86,commercial_intelligence
+SIG-053,ACC-012,SEG-05,route_or_property_launch,2026-09-07,Meridian Peak Hospitality announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,78,commercial_intelligence
+SIG-054,ACC-012,SEG-05,marketing_leadership_hire,2026-09-25,Meridian Peak Hospitality appointed a new performance media leader focused on measurable booking attribution.,82,commercial_intelligence
+SIG-055,ACC-013,SEG-04,search_demand_spike,2026-10-27,Meridian first-party search intent for Direct Transatlantic Fare Shoppers rose 30% YoY over the last 60 days.,83,first_party_demand
+SIG-056,ACC-013,SEG-04,seasonal_occupancy_gap,2026-11-02,"Shoulder-season midweek room demand in Seattle, WA trailed prior-year pace by 11%, opening immediate promo inventory.",70,commercial_intelligence
+SIG-057,ACC-013,SEG-04,route_or_property_launch,2026-10-18,Vanguard Jetways announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,89,commercial_intelligence
+SIG-058,ACC-013,SEG-04,marketing_leadership_hire,2026-09-05,Vanguard Jetways appointed a new performance media leader focused on measurable booking attribution.,70,commercial_intelligence
+SIG-059,ACC-014,SEG-02,search_demand_spike,2026-10-24,Meridian first-party search intent for Luxury Beachfront Resort Planners (60-90d Window) rose 46% YoY over the last 60 days.,64,first_party_demand
+SIG-060,ACC-014,SEG-02,seasonal_occupancy_gap,2026-10-26,"Shoulder-season midweek room demand in Miami, FL trailed prior-year pace by 11%, opening immediate promo inventory.",57,commercial_intelligence
+SIG-061,ACC-014,SEG-02,route_or_property_launch,2026-11-05,Suncrest Vacation Villas announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,47,commercial_intelligence
+SIG-062,ACC-015,SEG-07,search_demand_spike,2026-10-23,Meridian first-party search intent for Airport Car Rental & Mobility Add-On Shoppers rose 24% YoY over the last 60 days.,87,first_party_demand
+SIG-063,ACC-015,SEG-07,seasonal_occupancy_gap,2026-11-14,"Shoulder-season midweek room demand in Denver, CO trailed prior-year pace by 11%, opening immediate promo inventory.",81,commercial_intelligence
+SIG-064,ACC-015,SEG-07,route_or_property_launch,2026-09-04,MetroDrive Mobility announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,74,commercial_intelligence
+SIG-065,ACC-015,SEG-07,marketing_leadership_hire,2026-10-05,MetroDrive Mobility appointed a new performance media leader focused on measurable booking attribution.,80,commercial_intelligence
+SIG-066,ACC-016,SEG-12,search_demand_spike,2026-10-23,Meridian first-party search intent for Trip Protection & Flexible Fare Upgrade Buyers rose 36% YoY over the last 60 days.,45,first_party_demand
+SIG-067,ACC-016,SEG-12,seasonal_occupancy_gap,2026-11-10,"Shoulder-season midweek room demand in Chicago, IL trailed prior-year pace by 11%, opening immediate promo inventory.",72,commercial_intelligence
+SIG-068,ACC-016,SEG-12,route_or_property_launch,2026-10-26,ShieldTrip Insurance announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,74,commercial_intelligence
+SIG-069,ACC-017,SEG-01,search_demand_spike,2026-11-17,Meridian first-party search intent for Pacific Northwest Leisure Flyers (30-60d Window) rose 50% YoY over the last 60 days.,60,first_party_demand
+SIG-070,ACC-017,SEG-01,seasonal_occupancy_gap,2026-11-08,"Shoulder-season midweek room demand in Boston, MA trailed prior-year pace by 11%, opening immediate promo inventory.",53,commercial_intelligence
+SIG-071,ACC-017,SEG-01,route_or_property_launch,2026-09-25,Visit Coastal Pines announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,65,commercial_intelligence
+SIG-072,ACC-018,SEG-05,search_demand_spike,2026-09-28,Meridian first-party search intent for Last-Minute Weekend City Hotel Bookers (0-14d) rose 34% YoY over the last 60 days.,91,first_party_demand
+SIG-073,ACC-018,SEG-05,seasonal_occupancy_gap,2026-09-20,"Shoulder-season midweek room demand in Austin, TX trailed prior-year pace by 11%, opening immediate promo inventory.",85,commercial_intelligence
+SIG-074,ACC-018,SEG-05,route_or_property_launch,2026-09-27,Pacific Crest Hotels announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,91,commercial_intelligence
+SIG-075,ACC-018,SEG-05,marketing_leadership_hire,2026-09-24,Pacific Crest Hotels appointed a new performance media leader focused on measurable booking attribution.,76,commercial_intelligence
+SIG-076,ACC-019,SEG-06,search_demand_spike,2026-10-23,Meridian first-party search intent for Caribbean & Mediterranean Cruise Intenders rose 39% YoY over the last 60 days.,88,first_party_demand
+SIG-077,ACC-019,SEG-06,seasonal_occupancy_gap,2026-10-19,"Shoulder-season midweek room demand in Seattle, WA trailed prior-year pace by 11%, opening immediate promo inventory.",92,commercial_intelligence
+SIG-078,ACC-019,SEG-06,route_or_property_launch,2026-09-18,BlueHorizon Voyages announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,88,commercial_intelligence
+SIG-079,ACC-019,SEG-06,marketing_leadership_hire,2026-10-24,BlueHorizon Voyages appointed a new performance media leader focused on measurable booking attribution.,82,commercial_intelligence
+SIG-080,ACC-020,SEG-11,search_demand_spike,2026-11-14,Meridian first-party search intent for Domestic Hub-to-Leisure Nonstop Route Shoppers rose 29% YoY over the last 60 days.,77,first_party_demand
+SIG-081,ACC-020,SEG-11,seasonal_occupancy_gap,2026-10-24,"Shoulder-season midweek room demand in Miami, FL trailed prior-year pace by 11%, opening immediate promo inventory.",78,commercial_intelligence
+SIG-082,ACC-020,SEG-11,route_or_property_launch,2026-10-14,SkyBridge Express announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,70,commercial_intelligence
+SIG-083,ACC-020,SEG-11,marketing_leadership_hire,2026-11-06,SkyBridge Express appointed a new performance media leader focused on measurable booking attribution.,75,commercial_intelligence
+SIG-084,ACC-021,SEG-08,search_demand_spike,2026-10-05,Meridian first-party search intent for Frequent Flyer Travel Rewards Card Prospects rose 34% YoY over the last 60 days.,72,first_party_demand
+SIG-085,ACC-021,SEG-08,seasonal_occupancy_gap,2026-10-27,"Shoulder-season midweek room demand in Denver, CO trailed prior-year pace by 11%, opening immediate promo inventory.",81,commercial_intelligence
+SIG-086,ACC-021,SEG-08,route_or_property_launch,2026-10-02,NomadCard Financial announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,85,commercial_intelligence
+SIG-087,ACC-021,SEG-08,marketing_leadership_hire,2026-09-25,NomadCard Financial appointed a new performance media leader focused on measurable booking attribution.,69,commercial_intelligence
+SIG-088,ACC-022,SEG-02,search_demand_spike,2026-10-28,Meridian first-party search intent for Luxury Beachfront Resort Planners (60-90d Window) rose 47% YoY over the last 60 days.,81,first_party_demand
+SIG-089,ACC-022,SEG-02,seasonal_occupancy_gap,2026-10-05,"Shoulder-season midweek room demand in Chicago, IL trailed prior-year pace by 11%, opening immediate promo inventory.",86,commercial_intelligence
+SIG-090,ACC-022,SEG-02,route_or_property_launch,2026-11-21,Golden Dunes Resorts announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,92,commercial_intelligence
+SIG-091,ACC-022,SEG-02,marketing_leadership_hire,2026-09-11,Golden Dunes Resorts appointed a new performance media leader focused on measurable booking attribution.,83,commercial_intelligence
+SIG-092,ACC-023,SEG-09,search_demand_spike,2026-11-23,Meridian first-party search intent for Southwest Cultural & Desert Getaway Searchers rose 42% YoY over the last 60 days.,64,first_party_demand
+SIG-093,ACC-023,SEG-09,seasonal_occupancy_gap,2026-10-05,"Shoulder-season midweek room demand in Boston, MA trailed prior-year pace by 11%, opening immediate promo inventory.",71,commercial_intelligence
+SIG-094,ACC-023,SEG-09,route_or_property_launch,2026-09-16,Visit Canyonlands Collective announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,59,commercial_intelligence
+SIG-095,ACC-024,SEG-04,search_demand_spike,2026-09-22,Meridian first-party search intent for Direct Transatlantic Fare Shoppers rose 27% YoY over the last 60 days.,76,first_party_demand
+SIG-096,ACC-024,SEG-04,seasonal_occupancy_gap,2026-09-29,"Shoulder-season midweek room demand in Austin, TX trailed prior-year pace by 11%, opening immediate promo inventory.",68,commercial_intelligence
+SIG-097,ACC-024,SEG-04,route_or_property_launch,2026-10-05,NorthStar Aviation announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,89,commercial_intelligence
+SIG-098,ACC-024,SEG-04,marketing_leadership_hire,2026-10-03,NorthStar Aviation appointed a new performance media leader focused on measurable booking attribution.,73,commercial_intelligence
+SIG-099,ACC-025,SEG-10,search_demand_spike,2026-09-25,Meridian first-party search intent for Boutique Wellness & Spa Retreat Seekers rose 45% YoY over the last 60 days.,46,first_party_demand
+SIG-100,ACC-025,SEG-10,seasonal_occupancy_gap,2026-10-04,"Shoulder-season midweek room demand in Seattle, WA trailed prior-year pace by 11%, opening immediate promo inventory.",46,commercial_intelligence
+SIG-101,ACC-025,SEG-10,route_or_property_launch,2026-11-13,Driftwood Boutique Inns announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,72,commercial_intelligence
+SIG-102,ACC-026,SEG-07,search_demand_spike,2026-11-06,Meridian first-party search intent for Airport Car Rental & Mobility Add-On Shoppers rose 27% YoY over the last 60 days.,74,first_party_demand
+SIG-103,ACC-026,SEG-07,seasonal_occupancy_gap,2026-10-31,"Shoulder-season midweek room demand in Miami, FL trailed prior-year pace by 11%, opening immediate promo inventory.",61,commercial_intelligence
+SIG-104,ACC-026,SEG-07,route_or_property_launch,2026-10-06,ClearRoute Car Rentals announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,58,commercial_intelligence
+SIG-105,ACC-027,SEG-12,search_demand_spike,2026-09-26,Meridian first-party search intent for Trip Protection & Flexible Fare Upgrade Buyers rose 37% YoY over the last 60 days.,66,first_party_demand
+SIG-106,ACC-027,SEG-12,seasonal_occupancy_gap,2026-10-06,"Shoulder-season midweek room demand in Denver, CO trailed prior-year pace by 11%, opening immediate promo inventory.",71,commercial_intelligence
+SIG-107,ACC-027,SEG-12,route_or_property_launch,2026-10-22,FlexFare Protection Co. announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,50,commercial_intelligence
+SIG-108,ACC-028,SEG-03,search_demand_spike,2026-09-24,Meridian first-party search intent for Winter Alpine & Ski Destination Searchers rose 43% YoY over the last 60 days.,48,first_party_demand
+SIG-109,ACC-028,SEG-03,seasonal_occupancy_gap,2026-10-10,"Shoulder-season midweek room demand in Chicago, IL trailed prior-year pace by 11%, opening immediate promo inventory.",49,commercial_intelligence
+SIG-110,ACC-028,SEG-03,route_or_property_launch,2026-11-18,Summit Valley Tourism announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,46,commercial_intelligence
+SIG-111,ACC-029,SEG-02,search_demand_spike,2026-10-23,Meridian first-party search intent for Luxury Beachfront Resort Planners (60-90d Window) rose 42% YoY over the last 60 days.,68,first_party_demand
+SIG-112,ACC-029,SEG-02,seasonal_occupancy_gap,2026-09-05,"Shoulder-season midweek room demand in Boston, MA trailed prior-year pace by 11%, opening immediate promo inventory.",75,commercial_intelligence
+SIG-113,ACC-029,SEG-02,route_or_property_launch,2026-11-07,Coral Reef Resorts announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,89,commercial_intelligence
+SIG-114,ACC-029,SEG-02,marketing_leadership_hire,2026-11-09,Coral Reef Resorts appointed a new performance media leader focused on measurable booking attribution.,74,commercial_intelligence
+SIG-115,ACC-030,SEG-11,search_demand_spike,2026-09-25,Meridian first-party search intent for Domestic Hub-to-Leisure Nonstop Route Shoppers rose 29% YoY over the last 60 days.,76,first_party_demand
+SIG-116,ACC-030,SEG-11,seasonal_occupancy_gap,2026-10-07,"Shoulder-season midweek room demand in Austin, TX trailed prior-year pace by 11%, opening immediate promo inventory.",87,commercial_intelligence
+SIG-117,ACC-030,SEG-11,route_or_property_launch,2026-09-07,SilverWing Airlines announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,90,commercial_intelligence
+SIG-118,ACC-030,SEG-11,marketing_leadership_hire,2026-11-09,SilverWing Airlines appointed a new performance media leader focused on measurable booking attribution.,73,commercial_intelligence
+SIG-119,ACC-031,SEG-06,search_demand_spike,2026-10-15,Meridian first-party search intent for Caribbean & Mediterranean Cruise Intenders rose 33% YoY over the last 60 days.,46,first_party_demand
+SIG-120,ACC-031,SEG-06,seasonal_occupancy_gap,2026-10-15,"Shoulder-season midweek room demand in Seattle, WA trailed prior-year pace by 11%, opening immediate promo inventory.",69,commercial_intelligence
+SIG-121,ACC-031,SEG-06,route_or_property_launch,2026-10-04,Seascape Cruise Lines announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,57,commercial_intelligence
+SIG-122,ACC-032,SEG-08,search_demand_spike,2026-11-14,Meridian first-party search intent for Frequent Flyer Travel Rewards Card Prospects rose 33% YoY over the last 60 days.,90,first_party_demand
+SIG-123,ACC-032,SEG-08,seasonal_occupancy_gap,2026-09-04,"Shoulder-season midweek room demand in Miami, FL trailed prior-year pace by 11%, opening immediate promo inventory.",71,commercial_intelligence
+SIG-124,ACC-032,SEG-08,route_or_property_launch,2026-10-16,JetSet Loyalty Bank announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,89,commercial_intelligence
+SIG-125,ACC-032,SEG-08,marketing_leadership_hire,2026-09-08,JetSet Loyalty Bank appointed a new performance media leader focused on measurable booking attribution.,71,commercial_intelligence
+SIG-126,ACC-033,SEG-01,search_demand_spike,2026-09-12,Meridian first-party search intent for Pacific Northwest Leisure Flyers (30-60d Window) rose 52% YoY over the last 60 days.,47,first_party_demand
+SIG-127,ACC-033,SEG-01,seasonal_occupancy_gap,2026-10-10,"Shoulder-season midweek room demand in Denver, CO trailed prior-year pace by 11%, opening immediate promo inventory.",72,commercial_intelligence
+SIG-128,ACC-033,SEG-01,route_or_property_launch,2026-10-07,Visit Harbor Bay announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,66,commercial_intelligence
+SIG-129,ACC-034,SEG-10,search_demand_spike,2026-11-22,Meridian first-party search intent for Boutique Wellness & Spa Retreat Seekers rose 50% YoY over the last 60 days.,71,first_party_demand
+SIG-130,ACC-034,SEG-10,seasonal_occupancy_gap,2026-09-22,"Shoulder-season midweek room demand in Chicago, IL trailed prior-year pace by 11%, opening immediate promo inventory.",72,commercial_intelligence
+SIG-131,ACC-034,SEG-10,route_or_property_launch,2026-10-08,Timberline Lodge Group announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,74,commercial_intelligence
+SIG-132,ACC-035,SEG-05,search_demand_spike,2026-11-04,Meridian first-party search intent for Last-Minute Weekend City Hotel Bookers (0-14d) rose 33% YoY over the last 60 days.,56,first_party_demand
+SIG-133,ACC-035,SEG-05,seasonal_occupancy_gap,2026-09-18,"Shoulder-season midweek room demand in Boston, MA trailed prior-year pace by 11%, opening immediate promo inventory.",62,commercial_intelligence
+SIG-134,ACC-035,SEG-05,route_or_property_launch,2026-09-06,Atlas Urban Stays announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,75,commercial_intelligence
+SIG-135,ACC-036,SEG-07,search_demand_spike,2026-09-25,Meridian first-party search intent for Airport Car Rental & Mobility Add-On Shoppers rose 24% YoY over the last 60 days.,62,first_party_demand
+SIG-136,ACC-036,SEG-07,seasonal_occupancy_gap,2026-10-13,"Shoulder-season midweek room demand in Austin, TX trailed prior-year pace by 11%, opening immediate promo inventory.",60,commercial_intelligence
+SIG-137,ACC-036,SEG-07,route_or_property_launch,2026-11-12,BreezeWay Mobility announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,73,commercial_intelligence
+SIG-138,ACC-037,SEG-03,search_demand_spike,2026-10-23,Meridian first-party search intent for Winter Alpine & Ski Destination Searchers rose 49% YoY over the last 60 days.,74,first_party_demand
+SIG-139,ACC-037,SEG-03,seasonal_occupancy_gap,2026-09-12,"Shoulder-season midweek room demand in Seattle, WA trailed prior-year pace by 11%, opening immediate promo inventory.",69,commercial_intelligence
+SIG-140,ACC-037,SEG-03,route_or_property_launch,2026-10-11,Visit High Sierra announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,76,commercial_intelligence
+SIG-141,ACC-038,SEG-12,search_demand_spike,2026-10-13,Meridian first-party search intent for Trip Protection & Flexible Fare Upgrade Buyers rose 36% YoY over the last 60 days.,76,first_party_demand
+SIG-142,ACC-038,SEG-12,seasonal_occupancy_gap,2026-10-27,"Shoulder-season midweek room demand in Miami, FL trailed prior-year pace by 11%, opening immediate promo inventory.",61,commercial_intelligence
+SIG-143,ACC-038,SEG-12,route_or_property_launch,2026-10-11,Crestline Travel Credit announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,62,commercial_intelligence
+SIG-144,ACC-039,SEG-11,search_demand_spike,2026-09-13,Meridian first-party search intent for Domestic Hub-to-Leisure Nonstop Route Shoppers rose 24% YoY over the last 60 days.,57,first_party_demand
+SIG-145,ACC-039,SEG-11,seasonal_occupancy_gap,2026-11-13,"Shoulder-season midweek room demand in Denver, CO trailed prior-year pace by 11%, opening immediate promo inventory.",71,commercial_intelligence
+SIG-146,ACC-039,SEG-11,route_or_property_launch,2026-09-22,Canyon Air Charter announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,60,commercial_intelligence
+SIG-147,ACC-040,SEG-05,search_demand_spike,2026-09-24,Meridian first-party search intent for Last-Minute Weekend City Hotel Bookers (0-14d) rose 35% YoY over the last 60 days.,76,first_party_demand
+SIG-148,ACC-040,SEG-05,seasonal_occupancy_gap,2026-09-27,"Shoulder-season midweek room demand in Chicago, IL trailed prior-year pace by 11%, opening immediate promo inventory.",46,commercial_intelligence
+SIG-149,ACC-040,SEG-05,route_or_property_launch,2026-11-12,Maple Leaf Inns announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,59,commercial_intelligence
+SIG-150,ACC-041,SEG-09,search_demand_spike,2026-10-03,Meridian first-party search intent for Southwest Cultural & Desert Getaway Searchers rose 45% YoY over the last 60 days.,60,first_party_demand
+SIG-151,ACC-041,SEG-09,seasonal_occupancy_gap,2026-10-15,"Shoulder-season midweek room demand in Boston, MA trailed prior-year pace by 11%, opening immediate promo inventory.",68,commercial_intelligence
+SIG-152,ACC-041,SEG-09,route_or_property_launch,2026-09-24,Riverbend Tourism Bureau announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,67,commercial_intelligence
+SIG-153,ACC-042,SEG-07,search_demand_spike,2026-09-30,Meridian first-party search intent for Airport Car Rental & Mobility Add-On Shoppers rose 26% YoY over the last 60 days.,66,first_party_demand
+SIG-154,ACC-042,SEG-07,seasonal_occupancy_gap,2026-10-09,"Shoulder-season midweek room demand in Austin, TX trailed prior-year pace by 11%, opening immediate promo inventory.",74,commercial_intelligence
+SIG-155,ACC-042,SEG-07,route_or_property_launch,2026-10-20,Bayfront Shuttle Network announced 3 new seasonal leisure routes / property openings targeting Q1-Q2 travelers.,61,commercial_intelligence

@@ -1,0 +1,28 @@
+{
+  "areas": {
+    "Campaign Buying": {
+      "owner": "PM, Campaign Buying",
+      "slack": "#pm-campaign-buying"
+    },
+    "Targeting & Audience Data": {
+      "owner": "PM, Audience & Intent",
+      "slack": "#pm-audience-intent"
+    },
+    "Ad Ops & Trafficking": {
+      "owner": "PM, Ad Operations",
+      "slack": "#pm-ad-ops"
+    },
+    "Reporting & Attribution": {
+      "owner": "PM, Measurement & Attribution",
+      "slack": "#pm-measurement"
+    },
+    "Demand Gen Tools": {
+      "owner": "Growth PM, Commercial",
+      "slack": "#pm-commercial-growth"
+    }
+  },
+  "unclear": {
+    "owner": "Product Ops (manual review)",
+    "slack": "#product-ops-triage"
+  }
+}

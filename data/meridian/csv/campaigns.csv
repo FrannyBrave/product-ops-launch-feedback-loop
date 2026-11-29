@@ -1,0 +1,56 @@
+campaign_id,opp_id,account_id,segment_id,campaign_name,status,booked_budget_usd,signed_date,target_launch_date,actual_launch_date,end_date,owner_ad_ops
+CMP-001,OPP-001,ACC-007,SEG-04,AeroNova Airlines — Direct Transatlantic Fare Shoppers,Completed,199289.67,2026-02-13,2026-02-23,2026-02-20,2026-05-15,Tessa Keller
+CMP-002,OPP-002,ACC-007,SEG-04,AeroNova Airlines — Direct Transatlantic Fare Shoppers,Completed,336565.9,2026-05-20,2026-05-30,2026-05-26,2026-07-21,Samir Patel
+CMP-003,OPP-003,ACC-007,SEG-04,AeroNova Airlines — Direct Transatlantic Fare Shoppers,Completed,254143.92,2026-08-05,2026-08-15,2026-08-14,2026-10-23,Chloe O'Connor
+CMP-004,OPP-004,ACC-008,SEG-02,Azure Bay Resorts — Luxury Beachfront Resort Planners,Completed,199116.61,2026-03-01,2026-03-11,2026-03-17,2026-06-09,Tessa Keller
+CMP-005,OPP-005,ACC-008,SEG-02,Azure Bay Resorts — Luxury Beachfront Resort Planners,Completed,193467.42,2026-06-16,2026-06-26,2026-07-07,2026-08-18,Samir Patel
+CMP-006,OPP-006,ACC-008,SEG-02,Azure Bay Resorts — Luxury Beachfront Resort Planners,Live,226010.67,2026-09-20,2026-09-30,2026-10-11,2026-12-06,Chloe O'Connor
+CMP-007,OPP-007,ACC-009,SEG-08,CompassPay Travel Rewards — Frequent Flyer Travel Rewards Card Prospects,Completed,180623.24,2026-04-29,2026-05-09,2026-05-06,2026-07-29,Tessa Keller
+CMP-008,OPP-008,ACC-009,SEG-08,CompassPay Travel Rewards — Frequent Flyer Travel Rewards Card Prospects,Completed,174461.78,2026-07-20,2026-07-30,2026-07-30,2026-09-24,Samir Patel
+CMP-009,OPP-009,ACC-009,SEG-08,CompassPay Travel Rewards — Frequent Flyer Travel Rewards Card Prospects,Live,168686.17,2026-10-01,2026-10-11,2026-10-10,2026-12-19,Chloe O'Connor
+CMP-010,OPP-010,ACC-010,SEG-06,Harborline Cruises — Caribbean & Mediterranean Cruise Intenders,Completed,171391.27,2026-01-29,2026-02-08,2026-02-09,2026-03-23,Tessa Keller
+CMP-011,OPP-011,ACC-010,SEG-06,Harborline Cruises — Caribbean & Mediterranean Cruise Intenders,Completed,174204.21,2026-05-19,2026-05-29,2026-05-29,2026-07-10,Samir Patel
+CMP-012,OPP-012,ACC-010,SEG-06,Harborline Cruises — Caribbean & Mediterranean Cruise Intenders,Completed,194724.36,2026-08-12,2026-08-22,2026-08-23,2026-10-18,Chloe O'Connor
+CMP-013,OPP-013,ACC-011,SEG-01,Visit Emerald Coast DMO — Pacific Northwest Leisure Flyers,Completed,140080.1,2026-03-14,2026-03-24,2026-03-27,2026-06-05,Tessa Keller
+CMP-014,OPP-014,ACC-011,SEG-01,Visit Emerald Coast DMO — Pacific Northwest Leisure Flyers,Completed,135537.77,2026-06-18,2026-06-28,2026-07-01,2026-08-12,Samir Patel
+CMP-015,OPP-015,ACC-011,SEG-01,Visit Emerald Coast DMO — Pacific Northwest Leisure Flyers,Completed,133051.98,2026-09-04,2026-09-14,2026-09-12,2026-11-07,Chloe O'Connor
+CMP-016,OPP-016,ACC-012,SEG-05,Meridian Peak Hospitality — Last-Minute Weekend City Hotel Bookers,Completed,90080.03,2026-04-21,2026-05-01,2026-05-09,2026-06-20,Tessa Keller
+CMP-017,OPP-017,ACC-012,SEG-05,Meridian Peak Hospitality — Last-Minute Weekend City Hotel Bookers,Completed,146774.76,2026-07-10,2026-07-20,2026-07-29,2026-09-09,Samir Patel
+CMP-018,OPP-018,ACC-013,SEG-04,Vanguard Jetways — Direct Transatlantic Fare Shoppers,Completed,216541.24,2026-02-11,2026-02-21,2026-02-20,2026-05-01,Chloe O'Connor
+CMP-019,OPP-019,ACC-013,SEG-04,Vanguard Jetways — Direct Transatlantic Fare Shoppers,Completed,227499.45,2026-06-02,2026-06-12,2026-06-11,2026-08-20,Tessa Keller
+CMP-020,OPP-020,ACC-014,SEG-02,Suncrest Vacation Villas — Luxury Beachfront Resort Planners,Completed,70964.2,2026-03-12,2026-03-22,2026-03-28,2026-06-20,Samir Patel
+CMP-021,OPP-021,ACC-014,SEG-02,Suncrest Vacation Villas — Luxury Beachfront Resort Planners,Completed,85215.44,2026-06-04,2026-06-14,2026-06-25,2026-08-06,Chloe O'Connor
+CMP-022,OPP-022,ACC-015,SEG-07,MetroDrive Mobility — Airport Car Rental & Mobility Add-On Shoppers,Completed,127058.31,2026-04-25,2026-05-05,2026-05-06,2026-06-17,Tessa Keller
+CMP-023,OPP-023,ACC-015,SEG-07,MetroDrive Mobility — Airport Car Rental & Mobility Add-On Shoppers,Completed,132866.64,2026-07-10,2026-07-20,2026-07-19,2026-09-27,Samir Patel
+CMP-024,OPP-024,ACC-016,SEG-12,ShieldTrip Insurance — Trip Protection & Flexible Fare Upgrade Buyers,Completed,96510.83,2026-01-30,2026-02-09,2026-02-05,2026-03-19,Chloe O'Connor
+CMP-025,OPP-025,ACC-016,SEG-12,ShieldTrip Insurance — Trip Protection & Flexible Fare Upgrade Buyers,Completed,95738.51,2026-05-16,2026-05-26,2026-05-25,2026-07-20,Tessa Keller
+CMP-026,OPP-026,ACC-017,SEG-01,Visit Coastal Pines — Pacific Northwest Leisure Flyers,Completed,78245.43,2026-03-09,2026-03-19,2026-03-17,2026-06-09,Samir Patel
+CMP-027,OPP-027,ACC-017,SEG-01,Visit Coastal Pines — Pacific Northwest Leisure Flyers,Completed,77991.84,2026-06-10,2026-06-20,2026-06-23,2026-08-18,Chloe O'Connor
+CMP-028,OPP-028,ACC-018,SEG-05,Pacific Crest Hotels — Last-Minute Weekend City Hotel Bookers,Completed,152398.95,2026-03-26,2026-04-05,2026-04-16,2026-06-11,Tessa Keller
+CMP-029,OPP-029,ACC-018,SEG-05,Pacific Crest Hotels — Last-Minute Weekend City Hotel Bookers,Completed,125402.75,2026-07-07,2026-07-17,2026-07-23,2026-10-15,Samir Patel
+CMP-030,OPP-030,ACC-019,SEG-06,BlueHorizon Voyages — Caribbean & Mediterranean Cruise Intenders,Completed,140936.74,2026-01-24,2026-02-03,2026-02-06,2026-04-17,Chloe O'Connor
+CMP-031,OPP-031,ACC-019,SEG-06,BlueHorizon Voyages — Caribbean & Mediterranean Cruise Intenders,Completed,111223.64,2026-05-06,2026-05-16,2026-05-16,2026-06-27,Tessa Keller
+CMP-032,OPP-032,ACC-020,SEG-11,SkyBridge Express — Domestic Hub-to-Leisure Nonstop Route Shoppers,Completed,130954.16,2026-02-25,2026-03-07,2026-03-03,2026-05-26,Samir Patel
+CMP-033,OPP-033,ACC-020,SEG-11,SkyBridge Express — Domestic Hub-to-Leisure Nonstop Route Shoppers,Completed,184598.7,2026-06-09,2026-06-19,2026-06-16,2026-09-08,Chloe O'Connor
+CMP-034,OPP-034,ACC-021,SEG-08,NomadCard Financial — Frequent Flyer Travel Rewards Card Prospects,Completed,160619.23,2026-03-25,2026-04-04,2026-04-03,2026-06-26,Tessa Keller
+CMP-035,OPP-035,ACC-021,SEG-08,NomadCard Financial — Frequent Flyer Travel Rewards Card Prospects,Completed,122783.17,2026-07-18,2026-07-28,2026-07-27,2026-10-05,Samir Patel
+CMP-036,OPP-036,ACC-022,SEG-02,Golden Dunes Resorts — Luxury Beachfront Resort Planners,Completed,118652.87,2026-02-03,2026-02-13,2026-02-22,2026-05-03,Chloe O'Connor
+CMP-037,OPP-037,ACC-022,SEG-02,Golden Dunes Resorts — Luxury Beachfront Resort Planners,Completed,115443.19,2026-05-17,2026-05-27,2026-05-31,2026-08-09,Tessa Keller
+CMP-038,OPP-038,ACC-023,SEG-09,Visit Canyonlands Collective — Southwest Cultural & Desert Getaway Searchers,Completed,61453.9,2026-03-11,2026-03-21,2026-03-22,2026-05-31,Samir Patel
+CMP-039,OPP-039,ACC-023,SEG-09,Visit Canyonlands Collective — Southwest Cultural & Desert Getaway Searchers,Completed,89132.25,2026-06-08,2026-06-18,2026-06-19,2026-09-11,Chloe O'Connor
+CMP-040,OPP-040,ACC-024,SEG-04,NorthStar Aviation — Direct Transatlantic Fare Shoppers,Completed,138812.84,2026-03-26,2026-04-05,2026-04-05,2026-06-14,Tessa Keller
+CMP-041,OPP-041,ACC-024,SEG-04,NorthStar Aviation — Direct Transatlantic Fare Shoppers,Completed,190287.24,2026-07-11,2026-07-21,2026-07-21,2026-10-13,Samir Patel
+CMP-042,OPP-042,ACC-025,SEG-10,Driftwood Boutique Inns — Boutique Wellness & Spa Retreat Seekers,Completed,51663.49,2026-02-20,2026-03-02,2026-03-10,2026-06-02,Chloe O'Connor
+CMP-043,OPP-043,ACC-025,SEG-10,Driftwood Boutique Inns — Boutique Wellness & Spa Retreat Seekers,Completed,47273.54,2026-05-11,2026-05-21,2026-05-29,2026-07-24,Tessa Keller
+CMP-044,OPP-044,ACC-026,SEG-07,ClearRoute Car Rentals — Airport Car Rental & Mobility Add-On Shoppers,Completed,77589.7,2026-02-25,2026-03-07,2026-03-06,2026-05-15,Samir Patel
+CMP-045,OPP-045,ACC-026,SEG-07,ClearRoute Car Rentals — Airport Car Rental & Mobility Add-On Shoppers,Completed,95215.11,2026-06-06,2026-06-16,2026-06-16,2026-08-25,Chloe O'Connor
+CMP-046,OPP-046,ACC-027,SEG-12,FlexFare Protection Co. — Trip Protection & Flexible Fare Upgrade Buyers,Completed,95167.78,2026-04-01,2026-04-11,2026-04-11,2026-06-06,Tessa Keller
+CMP-047,OPP-047,ACC-012,SEG-05,Meridian Peak Hospitality — Last-Minute Weekend City Hotel Bookers,Blocked,144233.63,2026-11-22,2026-12-02,,2027-01-16,Samir Patel
+CMP-048,OPP-048,ACC-014,SEG-02,Suncrest Vacation Villas — Luxury Beachfront Resort Planners,Blocked,106647.07,2026-11-09,2026-11-19,,2027-01-03,Chloe O'Connor
+CMP-049,OPP-049,ACC-018,SEG-05,Pacific Crest Hotels — Last-Minute Weekend City Hotel Bookers,Blocked,126655.62,2026-11-09,2026-11-19,,2027-01-03,Tessa Keller
+CMP-050,OPP-050,ACC-022,SEG-02,Golden Dunes Resorts — Luxury Beachfront Resort Planners,Blocked,115325.84,2026-11-09,2026-11-19,,2027-01-03,Samir Patel
+CMP-051,OPP-051,ACC-013,SEG-04,Vanguard Jetways — Direct Transatlantic Fare Shoppers,Blocked,224283.12,2026-11-17,2026-11-27,,2027-01-11,Chloe O'Connor
+CMP-052,OPP-052,ACC-019,SEG-06,BlueHorizon Voyages — Caribbean & Mediterranean Cruise Intenders,Ready to Traffic,140143.12,2026-11-16,2026-11-26,,2027-01-10,Tessa Keller
+CMP-053,OPP-053,ACC-021,SEG-08,NomadCard Financial — Frequent Flyer Travel Rewards Card Prospects,Blocked,138846.99,2026-11-21,2026-12-01,,2027-01-15,Samir Patel
+CMP-054,OPP-054,ACC-023,SEG-09,Visit Canyonlands Collective — Southwest Cultural & Desert Getaway Searchers,Ready to Traffic,60548.37,2026-11-09,2026-11-19,,2027-01-03,Chloe O'Connor
+CMP-055,OPP-055,ACC-025,SEG-10,Driftwood Boutique Inns — Boutique Wellness & Spa Retreat Seekers,Blocked,66282.85,2026-11-22,2026-12-02,,2027-01-16,Tessa Keller

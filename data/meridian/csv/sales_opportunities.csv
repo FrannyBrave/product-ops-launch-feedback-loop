@@ -1,0 +1,81 @@
+opp_id,account_id,opp_name,opp_type,stage,amount_usd,created_date,close_date,owner_rep,is_won,probability
+OPP-001,ACC-007,AeroNova Airlines — New Logo Media IO,new_logo,Closed Won,199289.67,2026-01-10,2026-02-13,Elena Alvarez,True,1.0
+OPP-002,ACC-007,AeroNova Airlines — Expansion Media IO,expansion,Closed Won,336565.9,2026-04-13,2026-05-20,Elena Alvarez,True,1.0
+OPP-003,ACC-007,AeroNova Airlines — Expansion Media IO,expansion,Closed Won,254143.92,2026-07-04,2026-08-05,Elena Alvarez,True,1.0
+OPP-004,ACC-008,Azure Bay Resorts — New Logo Media IO,new_logo,Closed Won,199116.61,2026-02-06,2026-03-01,Marcus Reid,True,1.0
+OPP-005,ACC-008,Azure Bay Resorts — Expansion Media IO,expansion,Closed Won,193467.42,2026-05-06,2026-06-16,Marcus Reid,True,1.0
+OPP-006,ACC-008,Azure Bay Resorts — Expansion Media IO,expansion,Closed Won,226010.67,2026-08-03,2026-09-20,Marcus Reid,True,1.0
+OPP-007,ACC-009,CompassPay Travel Rewards — New Logo Media IO,new_logo,Closed Won,180623.24,2026-03-08,2026-04-29,Maya Lin,True,1.0
+OPP-008,ACC-009,CompassPay Travel Rewards — Expansion Media IO,expansion,Closed Won,174461.78,2026-06-10,2026-07-20,Maya Lin,True,1.0
+OPP-009,ACC-009,CompassPay Travel Rewards — Expansion Media IO,expansion,Closed Won,168686.17,2026-09-13,2026-10-01,Maya Lin,True,1.0
+OPP-010,ACC-010,Harborline Cruises — New Logo Media IO,new_logo,Closed Won,171391.27,2026-01-06,2026-01-29,Devon Brooks,True,1.0
+OPP-011,ACC-010,Harborline Cruises — Expansion Media IO,expansion,Closed Won,174204.21,2026-04-07,2026-05-19,Devon Brooks,True,1.0
+OPP-012,ACC-010,Harborline Cruises — Expansion Media IO,expansion,Closed Won,194724.36,2026-07-10,2026-08-12,Devon Brooks,True,1.0
+OPP-013,ACC-011,Visit Emerald Coast DMO — New Logo Media IO,new_logo,Closed Won,140080.1,2026-02-13,2026-03-14,Elena Alvarez,True,1.0
+OPP-014,ACC-011,Visit Emerald Coast DMO — Expansion Media IO,expansion,Closed Won,135537.77,2026-05-12,2026-06-18,Elena Alvarez,True,1.0
+OPP-015,ACC-011,Visit Emerald Coast DMO — Expansion Media IO,expansion,Closed Won,133051.98,2026-08-07,2026-09-04,Elena Alvarez,True,1.0
+OPP-016,ACC-012,Meridian Peak Hospitality — New Logo Media IO,new_logo,Closed Won,90080.03,2026-03-06,2026-04-21,Marcus Reid,True,1.0
+OPP-017,ACC-012,Meridian Peak Hospitality — Renewal Media IO,renewal,Closed Won,146774.76,2026-06-10,2026-07-10,Marcus Reid,True,1.0
+OPP-018,ACC-013,Vanguard Jetways — New Logo Media IO,new_logo,Closed Won,216541.24,2026-01-11,2026-02-11,Maya Lin,True,1.0
+OPP-019,ACC-013,Vanguard Jetways — Renewal Media IO,renewal,Closed Won,227499.45,2026-04-11,2026-06-02,Maya Lin,True,1.0
+OPP-020,ACC-014,Suncrest Vacation Villas — New Logo Media IO,new_logo,Closed Won,70964.2,2026-02-09,2026-03-12,Devon Brooks,True,1.0
+OPP-021,ACC-014,Suncrest Vacation Villas — Renewal Media IO,renewal,Closed Won,85215.44,2026-05-04,2026-06-04,Devon Brooks,True,1.0
+OPP-022,ACC-015,MetroDrive Mobility — New Logo Media IO,new_logo,Closed Won,127058.31,2026-03-14,2026-04-25,Elena Alvarez,True,1.0
+OPP-023,ACC-015,MetroDrive Mobility — Renewal Media IO,renewal,Closed Won,132866.64,2026-06-06,2026-07-10,Elena Alvarez,True,1.0
+OPP-024,ACC-016,ShieldTrip Insurance — New Logo Media IO,new_logo,Closed Won,96510.83,2026-01-13,2026-01-30,Marcus Reid,True,1.0
+OPP-025,ACC-016,ShieldTrip Insurance — Renewal Media IO,renewal,Closed Won,95738.51,2026-04-08,2026-05-16,Marcus Reid,True,1.0
+OPP-026,ACC-017,Visit Coastal Pines — New Logo Media IO,new_logo,Closed Won,78245.43,2026-02-13,2026-03-09,Maya Lin,True,1.0
+OPP-027,ACC-017,Visit Coastal Pines — Renewal Media IO,renewal,Closed Won,77991.84,2026-05-05,2026-06-10,Maya Lin,True,1.0
+OPP-028,ACC-018,Pacific Crest Hotels — New Logo Media IO,new_logo,Closed Won,152398.95,2026-03-03,2026-03-26,Devon Brooks,True,1.0
+OPP-029,ACC-018,Pacific Crest Hotels — Renewal Media IO,renewal,Closed Won,125402.75,2026-06-14,2026-07-07,Devon Brooks,True,1.0
+OPP-030,ACC-019,BlueHorizon Voyages — New Logo Media IO,new_logo,Closed Won,140936.74,2026-01-03,2026-01-24,Elena Alvarez,True,1.0
+OPP-031,ACC-019,BlueHorizon Voyages — Renewal Media IO,renewal,Closed Won,111223.64,2026-04-01,2026-05-06,Elena Alvarez,True,1.0
+OPP-032,ACC-020,SkyBridge Express — New Logo Media IO,new_logo,Closed Won,130954.16,2026-02-01,2026-02-25,Marcus Reid,True,1.0
+OPP-033,ACC-020,SkyBridge Express — Renewal Media IO,renewal,Closed Won,184598.7,2026-05-05,2026-06-09,Marcus Reid,True,1.0
+OPP-034,ACC-021,NomadCard Financial — New Logo Media IO,new_logo,Closed Won,160619.23,2026-03-01,2026-03-25,Maya Lin,True,1.0
+OPP-035,ACC-021,NomadCard Financial — Renewal Media IO,renewal,Closed Won,122783.17,2026-06-09,2026-07-18,Maya Lin,True,1.0
+OPP-036,ACC-022,Golden Dunes Resorts — New Logo Media IO,new_logo,Closed Won,118652.87,2026-01-13,2026-02-03,Devon Brooks,True,1.0
+OPP-037,ACC-022,Golden Dunes Resorts — Renewal Media IO,renewal,Closed Won,115443.19,2026-04-09,2026-05-17,Devon Brooks,True,1.0
+OPP-038,ACC-023,Visit Canyonlands Collective — New Logo Media IO,new_logo,Closed Won,61453.9,2026-02-07,2026-03-11,Elena Alvarez,True,1.0
+OPP-039,ACC-023,Visit Canyonlands Collective — Renewal Media IO,renewal,Closed Won,89132.25,2026-05-09,2026-06-08,Elena Alvarez,True,1.0
+OPP-040,ACC-024,NorthStar Aviation — New Logo Media IO,new_logo,Closed Won,138812.84,2026-03-06,2026-03-26,Marcus Reid,True,1.0
+OPP-041,ACC-024,NorthStar Aviation — Renewal Media IO,renewal,Closed Won,190287.24,2026-06-02,2026-07-11,Marcus Reid,True,1.0
+OPP-042,ACC-025,Driftwood Boutique Inns — New Logo Media IO,new_logo,Closed Won,51663.49,2026-01-11,2026-02-20,Maya Lin,True,1.0
+OPP-043,ACC-025,Driftwood Boutique Inns — Renewal Media IO,renewal,Closed Won,47273.54,2026-04-03,2026-05-11,Maya Lin,True,1.0
+OPP-044,ACC-026,ClearRoute Car Rentals — New Logo Media IO,new_logo,Closed Won,77589.7,2026-02-01,2026-02-25,Devon Brooks,True,1.0
+OPP-045,ACC-026,ClearRoute Car Rentals — Renewal Media IO,renewal,Closed Won,95215.11,2026-05-13,2026-06-06,Devon Brooks,True,1.0
+OPP-046,ACC-027,FlexFare Protection Co. — New Logo Media IO,new_logo,Closed Won,95167.78,2026-03-02,2026-04-01,Elena Alvarez,True,1.0
+OPP-047,ACC-012,Meridian Peak Hospitality — Expansion Media IO,expansion,Closed Won,144233.63,2026-10-01,2026-11-02,Marcus Reid,True,1.0
+OPP-048,ACC-014,Suncrest Vacation Villas — Renewal Media IO,renewal,Closed Won,106647.07,2026-10-03,2026-11-03,Devon Brooks,True,1.0
+OPP-049,ACC-018,Pacific Crest Hotels — Expansion Media IO,expansion,Closed Won,126655.62,2026-10-05,2026-11-01,Devon Brooks,True,1.0
+OPP-050,ACC-022,Golden Dunes Resorts — Renewal Media IO,renewal,Closed Won,115325.84,2026-10-07,2026-11-03,Devon Brooks,True,1.0
+OPP-051,ACC-013,Vanguard Jetways — Expansion Media IO,expansion,Closed Won,224283.12,2026-10-09,2026-11-11,Maya Lin,True,1.0
+OPP-052,ACC-019,BlueHorizon Voyages — Renewal Media IO,renewal,Closed Won,140143.12,2026-10-11,2026-11-09,Elena Alvarez,True,1.0
+OPP-053,ACC-021,NomadCard Financial — Expansion Media IO,expansion,Closed Won,138846.99,2026-10-13,2026-11-15,Maya Lin,True,1.0
+OPP-054,ACC-023,Visit Canyonlands Collective — Renewal Media IO,renewal,Closed Won,60548.37,2026-10-15,2026-11-12,Elena Alvarez,True,1.0
+OPP-055,ACC-025,Driftwood Boutique Inns — Expansion Media IO,expansion,Closed Won,66282.85,2026-10-17,2026-11-19,Maya Lin,True,1.0
+OPP-056,ACC-028,Summit Valley Tourism — New Logo Media IO,new_logo,Negotiation,115000,2026-09-18,2027-01-22,Marcus Reid,False,0.8
+OPP-057,ACC-029,Coral Reef Resorts — New Logo Media IO,new_logo,Proposal,165000,2026-09-25,2027-01-12,Maya Lin,False,0.6
+OPP-058,ACC-030,SilverWing Airlines — New Logo Media IO,new_logo,Negotiation,195000,2026-10-02,2027-01-26,Devon Brooks,False,0.8
+OPP-059,ACC-031,Seascape Cruise Lines — New Logo Media IO,new_logo,Proposal,130000,2026-10-04,2026-12-24,Elena Alvarez,False,0.6
+OPP-060,ACC-032,JetSet Loyalty Bank — New Logo Media IO,new_logo,Qualified,175000,2026-10-06,2027-01-09,Marcus Reid,False,0.35
+OPP-061,ACC-033,Visit Harbor Bay — New Logo Media IO,new_logo,Proposal,88000,2026-10-01,2027-02-01,Maya Lin,False,0.6
+OPP-062,ACC-034,Timberline Lodge Group — New Logo Media IO,new_logo,Negotiation,122000,2026-09-29,2027-01-16,Devon Brooks,False,0.8
+OPP-063,ACC-008,Azure Bay Resorts — Expansion Media IO,expansion,Proposal,148000,2026-10-08,2027-01-26,Marcus Reid,False,0.6
+OPP-064,ACC-035,Atlas Urban Stays — New Logo Media IO,new_logo,Qualified,96000,2026-11-02,2027-01-31,Elena Alvarez,False,0.35
+OPP-065,ACC-007,AeroNova Airlines — Expansion Media IO,expansion,Negotiation,210000,2026-11-05,2026-12-27,Elena Alvarez,False,0.8
+OPP-066,ACC-009,CompassPay Travel Rewards — Expansion Media IO,expansion,Proposal,160000,2026-11-07,2027-01-10,Maya Lin,False,0.6
+OPP-067,ACC-010,Harborline Cruises — Expansion Media IO,expansion,Qualified,140000,2026-11-10,2027-01-20,Devon Brooks,False,0.35
+OPP-068,ACC-011,Visit Emerald Coast DMO — Expansion Media IO,expansion,Proposal,112000,2026-11-12,2027-01-14,Elena Alvarez,False,0.6
+OPP-069,ACC-001,Visit Cascadia Tourism — New Logo Media IO,new_logo,Prospecting,135000,2026-11-15,2027-01-17,Maya Lin,False,0.15
+OPP-070,ACC-036,BreezeWay Mobility — New Logo Media IO,new_logo,Closed Lost,60500.0,2026-02-03,2026-03-01,Marcus Reid,False,0.0
+OPP-071,ACC-037,Visit High Sierra — New Logo Media IO,new_logo,Closed Lost,52800.0,2026-03-12,2026-04-25,Maya Lin,False,0.0
+OPP-072,ACC-038,Crestline Travel Credit — New Logo Media IO,new_logo,Closed Lost,70400.0,2026-04-05,2026-04-23,Devon Brooks,False,0.0
+OPP-073,ACC-039,Canyon Air Charter — New Logo Media IO,new_logo,Closed Lost,41800.0,2026-05-06,2026-06-14,Elena Alvarez,False,0.0
+OPP-074,ACC-040,Maple Leaf Inns — New Logo Media IO,new_logo,Closed Lost,38500.0,2026-06-10,2026-07-06,Marcus Reid,False,0.0
+OPP-075,ACC-041,Riverbend Tourism Bureau — New Logo Media IO,new_logo,Closed Lost,33000.0,2026-07-09,2026-08-02,Maya Lin,False,0.0
+OPP-076,ACC-042,Bayfront Shuttle Network — New Logo Media IO,new_logo,Closed Lost,30800.0,2026-08-19,2026-09-07,Devon Brooks,False,0.0
+OPP-077,ACC-014,Suncrest Vacation Villas — New Logo Media IO,new_logo,Closed Lost,90200.0,2026-09-20,2026-10-20,Devon Brooks,False,0.0
+OPP-078,ACC-017,Visit Coastal Pines — New Logo Media IO,new_logo,Closed Lost,63800.0,2026-02-19,2026-03-15,Maya Lin,False,0.0
+OPP-079,ACC-026,ClearRoute Car Rentals — New Logo Media IO,new_logo,Closed Lost,83600.0,2026-03-16,2026-04-20,Devon Brooks,False,0.0
+OPP-080,ACC-033,Visit Harbor Bay — New Logo Media IO,new_logo,Closed Lost,57200.0,2026-04-16,2026-05-24,Maya Lin,False,0.0
