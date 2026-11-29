@@ -2,8 +2,8 @@
 
 **An end-to-end AI-powered commercial growth platform for B2B travel media businesses—unifying SQL/BigQuery commercial analytics, evidence-grounded AI demand generation, transparent media planning, signed-to-live campaign activation, statistically rigorous experimentation, and revenue-linked product prioritization.**
 
+> **Live Public Demo:** **[https://growthpilot-ai-demo.onrender.com](https://growthpilot-ai-demo.onrender.com)** *(Hosted on Render Free Web Service — zero visitor API keys, read-only DuckDB + SHA-256-bound recorded Claude traces; allow ~50–60s cold start if waking from 15-min inactivity).*  
 > **Synthetic Portfolio Project Disclosure:** GrowthPilot AI is an independent concept product built around **Meridian Travel Media (MTM)**, a fictional B2B travel commerce media network. All advertiser accounts, contacts, buying signals, pipeline deals, campaigns, experiments, and revenue figures are 100% synthetic (`seed=42`). No real advertisers, commercial pilot results, or realized business revenue are claimed. **Not affiliated with Hopper or any real advertiser.**  
-> **Public Demo URL:** *Prepared for Render Free Web Service deployment on branch `feat/growthpilot-ai` — public URL will be added after live hosted UAT verification.*  
 > **Legacy Foundation Preserved:** Evolved from the original Product Ops CLI project ("Brightline"), whose complete documentation, scripts, fixtures, and offline tests remain intact ([Legacy Brightline README](docs/LEGACY_BRIGHTLINE_README.md) · [Process Design](process/launch-and-feedback-loop.md)).
 
 **Author & Product Owner:** Francesca Djoufack · [github.com/FrannyBrave](https://github.com/FrannyBrave)
@@ -79,8 +79,8 @@ All evidence below is verifiable offline at **\$0.00 cost** via `python -m evals
 | BigQuery vs. Local DuckDB Parity | **100% numeric parity (10/10 queries, 0 row diffs)** within `1e-4` float tolerance |
 | Independent Commercial Math Checks | **6/6 PASS** (pure-Python recomputation from raw CSVs) |
 | Automated Regression Suites | **15/15** GrowthPilot pytest tests PASS · Legacy Brightline (`tests/test_render.py`) **PASS** · Frontend `tsc -b && vite build` **PASS** |
-| Interactive Browser UAT | **6/6 Developer UAT journeys PASS** (A–F) · **6/6 Personal Product Owner UAT journeys PASS** |
-| Controlled Claude API Usage Ledger | **40 / 200** cumulative attempts · **`\$0.4325 / \$5.00`** estimated spend · **5 genuine recorded Claude traces** (`ACC-001`, `ACC-002`, `ACC-043`, urgent feedback sample, `REL-2026-11`) |
+| Interactive Browser UAT | **6/6 Local Developer UAT journeys PASS** · **6/6 Personal Product Owner UAT journeys PASS** · **5/5 Hosted Render Views + Security & Dual-Session Isolation PASS** on [growthpilot-ai-demo.onrender.com](https://growthpilot-ai-demo.onrender.com) |
+| Controlled Claude API Usage Ledger | **40 / 200** cumulative historical Stage 4 eval attempts · **`\$0.4325 / \$5.00`** estimated historical spend · **5 genuine recorded Claude traces** (`ACC-001`, `ACC-002`, `ACC-043`, urgent feedback sample, `REL-2026-11`) · **\$0.00 ongoing public-demo API expenditure** |
 
 ### Frozen Held-Out v2 Live AI Evaluation (Run Once — Per-Workflow Denominators)
 *Metrics are reported per workflow without manufacturing a single cross-task aggregate accuracy percentage. Deterministic account tier scoring (`icp_scorer.py`) is distinct from AI-generated recommendations and rationale.*

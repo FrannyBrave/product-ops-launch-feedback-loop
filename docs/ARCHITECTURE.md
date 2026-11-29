@@ -52,3 +52,14 @@ flowchart LR
 | **Media Planner & Launch (View 3)** | `GET /api/media/segments`, `POST /api/media/simulate`, `GET /api/campaigns/launches`, `PATCH /api/campaigns/{campaign_id}/assets/{asset_id}`, `POST /api/campaigns/{campaign_id}/blocker-summary` | Deterministic Low/Base/High scenario engine + interactive readiness checklist + AI blocker summary. |
 | **Experiments (View 4)** | `GET /api/experiments`, `GET /api/experiments/{experiment_id}` | Deterministic z-test, Wilson 95% CI, power check, and observational causal lock. |
 | **Product Intelligence (View 5)** | `GET /api/product/feedback`, `POST /api/product/feedback`, `GET /api/product/roadmap`, `PATCH /api/product/roadmap/{opp_id}`, `GET /api/product/releases`, `POST /api/product/releases/{release_id}/approve` | Evolved repo core: deterministic routing, distinct-account theme counts, `ESCALATE NOW`, revenue-linked RICE, and `DRAFT` release briefings. |
+
+---
+
+## 4. Production Deployment Architecture (Render Free Web Service)
+
+- **Verified Public URL:** `https://growthpilot-ai-demo.onrender.com` (deployed from branch `feat/growthpilot-ai`, Docker image built cleanly on Render from commit `1ce38b5`).
+- **Multi-Stage Container (`Dockerfile`):** Node 22 builds the Vite/React/TypeScript SPA (`frontend/dist`), copied into a non-root `python:3.12-slim` image with lean `backend/requirements-prod.txt` (`fastapi`, `uvicorn[standard]`, `pydantic`, `duckdb` — intentionally excluding Anthropic & BigQuery SDKs), pre-built read-only `meridian.duckdb` (`chmod 444`), dynamic `0.0.0.0:${PORT:-8000}` binding, `--workers 1 --limit-concurrency 64`, and `/api/health` check.
+- **Locked Environment Configuration:** `PUBLIC_DEMO_LOCK=true`, `DEMO_MODE=replay`, `ALLOW_LIVE_AI=false`, `ANALYTICS_BACKEND=duckdb`, `COOKIE_SECURE=true`. Zero Anthropic or GCP credentials are provided to Render (`\$0.00` ongoing public-demo cloud/AI spend).
+- **HTTPS Cookie & Isolation Behavior:** Verified live `Set-Cookie: gp_session_id=...; HttpOnly; Max-Age=7200; Path=/; SameSite=lax; Secure` and independent dual-session isolation over HTTPS.
+- **Free-Tier Operational Characteristics:** Render Free provides 512 MB RAM and ~0.1 shared CPU, spins down after ~15 minutes of inactivity (~50–60s cold start on first wake; warm requests observed at ~660–820 ms), and resets ephemeral in-memory visitor sessions upon container restart while preserving read-only DuckDB data and recorded traces.
+

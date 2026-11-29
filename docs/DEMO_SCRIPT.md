@@ -1,5 +1,7 @@
 # GrowthPilot AI — Interview Demonstration Script (3–5 Minutes)
 
+> **Live Hosted Demo URL:** [https://growthpilot-ai-demo.onrender.com](https://growthpilot-ai-demo.onrender.com)  
+> **Pre-Interview Tip (Render Free Tier):** Open the URL ~60 seconds before screen-sharing to wake the container if it has spun down after 15 minutes of inactivity; click **Reset Demo Session** in the sidebar to start cleanly in `draft` state.  
 > **Narrative Arc:** Don't give a feature tour. Walk the interviewer through a single commercial revenue problem at fictional **Meridian Travel Media**—from spotting a revenue gap in SQL, to qualifying an untapped high-intent advertiser with grounded AI, to diagnosing campaign activation drag, evaluating an outbound experiment with statistical discipline, and turning revenue-linked feedback into a prioritized roadmap decision.
 
 ---

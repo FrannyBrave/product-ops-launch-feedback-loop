@@ -62,3 +62,13 @@ Source: [`evals/reports/usage_ledger.json`](../evals/reports/usage_ledger.json) 
 - **Automated Tests:** Legacy Brightline (`tests/test_render.py`) **PASS**; GrowthPilot pytest (`tests/test_growthpilot.py`) **15/15 PASS**; Offline evidence reproduction (`evals/reproduce_evidence.py`) **PASS**.
 - **Interactive Developer UAT (Real Browser):** **6/6 Journeys PASSED** (A–F, including dual-session isolation & SQL injection rejection).
 - **Personal Product Owner UAT:** **6/6 PASSED** (Command Center & Pipeline, AI Demand Generation, Campaign & Media Planning, Growth Experimentation Lab, Product Intelligence, Public Demo & Session Isolation).
+
+---
+
+## 6. Hosted Production Deployment & Browser UAT (`https://growthpilot-ai-demo.onrender.com`)
+
+- **Deployed Commit Verified:** `1ce38b5` on Render Free Web Service (Docker runtime, `autoDeploy: false`).
+- **Deployment Health & Security:** HTTPS `200 OK` (warm load `661 ms` goto / `821 ms` networkIdle; zero 404 assets or console errors), `/api/health` & `/api/meta` confirmed `public_demo_lock: true`, `demo_mode: "replay"`, `live_ai_enabled: false`, `external_messaging_enabled: false`, `analytics_backend: "duckdb"`, `bigquery_manifest.verified_query_count: 10`; HTTPS `Set-Cookie` verified `HttpOnly; Max-Age=7200; Path=/; SameSite=lax; Secure`; SQL injection probe `/api/sql/queries/DROP_TABLE_USERS` returned `404`; direct subpath `/any-subpath` and browser reload returned `200 OK`.
+- **Hosted Interactive Workflows (All 5 Views PASS):** Verified KPI filtering (`$6.03M` → Hotel `$1.48M`/`18.3d`), SQL Inspector BigQuery Sandbox provenance (`Job 77ca395c…`, `Job 8e75a70f…`), recorded Claude Sonnet/Haiku traces (`ACC-001`, `ACC-043`, `REL-2026-11`), green in-session approval transitions with zero external sending, dynamic Media Planner recalculation + Signed-to-Live readiness toggle (`50% → 75%`) + grounded handoff nudge, Experimentation Lab observational causal lock (`EXP-004`) + Wilson 95% CIs (`EXP-002`), Product Intelligence `ESCALATE NOW` (`FB-M012`) + CSV formula neutralization (`'=SUM(1+1)...`) + RICE recalculation (`8.16 → 5.44`).
+- **Dual-Session Isolation & Reset:** Verified two independent HTTPS cookie jars remained fully isolated (`approved_for_export` vs. `draft`), and `POST /api/session/reset` cleanly restored `draft` state.
+
