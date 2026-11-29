@@ -333,18 +333,19 @@ def test_genuine_recorded_claude_traces_and_10_of_10_bigquery_manifest():
     assert releases[0]["provenance"]["trace_verified_sha"] is True
     assert releases[0]["validation_warnings"] == []
 
-    # Historical evidence: all 10 queries executed in BigQuery. Current status: only queries whose SQL and data
-    # hashes still match that evidence count as verified (01 and 09 were corrected in Stage 6).
+    # Stage 4 executed all 10 historical query versions; 01 and 09 were corrected and re-verified in Stage 6.
+    # A query counts as verified only if evidence matches its CURRENT SQL and input-data hashes.
     meta = client.get("/api/meta").json()
     assert meta["bigquery_manifest"]["historical_executed_query_count"] == 10
-    assert meta["bigquery_manifest"]["verified_query_count"] == 8
-    assert meta["bigquery_manifest"]["pending_revalidation_queries"] == [
+    assert meta["bigquery_manifest"]["verified_query_count"] == 10
+    assert meta["bigquery_manifest"]["pending_revalidation_queries"] == []
+    assert meta["bigquery_manifest"]["stage6_revalidated_queries"] == [
         "01_qualified_pipeline_coverage",
         "09_revenue_forecast_scenarios",
     ]
     sql_list = client.get("/api/sql/queries").json()["queries"]
     assert len(sql_list) == 10
-    assert sum(q["bigquery_verified"] for q in sql_list) == 8
+    assert all(q["bigquery_verified"] for q in sql_list)
 
 
 def test_offline_regression_evaluation_gates_pass(tmp_path):

@@ -1,0 +1,100 @@
+{
+  "status": "stage6_revalidation",
+  "verified_at": "2026-11-29T21:36:28.690244+00:00",
+  "gcp_project": "growthpilot-ai-demo",
+  "dataset": "growthpilot_meridian",
+  "location": "US",
+  "input_dataset_sha256": "71e226252a78a8b70c3d7ab266ea1a05657b44d6d7801405d0a387ea542fc0a5",
+  "limits": {
+    "per_query_cap_bytes": 70000000,
+    "additional_aggregate_cap_bytes": 100000000,
+    "lifetime_cap_bytes": 500000000
+  },
+  "dry_run_preflight": {
+    "lifetime_bytes_billed_before": 367001600,
+    "projected_additional_bytes_billed": 83886080,
+    "projected_lifetime_bytes_billed": 450887680,
+    "queries": {
+      "01_qualified_pipeline_coverage": {
+        "sql_sha256": "eab0bb08e45862f7d043a33b1fc8f798f1e3bbfaa344e11e34e55b972175a5da",
+        "dry_run_bytes_processed": 21914,
+        "referenced_tables": [
+          "growthpilot_meridian.advertiser_accounts",
+          "growthpilot_meridian.campaign_delivery_daily",
+          "growthpilot_meridian.campaigns",
+          "growthpilot_meridian.revenue_targets",
+          "growthpilot_meridian.sales_opportunities"
+        ],
+        "projected_bytes_billed": 52428800
+      },
+      "09_revenue_forecast_scenarios": {
+        "sql_sha256": "c4ef45ea222217c7cbfbeb9f82ceff1432e453c28c997439545c29b10c255644",
+        "dry_run_bytes_processed": 11085,
+        "referenced_tables": [
+          "growthpilot_meridian.campaign_delivery_daily",
+          "growthpilot_meridian.revenue_targets",
+          "growthpilot_meridian.sales_opportunities"
+        ],
+        "projected_bytes_billed": 31457280
+      }
+    }
+  },
+  "aggregate_bytes_processed": 32999,
+  "aggregate_bytes_billed": 83886080,
+  "lifetime_bytes_billed_after": 450887680,
+  "all_queries_parity_passed": true,
+  "queries": {
+    "01_qualified_pipeline_coverage": {
+      "job_id": "710712a8-bf71-406b-a778-c796888c43c1",
+      "state": "DONE",
+      "location": "US",
+      "maximum_bytes_billed_enforced": 70000000,
+      "dry_run_bytes_processed": 21914,
+      "projected_bytes_billed": 52428800,
+      "referenced_tables": [
+        "growthpilot_meridian.advertiser_accounts",
+        "growthpilot_meridian.campaign_delivery_daily",
+        "growthpilot_meridian.campaigns",
+        "growthpilot_meridian.revenue_targets",
+        "growthpilot_meridian.sales_opportunities"
+      ],
+      "bytes_processed": 21914,
+      "bytes_billed": 52428800,
+      "duration_ms": 1201.1,
+      "sql_sha256": "eab0bb08e45862f7d043a33b1fc8f798f1e3bbfaa344e11e34e55b972175a5da",
+      "superseded_sql_sha256": "2446ea6465a530f68928e2647ec1ca34a910f4d72dbf63f9b679a258df8d4080",
+      "result_sha256": "546f5a722c4a866ecdff95e0ccca90218df9c7fc5639770df7c96525d24719a2",
+      "row_count": 5,
+      "duckdb_parity": {
+        "parity_match": true,
+        "mismatch_count": 0,
+        "mismatches_sample": []
+      }
+    },
+    "09_revenue_forecast_scenarios": {
+      "job_id": "e3c37336-76b8-4500-8d5d-4e3b2b154918",
+      "state": "DONE",
+      "location": "US",
+      "maximum_bytes_billed_enforced": 47571200,
+      "dry_run_bytes_processed": 11085,
+      "projected_bytes_billed": 31457280,
+      "referenced_tables": [
+        "growthpilot_meridian.campaign_delivery_daily",
+        "growthpilot_meridian.revenue_targets",
+        "growthpilot_meridian.sales_opportunities"
+      ],
+      "bytes_processed": 11085,
+      "bytes_billed": 31457280,
+      "duration_ms": 892.1,
+      "sql_sha256": "c4ef45ea222217c7cbfbeb9f82ceff1432e453c28c997439545c29b10c255644",
+      "superseded_sql_sha256": "aabeab7fdc25c3606fe878575c29b0fb31b52a992f097297e8fadcbe68a67166",
+      "result_sha256": "72c8372ba7e848199f6f5ddd89cb4e8bec8d18f91e49a283b2adca0f09caca60",
+      "row_count": 14,
+      "duckdb_parity": {
+        "parity_match": true,
+        "mismatch_count": 0,
+        "mismatches_sample": []
+      }
+    }
+  }
+}

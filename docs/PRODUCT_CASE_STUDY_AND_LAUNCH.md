@@ -200,7 +200,7 @@ Every decision below explicitly separates synthetic evidence from proposed real-
 ### Explicit Limitations
 1. **Synthetic Data Only:** All 45 advertisers, 80 opportunities, 55 campaigns, and 8 experiments are fictional; no real-world commercial lift has been measured.
 2. **Author-Labeled, Small Benchmarks:** Held-out v2 labels reflect author judgment rather than an independent multi-rater panel. n = 10 per workflow, with 1–2 positive cases for escalation and clarification.
-2a. **Corrected SQL pending cloud re-verification:** queries `01` and `09` changed in Stage 6 and are verified locally only.
+2a. **Corrected SQL re-verified:** queries `01` and `09` changed in Stage 6 and were re-verified in BigQuery Sandbox (0 row differences). Billing-disabled status is inferred from Sandbox characteristics.
 3. **Public Demo Constraints:** Recorded traces replay historical Claude responses only when `input_sha256` matches; non-recorded accounts use deterministic grounded synthesis (never disguised as live Claude); Render Free hosting spins down after 15 minutes idle (~60s cold start) and resets ephemeral in-memory sessions on restart.
 4. **Enterprise Gaps Deferred Beyond MVP:** No SSO/RBAC authentication, no live CRM/ad-server webhooks, no external multi-tenant advertiser portal, and BigQuery Sandbox verification tables expire after 60 days (`2027-01-28`).
 

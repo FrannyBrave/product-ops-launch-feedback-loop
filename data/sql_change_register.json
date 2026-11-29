@@ -1,5 +1,5 @@
 {
-  "purpose": "Register of canonical SQL changes made AFTER the Stage 4 BigQuery Sandbox verification. Historical cloud evidence in data/bigquery_snapshots/ is preserved unchanged and applies only to the superseded SQL versions listed here. Corrected queries are verified against local DuckDB and independent source-record calculations only, and are PENDING renewed BigQuery verification.",
+  "purpose": "Register of canonical SQL changes made AFTER the Stage 4 BigQuery Sandbox verification. Historical cloud evidence in data/bigquery_snapshots/ is preserved unchanged and applies only to the superseded SQL versions listed here. Corrected queries are verified against local DuckDB and independent source-record calculations only, and were re-verified in BigQuery Sandbox in Stage 6 (evidence: data/bigquery_revalidation/stage6/).",
   "historical_evidence_ref": {
     "manifest": "data/bigquery_snapshots/verification_manifest.json",
     "verified_at": "2026-11-29T19:24:40.882609+00:00",
@@ -14,7 +14,15 @@
       "historical_bytes_billed": 52428800,
       "corrected_sql_sha256": "eab0bb08e45862f7d043a33b1fc8f798f1e3bbfaa344e11e34e55b972175a5da",
       "corrected_verification": "local DuckDB + independent pure-Python source-record recomputation (evals/verify_commercial_math.py)",
-      "bigquery_status": "PENDING_RENEWED_VERIFICATION"
+      "bigquery_status": "VERIFIED_STAGE6_REVALIDATION",
+      "stage6_revalidation": {
+        "job_id": "710712a8-bf71-406b-a778-c796888c43c1",
+        "verified_at": "2026-11-29T21:36:28.690244+00:00",
+        "bytes_billed": 52428800,
+        "result_sha256": "546f5a722c4a866ecdff95e0ccca90218df9c7fc5639770df7c96525d24719a2",
+        "duckdb_parity_match": true,
+        "evidence": "data/bigquery_revalidation/stage6/01_qualified_pipeline_coverage.json"
+      }
     },
     "09_revenue_forecast_scenarios": {
       "finding": "Stage 6 F-07",
@@ -24,7 +32,15 @@
       "historical_bytes_billed": 31457280,
       "corrected_sql_sha256": "c4ef45ea222217c7cbfbeb9f82ceff1432e453c28c997439545c29b10c255644",
       "corrected_verification": "local DuckDB + independent pure-Python source-record recomputation (evals/verify_commercial_math.py)",
-      "bigquery_status": "PENDING_RENEWED_VERIFICATION"
+      "bigquery_status": "VERIFIED_STAGE6_REVALIDATION",
+      "stage6_revalidation": {
+        "job_id": "e3c37336-76b8-4500-8d5d-4e3b2b154918",
+        "verified_at": "2026-11-29T21:36:28.690244+00:00",
+        "bytes_billed": 31457280,
+        "result_sha256": "72c8372ba7e848199f6f5ddd89cb4e8bec8d18f91e49a283b2adca0f09caca60",
+        "duckdb_parity_match": true,
+        "evidence": "data/bigquery_revalidation/stage6/09_revenue_forecast_scenarios.json"
+      }
     }
   }
 }

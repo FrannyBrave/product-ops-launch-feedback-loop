@@ -4,7 +4,7 @@ This log covers the remediation of findings F-01 to F-21 from the Stage 6 indepe
 product review. Scope: correctness and publication readiness. No new features were added.
 
 **Constraints observed:**
-- No paid Claude calls, no BigQuery requests, and no cloud billing changes.
+- No paid Claude calls and no cloud billing changes. The only BigQuery requests were the separately authorized Stage 6 re-verification of queries `01` and `09` (see [`BIGQUERY_REVALIDATION_PLAN.md`](BIGQUERY_REVALIDATION_PLAN.md) §7).
 - Every preserved Stage 4 artifact is byte-identical to `eb5d859`, checked by `python -m evals.verify_frozen_artifacts` against `evals/frozen_artifact_hashes.json`.
 - **The hosted Render demo still runs the pre-remediation commit `1ce38b5`.** It must be redeployed manually and retested before the hosted app can be called fixed.
 
@@ -31,32 +31,46 @@ product review. Scope: correctness and publication readiness. No new features we
 | F-17 Eval code | **Fixed** | Dynamic denominators in `reproduce_evidence.py`; genuine schema validation (`backend/ai/schema_check.py`, applied to live calls and recorded traces); invalid dev dataset reference fixed; `scoring_v2.py` for future runs; unrecoverable historical outputs disclosed (errata E-5). The hash-bound `run_stage4_live_eval.py` is unchanged. |
 | F-18 Dependencies | **Fixed** | `backend/requirements*.txt` pinned to the tested versions, with `python-dotenv` listed. OSV.dev batch scan of all 58 installed Python packages: **0 advisories**. `npm audit`: **0** (prod and dev). Pinned runtime packages have Python 3.12 Linux wheels (PyPI metadata check). The root `requirements.txt` (legacy Brightline) is left unchanged. |
 | F-19 Tests rewriting evidence | **Fixed** | `run_evaluation(out_dir=…)` writes to `tmp_path` in tests. A test asserts the tracked report hash is unchanged. The working tree was clean of evidence changes after every run. |
-| F-20 Runtime badge check | **Fixed** | `verification_status()` re-hashes SQL and input CSVs at runtime. Modified SQL shows "Corrected Query — Pending Renewed BigQuery Verification". `data/sql_change_register.json` records superseded and corrected hashes. |
-| F-21 Housekeeping | **Fixed / deferred** | `tsconfig.tsbuildinfo` untracked and ignored; `apiFetch` header merge fixed; unsourced market statistics removed; stored vs. computed ICP tiers returned and documented; security headers (CSP etc.) added; API docs disabled when locked. **Deferred:** commit-author metadata (no history rewrite, by instruction), screenshot refresh (to do after redeploy), rate limiting by client IP (in-memory, per instance; not practical behind a shared proxy without trusted headers). |
+| F-20 Runtime badge check | **Fixed + re-verified** | `verification_status()` re-hashes SQL and input CSVs at runtime against both the Stage 4 manifest and the Stage 6 revalidation manifest. Any edited query shows "Pending Renewed BigQuery Verification". `01`/`09` were re-verified in BigQuery (jobs `710712a8…`, `e3c37336…`). **10/10 currently verified.** |
+| F-21 Housekeeping | **Fixed / deferred** | `tsconfig.tsbuildinfo` untracked and ignored (**correction:** the removal was accidentally unstaged before commit `5c3e662`, so the file stayed tracked until the revalidation commit); `apiFetch` header merge fixed; unsourced market statistics removed; stored vs. computed ICP tiers returned and documented; security headers (CSP etc.) added; API docs disabled when locked. **Deferred:** commit-author metadata (no history rewrite, by instruction), screenshot refresh (to do after redeploy), rate limiting by client IP (in-memory, per instance; not practical behind a shared proxy without trusted headers). |
 
-## Verification results (local, 2026-11-29)
+## Verification results (local, after BigQuery re-verification, 2026-11-29)
 
 | Check | Result |
 |---|---|
-| `pytest -q tests/` | **58 passed**: 15 `test_growthpilot.py` + 2 `test_render.py` + 41 `test_stage6_remediation.py` |
+| `pytest -q tests/` | **61 passed**: 15 `test_growthpilot.py` + 2 `test_render.py` + 44 `test_stage6_remediation.py` |
 | `python tests/test_render.py` (legacy Brightline) | All tests passed |
 | `python -m evals.verify_commercial_math` | **9/9** independent checks pass |
-| `python -m evals.verify_frozen_artifacts` | **40/40** preserved files intact |
-| `python -m evals.reproduce_evidence` | Pass (ledger 40 attempts / \$0.432458; historical manifest intact; 8/10 current, 2 pending; post-hoc review reproducible) |
+| `python -m evals.verify_frozen_artifacts` | **40/40** preserved files intact (inventory below) |
+| `python -m evals.verify_bigquery_evidence` | Consistent; 10/10 currently verified; lifetime 450,887,680 B ≤ 500 MB |
+| `python -m evals.reproduce_evidence` | Pass (ledger 40 attempts / \$0.432458; both manifests consistent; post-hoc review reproducible) |
 | `python -m evals.run_eval --mode replay --out-dir …` | All gates pass; 2 documented fixture supersessions applied |
 | `tsc --noEmit` / `vite build` | Pass / pass |
 | Credential scan of changed and new files | No secrets; `.env` ignored |
-| Local browser check (uvicorn, locked env) | All five views render; Q4 coverage 0.15x/0.21x; Hotel filter 20 closed deals; 0 Scale verdicts; approval persists across reload; HttpOnly cookie hidden from JS; reset returns to draft; capped media plan shows deliverable/unspendable spend; release provenance badge shown; no console errors |
+| Tracked artifacts after tests | Unchanged (`git status` clean apart from intended edits) |
 
-## Corrected SQL needing BigQuery re-verification
+## Preserved historical artifact inventory (40 files, `evals/frozen_artifact_hashes.json`)
 
-`01_qualified_pipeline_coverage` and `09_revenue_forecast_scenarios`. See
-[`BIGQUERY_REVALIDATION_PLAN.md`](BIGQUERY_REVALIDATION_PLAN.md) (~84 MB estimated, 70 MB per-query cap,
-100 MB aggregate cap, non-destructive output directory).
+| Group | Files |
+|---|---|
+| Stage 4 evaluation datasets | `evals/datasets/stage4_dev_set.json`, `stage4_frozen_heldout_v2.json`, plus the Stage 3 fixture `heldout_ground_truth.json` (3) |
+| Frozen config and hash-bound scorer | `evals/frozen_stage4_config.json`, `evals/run_stage4_live_eval.py` (2) |
+| Evaluation reports and ledger | `evals/reports/stage4_dev_run1.json`, `stage4_dev_run2.json`, `stage4_heldout_final.json`, `eval_heldout_replay.json`, `usage_ledger.json` (5) |
+| Recorded traces | `data/recorded_traces/demo_traces.json` (1) |
+| Stage 4 BigQuery evidence | `data/bigquery_snapshots/` 10 snapshots + `verification_manifest.json` (11) |
+| Synthetic input data | 17 `data/meridian/csv/*.csv` + `data/meridian/shipped_releases.json` (18) |
+
+**40 vs. 41 reconciliation:** the pre-remediation working baseline (scratch hash list) had 41 entries. The extra
+one was `evals/benchmark_config.json`, the **Stage 3** benchmark config. It was intentionally edited in Stage 6
+(F-17: its `dev` split pointed to a file that never existed) and is therefore not a preserved artifact. None of
+the 40 preserved files changed (byte-identical to `eb5d859`, also checked against `git show eb5d859:<path>`).
+The Stage 6 revalidation evidence is new and stored separately; it is checked by `evals/verify_bigquery_evidence.py`.
 
 ## Residual limitations
 
-- Session state is in memory on one free instance. It is lost on restart, and a flood from many sources can exhaust the new-session budget (users then get HTTP 429).
-- Benchmarks are tiny and author-labelled. The historical held-out run used the provider-default temperature and cannot be reproduced exactly.
-- Several historical outputs (outreach text, held-out release text) were never saved and cannot be re-verified.
+- **Not yet deployed:** Render still runs `1ce38b5`. The corrected application has not been deployed or tested on the hosted service.
+- Billing-disabled status is inferred from Sandbox characteristics; the Cloud Billing API is not enabled, so billing account state can't be read directly.
+- Session state is in memory on one free instance. It is lost on restart, and a flood from many sources can exhaust the new-session budget (HTTP 429).
+- Benchmarks are tiny and author-labelled. The historical held-out run used the provider-default temperature and cannot be reproduced exactly; several historical outputs were never saved.
 - No multiple-comparison, sequential or SRM-robust allocation methods beyond what is documented.
+- BigQuery Sandbox tables expire on 2027-01-28; later re-verification would need a reload.

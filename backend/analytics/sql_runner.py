@@ -23,6 +23,7 @@ DUCKDB_PATH = ROOT_DIR / "data" / "meridian" / "meridian.duckdb"
 MANIFEST_PATH = ROOT_DIR / "data" / "bigquery_snapshots" / "verification_manifest.json"
 CSV_DIR = ROOT_DIR / "data" / "meridian" / "csv"
 SQL_CHANGE_REGISTER_PATH = ROOT_DIR / "data" / "sql_change_register.json"
+REVALIDATION_MANIFEST_PATH = ROOT_DIR / "data" / "bigquery_revalidation" / "stage6" / "revalidation_manifest.json"
 
 QUERY_CATALOG: dict[str, dict[str, str]] = {
     "01_qualified_pipeline_coverage": {
@@ -131,6 +132,13 @@ def load_verification_manifest() -> dict[str, Any]:
     return {"status": "pending_stage4_live_verification", "queries": {}}
 
 
+def load_revalidation_manifest() -> dict[str, Any]:
+    """Stage 6 BigQuery re-verification evidence for corrected queries (separate from Stage 4 evidence)."""
+    if REVALIDATION_MANIFEST_PATH.exists():
+        return json.loads(REVALIDATION_MANIFEST_PATH.read_text(encoding="utf-8"))
+    return {"queries": {}}
+
+
 def load_sql_change_register() -> dict[str, Any]:
     if SQL_CHANGE_REGISTER_PATH.exists():
         return json.loads(SQL_CHANGE_REGISTER_PATH.read_text(encoding="utf-8"))
@@ -148,40 +156,74 @@ def current_input_dataset_sha256() -> str:
     return hashlib.sha256(json.dumps(digests, sort_keys=True, default=str).encode("utf-8")).hexdigest()
 
 
-def verification_status(query_id: str, manifest: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Runtime check: historical BigQuery parity applies ONLY if the SQL text and input data are unchanged."""
-    manifest = manifest if manifest is not None else load_verification_manifest()
-    bq_meta = manifest.get("queries", {}).get(query_id)
-    current_sql_sha = sql_sha256(query_id)
-    historical_ok = bool(
-        bq_meta and bq_meta.get("state") == "DONE" and bq_meta.get("duckdb_parity", {}).get("parity_match") is True
+def _evidence_ok(meta: dict[str, Any] | None, evidence_input_sha: str | None, current_sql_sha: str, current_data_sha: str) -> bool:
+    return bool(
+        meta
+        and meta.get("state") == "DONE"
+        and meta.get("duckdb_parity", {}).get("parity_match") is True
+        and meta.get("sql_sha256") == current_sql_sha
+        and evidence_input_sha == current_data_sha
     )
-    sql_match = bool(bq_meta) and bq_meta.get("sql_sha256") == current_sql_sha
-    data_match = manifest.get("input_dataset_sha256") == current_input_dataset_sha256()
-    if not bq_meta:
-        status = "unverified"
-    elif historical_ok and sql_match and data_match:
-        status = "verified_current"
-    elif not sql_match:
-        status = "pending_revalidation_sql_changed"
-    elif not data_match:
-        status = "pending_revalidation_data_changed"
+
+
+def verification_status(
+    query_id: str,
+    manifest: dict[str, Any] | None = None,
+    revalidation: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Runtime check: a query is verified only if some BigQuery evidence matches the CURRENT SQL text and input data.
+
+    Evidence sources, checked in order: Stage 4 historical manifest, then the Stage 6 revalidation manifest.
+    Modified SQL matches neither, so it can never inherit a stale badge.
+    """
+    manifest = manifest if manifest is not None else load_verification_manifest()
+    revalidation = revalidation if revalidation is not None else load_revalidation_manifest()
+    hist_meta = manifest.get("queries", {}).get(query_id)
+    reval_meta = revalidation.get("queries", {}).get(query_id)
+    current_sql_sha = sql_sha256(query_id)
+    current_data_sha = current_input_dataset_sha256()
+
+    hist_ok = _evidence_ok(hist_meta, manifest.get("input_dataset_sha256"), current_sql_sha, current_data_sha)
+    reval_ok = _evidence_ok(reval_meta, revalidation.get("input_dataset_sha256"), current_sql_sha, current_data_sha)
+    known_data = {manifest.get("input_dataset_sha256"), revalidation.get("input_dataset_sha256")}
+    if hist_ok:
+        status, source, current = "verified_current", "stage4_historical", hist_meta
+    elif reval_ok:
+        status, source, current = "verified_current", "stage6_revalidation", reval_meta
+    elif not hist_meta and not reval_meta:
+        status, source, current = "unverified", None, None
+    elif current_data_sha not in known_data:
+        status, source, current = "pending_revalidation_data_changed", None, None
     else:
-        status = "historical_execution_not_verified"
+        status, source, current = "pending_revalidation_sql_changed", None, None
+    verified_at = None
+    if source == "stage4_historical":
+        verified_at = manifest.get("verified_at")
+    elif source == "stage6_revalidation":
+        verified_at = revalidation.get("verified_at")
     return {
         "status": status,
+        "evidence_source": source,
         "current_sql_sha256": current_sql_sha,
-        "historical_sql_sha256": bq_meta.get("sql_sha256") if bq_meta else None,
-        "sql_hash_matches_historical": sql_match,
-        "input_data_hash_matches_historical": data_match,
-        "historical_job_id": bq_meta.get("job_id") if bq_meta else None,
-        "historical_state": bq_meta.get("state") if bq_meta else None,
+        "verified_job_id": current.get("job_id") if current else None,
+        "verified_at": verified_at,
+        "historical_sql_sha256": hist_meta.get("sql_sha256") if hist_meta else None,
+        "sql_hash_matches_historical": bool(hist_meta) and hist_meta.get("sql_sha256") == current_sql_sha,
+        "input_data_hash_matches_historical": manifest.get("input_dataset_sha256") == current_data_sha,
+        "historical_job_id": hist_meta.get("job_id") if hist_meta else None,
+        "historical_state": hist_meta.get("state") if hist_meta else None,
+        "revalidation_job_id": reval_meta.get("job_id") if reval_meta else None,
     }
 
 
 def _engine_badge(vstatus: dict[str, Any]) -> str:
     job = (vstatus.get("historical_job_id") or "")[:8]
     status = vstatus["status"]
+    if status == "verified_current" and vstatus.get("evidence_source") == "stage6_revalidation":
+        return (
+            "DuckDB Local SQL (Corrected Query — Matches Stage 6 BigQuery Sandbox Re-verification, Job "
+            f"{(vstatus.get('verified_job_id') or '')[:8]}…; SQL & data hashes re-checked)"
+        )
     if status == "verified_current":
         return f"DuckDB Local SQL (Matches Historical BigQuery Sandbox Result — Job {job}…; SQL & data hashes re-checked)"
     if status == "pending_revalidation_sql_changed":
@@ -222,7 +264,8 @@ class AnalyticsRunner:
                 "verification": vstatus,
                 "sql_change_record": register.get(qid),
                 "bigquery_state": vstatus["historical_state"] or "UNVERIFIED",
-                "bigquery_job_id": vstatus["historical_job_id"],
+                "bigquery_job_id": vstatus["verified_job_id"] or vstatus["historical_job_id"],
+                "verification_evidence_source": vstatus["evidence_source"],
                 "engine_badge": _engine_badge(vstatus),
             })
         return result

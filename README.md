@@ -4,7 +4,7 @@
 
 > **Live Public Demo:** **[https://growthpilot-ai-demo.onrender.com](https://growthpilot-ai-demo.onrender.com)** *(Hosted on Render Free Web Service — zero visitor API keys, read-only DuckDB + SHA-256-bound recorded Claude traces; allow ~50–60s cold start if waking from 15-min inactivity).*  
 > **Synthetic Portfolio Project Disclosure:** GrowthPilot AI is an independent concept product built around **Meridian Travel Media (MTM)**, a fictional B2B travel commerce media network. All advertiser accounts, contacts, buying signals, pipeline deals, campaigns, experiments, and revenue figures are 100% synthetic (`seed=42`). No real advertisers, commercial pilot results, or realized business revenue are claimed. **Not affiliated with Hopper or any real advertiser.**  
-> **Stage 6 Independent Review Remediation:** Corrected Q4 pipeline coverage, experiment statistics, forecast terminology, dashboard filtering, session security, and evaluation claims. Two corrected SQL queries (`01`, `09`) are **pending renewed BigQuery verification**; historical cloud evidence is preserved unchanged. See [`docs/STAGE6_REMEDIATION.md`](docs/STAGE6_REMEDIATION.md) and [`docs/EVALUATION_ERRATA.md`](docs/EVALUATION_ERRATA.md).  
+> **Stage 6 Independent Review Remediation:** Corrected Q4 pipeline coverage, experiment statistics, forecast terminology, dashboard filtering, session security, and evaluation claims. The two corrected SQL queries (`01`, `09`) were **re-verified in BigQuery Sandbox** (separate Stage 6 evidence); the original Stage 4 cloud evidence is preserved unchanged. See [`docs/STAGE6_REMEDIATION.md`](docs/STAGE6_REMEDIATION.md) and [`docs/EVALUATION_ERRATA.md`](docs/EVALUATION_ERRATA.md).  
 > **Legacy Foundation Preserved:** Evolved from the original Product Ops CLI project ("Brightline"), whose complete documentation, scripts, fixtures, and offline tests remain intact ([Legacy Brightline README](docs/LEGACY_BRIGHTLINE_README.md) · [Process Design](process/launch-and-feedback-loop.md)).
 
 **Author & Product Owner:** Francesca Djoufack · [github.com/FrannyBrave](https://github.com/FrannyBrave)
@@ -59,7 +59,7 @@ flowchart LR
     API --> AI["Bounded AI Service\n(Replay Traces Default | Opt-in Live Claude)"]
     API --> SQL["Allowlisted SQL Runner\n(10 Canonical BigQuery Standard SQL Queries)"]
     SQL --> DDB[("Read-Only DuckDB\nPublic Demo Engine")]
-    SQL -. "Stage 4 Sandbox Evidence\n(8/10 current · 2 pending re-verification)" .-> BQ[("Google BigQuery Sandbox\ngrowthpilot_meridian")]
+    SQL -. "Sandbox Evidence: Stage 4 (8) +\nStage 6 re-verification (01, 09)" .-> BQ[("Google BigQuery Sandbox\ngrowthpilot_meridian")]
     AI --> TR[("Recorded Claude Traces\nSHA-256 Input-Bound (4 served)")]
 ```
 
@@ -85,8 +85,10 @@ All evidence below is reproducible offline at **\$0.00 cost** via `python -m eva
 |---|---|
 | Synthetic Commercial Dataset | **17 relational tables**, **2,282 rows** (`seed=42`) |
 | Historical BigQuery Sandbox Execution (Stage 4) | **10/10 canonical queries executed** (`growthpilot_meridian`, US); `161,045 B` processed, **`367,001,600 B`** metered bytes billed (< `500 MB` aggregate limit; original `50 MB` cap rejections on 3 queries preserved alongside the authorized `70 MB` override). Job IDs in [`docs/BIGQUERY_VERIFICATION.md`](docs/BIGQUERY_VERIFICATION.md). |
-| Current BigQuery Verification Status (runtime SQL + data hash check) | **8/10 current** · `01_qualified_pipeline_coverage` and `09_revenue_forecast_scenarios` were corrected in Stage 6 and are **pending renewed BigQuery verification** ([plan](docs/BIGQUERY_REVALIDATION_PLAN.md)). |
-| Historical BigQuery vs. DuckDB Parity | 0 row differences across the 10 historical query versions (`1e-4` tolerance) |
+| Stage 6 BigQuery Re-verification (corrected `01`, `09`) | Jobs `710712a8-bf71-406b-a778-c796888c43c1` and `e3c37336-76b8-4500-8d5d-4e3b2b154918`: 0 row differences vs. DuckDB, outputs match independent source-record recomputation. **83,886,080 B** additional metered bytes (≤ 100 MB authorization). Evidence: [`data/bigquery_revalidation/stage6/`](data/bigquery_revalidation/stage6/). |
+| Current BigQuery Verification Status (runtime SQL + data hash check) | **10/10 current**: 8 by Stage 4 evidence, 2 by Stage 6 re-verification. Editing any query's SQL removes its verified badge. |
+| Cumulative Verification Metered Bytes | **450,887,680 B** (367,001,600 Stage 4 + 83,886,080 Stage 6) — below the 500 MB lifetime authorization |
+| BigQuery vs. DuckDB Parity | 0 row differences for the 10 Stage 4 query versions and the 2 Stage 6 corrected versions (`1e-4` tolerance; Stage 6 also 0 at `1e-9`) |
 | Independent Commercial Math Checks | **9/9 PASS** (pure-Python recomputation from raw CSVs, incl. corrected Q4 coverage, forecast separation, and published statistical reference values) |
 | Automated Regression Suites | GrowthPilot pytest (`tests/test_growthpilot.py` + `tests/test_stage6_remediation.py`) · Legacy Brightline (`tests/test_render.py`) · frozen-artifact hash check · `tsc` + `vite build` — see [`docs/STAGE6_REMEDIATION.md`](docs/STAGE6_REMEDIATION.md) for current counts |
 | Historical Claude API Usage Ledger | **40 / 200** Stage 4 attempts · **`\$0.4325 / \$5.00`** estimated historical spend · **\$0.00 ongoing public-demo API expenditure** |
@@ -178,6 +180,6 @@ docker run --rm -p 8000:8000 -e COOKIE_SECURE=false growthpilot-ai-demo
 - **Synthetic Data & No Real Pilot:** All 45 advertisers, commercial metrics, and media forecasts are synthetic; no real advertisers, booked meetings, or measured revenue growth are claimed.
 - **Author-Labeled, Small Benchmarks:** Held-out v2 labels reflect author judgment (no external expert validation); n = 10 per workflow with tiny positive classes for escalation (1) and clarification (2). Results do not generalize to production performance.
 - **Statistics:** No multiple-comparison correction across the experiment registry; the sample-ratio check assumes 1:1 allocation; fixed-horizon tests only (no sequential correction).
-- **Corrected SQL Pending Cloud Re-verification:** Queries `01` and `09` were corrected after the Stage 4 BigQuery run and are verified locally (DuckDB + independent Python) only.
+- **BigQuery Sandbox Billing Evidence:** Billing status is inferred from Sandbox characteristics (forced 60-day table expiration; Cloud Billing API not enabled → HTTP 403). It was not read from a billing account.
 - **Media Forecasts:** Scenario projections reflect synthetic historical segment benchmarks and are explicitly **not guaranteed advertising outcomes**.
 - **Public Demo Constraints:** Replay mode serves recorded historical Claude traces (`ACC-001`, `ACC-002`, `ACC-043`, `REL-2026-11`; the recorded feedback-triage trace is not served) where `input_sha256` matches, and deterministic grounded synthesis elsewhere; Render Free hosting spins down after ~15 minutes of inactivity (~60s cold start) and clears ephemeral in-memory visitor sessions on restart; BigQuery Sandbox verification tables expire after 60 days; enterprise SSO/RBAC and live CRM/ad-server integrations are out of MVP scope.

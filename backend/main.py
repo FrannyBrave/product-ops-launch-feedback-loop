@@ -19,7 +19,12 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend.ai.service import AIService, is_public_demo_locked
-from backend.analytics.sql_runner import AnalyticsRunner, load_sql_change_register, load_verification_manifest
+from backend.analytics.sql_runner import (
+    AnalyticsRunner,
+    load_revalidation_manifest,
+    load_sql_change_register,
+    load_verification_manifest,
+)
 from backend.engines.experiments import CI_METHODS, PLANNING_MDE_ABS, analyze_experiment
 from backend.engines.icp_scorer import ICPWeights, score_account_icp
 from backend.engines.media_planner import PLACEMENT_MULTIPLIERS, simulate_media_plan
@@ -191,9 +196,10 @@ def get_meta() -> dict[str, Any]:
             "verified_at": manifest.get("verified_at"),
             "dataset": manifest.get("dataset"),
             "historical_executed_query_count": sum(1 for v in manifest.get("queries", {}).values() if v.get("state") == "DONE"),
+            "stage6_revalidated_queries": sorted(load_revalidation_manifest().get("queries", {}).keys()),
             "verified_query_count": sum(1 for v in query_status.values() if v == "verified_current"),
             "pending_revalidation_queries": sorted(q for q, v in query_status.items() if v.startswith("pending_revalidation")),
-            "note": "Historical Stage 4 cloud evidence. A query counts as currently verified only if its SQL text and input data hashes still match that evidence.",
+            "note": "A query counts as currently verified only if its SQL text and input data hashes match Stage 4 historical or Stage 6 re-verification evidence.",
         },
         "session_model": "Anonymous server-issued demo session (HttpOnly cookie). Not user authentication.",
     }

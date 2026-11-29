@@ -1,0 +1,156 @@
+[
+  {
+    "month_ym": "2026-01",
+    "quarter": "2026-Q1",
+    "within_target_period": true,
+    "target_revenue_usd": 545600.0,
+    "delivered_media_spend_usd": 0.0,
+    "delivered_attainment_rate": 0.0,
+    "open_opps_closing": 0,
+    "unweighted_open_bookings_usd": 0.0,
+    "weighted_open_bookings_usd": 0.0
+  },
+  {
+    "month_ym": "2026-02",
+    "quarter": "2026-Q1",
+    "within_target_period": true,
+    "target_revenue_usd": 564200.0,
+    "delivered_media_spend_usd": 267973.84,
+    "delivered_attainment_rate": 0.475,
+    "open_opps_closing": 0,
+    "unweighted_open_bookings_usd": 0.0,
+    "weighted_open_bookings_usd": 0.0
+  },
+  {
+    "month_ym": "2026-03",
+    "quarter": "2026-Q1",
+    "within_target_period": true,
+    "target_revenue_usd": 582800.0,
+    "delivered_media_spend_usd": 550296.52,
+    "delivered_attainment_rate": 0.9442,
+    "open_opps_closing": 0,
+    "unweighted_open_bookings_usd": 0.0,
+    "weighted_open_bookings_usd": 0.0
+  },
+  {
+    "month_ym": "2026-04",
+    "quarter": "2026-Q2",
+    "within_target_period": true,
+    "target_revenue_usd": 601400.0,
+    "delivered_media_spend_usd": 644213.88,
+    "delivered_attainment_rate": 1.0712,
+    "open_opps_closing": 0,
+    "unweighted_open_bookings_usd": 0.0,
+    "weighted_open_bookings_usd": 0.0
+  },
+  {
+    "month_ym": "2026-05",
+    "quarter": "2026-Q2",
+    "within_target_period": true,
+    "target_revenue_usd": 620000.0,
+    "delivered_media_spend_usd": 879398.36,
+    "delivered_attainment_rate": 1.4184,
+    "open_opps_closing": 0,
+    "unweighted_open_bookings_usd": 0.0,
+    "weighted_open_bookings_usd": 0.0
+  },
+  {
+    "month_ym": "2026-06",
+    "quarter": "2026-Q2",
+    "within_target_period": true,
+    "target_revenue_usd": 638600.0,
+    "delivered_media_spend_usd": 871105.54,
+    "delivered_attainment_rate": 1.3641,
+    "open_opps_closing": 0,
+    "unweighted_open_bookings_usd": 0.0,
+    "weighted_open_bookings_usd": 0.0
+  },
+  {
+    "month_ym": "2026-07",
+    "quarter": "2026-Q3",
+    "within_target_period": true,
+    "target_revenue_usd": 657200.0,
+    "delivered_media_spend_usd": 933510.38,
+    "delivered_attainment_rate": 1.4204,
+    "open_opps_closing": 0,
+    "unweighted_open_bookings_usd": 0.0,
+    "weighted_open_bookings_usd": 0.0
+  },
+  {
+    "month_ym": "2026-08",
+    "quarter": "2026-Q3",
+    "within_target_period": true,
+    "target_revenue_usd": 675800.0,
+    "delivered_media_spend_usd": 773053.75,
+    "delivered_attainment_rate": 1.1439,
+    "open_opps_closing": 0,
+    "unweighted_open_bookings_usd": 0.0,
+    "weighted_open_bookings_usd": 0.0
+  },
+  {
+    "month_ym": "2026-09",
+    "quarter": "2026-Q3",
+    "within_target_period": true,
+    "target_revenue_usd": 694400.0,
+    "delivered_media_spend_usd": 542083.93,
+    "delivered_attainment_rate": 0.7807,
+    "open_opps_closing": 0,
+    "unweighted_open_bookings_usd": 0.0,
+    "weighted_open_bookings_usd": 0.0
+  },
+  {
+    "month_ym": "2026-10",
+    "quarter": "2026-Q4",
+    "within_target_period": true,
+    "target_revenue_usd": 713000.0,
+    "delivered_media_spend_usd": 412844.46,
+    "delivered_attainment_rate": 0.579,
+    "open_opps_closing": 0,
+    "unweighted_open_bookings_usd": 0.0,
+    "weighted_open_bookings_usd": 0.0
+  },
+  {
+    "month_ym": "2026-11",
+    "quarter": "2026-Q4",
+    "within_target_period": true,
+    "target_revenue_usd": 731600.0,
+    "delivered_media_spend_usd": 153525.56,
+    "delivered_attainment_rate": 0.2098,
+    "open_opps_closing": 0,
+    "unweighted_open_bookings_usd": 0.0,
+    "weighted_open_bookings_usd": 0.0
+  },
+  {
+    "month_ym": "2026-12",
+    "quarter": "2026-Q4",
+    "within_target_period": true,
+    "target_revenue_usd": 750200.0,
+    "delivered_media_spend_usd": 0.0,
+    "delivered_attainment_rate": 0.0,
+    "open_opps_closing": 2,
+    "unweighted_open_bookings_usd": 340000.0,
+    "weighted_open_bookings_usd": 246000.0
+  },
+  {
+    "month_ym": "2027-01",
+    "quarter": null,
+    "within_target_period": false,
+    "target_revenue_usd": null,
+    "delivered_media_spend_usd": 0.0,
+    "delivered_attainment_rate": null,
+    "open_opps_closing": 11,
+    "unweighted_open_bookings_usd": 1563000.0,
+    "weighted_open_bookings_usd": 860700.0
+  },
+  {
+    "month_ym": "2027-02",
+    "quarter": null,
+    "within_target_period": false,
+    "target_revenue_usd": null,
+    "delivered_media_spend_usd": 0.0,
+    "delivered_attainment_rate": null,
+    "open_opps_closing": 1,
+    "unweighted_open_bookings_usd": 88000.0,
+    "weighted_open_bookings_usd": 52800.0
+  }
+]

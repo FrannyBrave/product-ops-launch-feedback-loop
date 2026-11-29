@@ -479,27 +479,72 @@ def test_f19_frozen_artifacts_intact():
 def test_f20_modified_sql_loses_verified_badge(monkeypatch, tmp_path):
     sql_copy = tmp_path / "sql"
     shutil.copytree(ROOT / "sql/bigquery", sql_copy)
-    assert verification_status("02_funnel_stage_conversion")["status"] == "verified_current"
-    (sql_copy / "02_funnel_stage_conversion.sql").write_text((sql_copy / "02_funnel_stage_conversion.sql").read_text() + "\n-- edited\n")
     monkeypatch.setattr(sql_runner, "SQL_DIR", sql_copy)
-    vs = verification_status("02_funnel_stage_conversion")
-    assert vs["status"] == "pending_revalidation_sql_changed"
-    res = AnalyticsRunner(backend="duckdb").execute_allowlisted("02_funnel_stage_conversion")
-    assert "Pending Renewed BigQuery Verification" in res["engine_badge"]
+    # Unchanged copies stay verified (historical for 02, Stage 6 re-verification for 01)
+    assert verification_status("02_funnel_stage_conversion")["evidence_source"] == "stage4_historical"
+    assert verification_status("01_qualified_pipeline_coverage")["evidence_source"] == "stage6_revalidation"
+    for qid in ("02_funnel_stage_conversion", "01_qualified_pipeline_coverage"):
+        (sql_copy / f"{qid}.sql").write_text((sql_copy / f"{qid}.sql").read_text() + "\n-- edited\n")
+        vs = verification_status(qid)
+        assert vs["status"] == "pending_revalidation_sql_changed" and vs["evidence_source"] is None
+        res = AnalyticsRunner(backend="duckdb").execute_allowlisted(qid)
+        assert "Pending Renewed BigQuery Verification" in res["engine_badge"]
 
 
-def test_f20_corrected_queries_recorded_with_original_and_new_hashes():
+def test_f20_restoring_superseded_sql_reuses_only_historical_evidence(monkeypatch, tmp_path):
+    sql_copy = tmp_path / "sql"
+    shutil.copytree(ROOT / "sql/bigquery", sql_copy)
+    old = subprocess.run(["git", "show", "eb5d859:sql/bigquery/01_qualified_pipeline_coverage.sql"], cwd=ROOT, capture_output=True, text=True).stdout
+    (sql_copy / "01_qualified_pipeline_coverage.sql").write_text(old)
+    monkeypatch.setattr(sql_runner, "SQL_DIR", sql_copy)
+    vs = verification_status("01_qualified_pipeline_coverage")
+    assert vs["evidence_source"] == "stage4_historical" and vs["verified_job_id"].startswith("77ca395c")
+
+
+def test_f20_corrected_queries_recorded_and_revalidated():
     register = json.loads((ROOT / "data/sql_change_register.json").read_text())["changes"]
     manifest = json.loads((ROOT / "data/bigquery_snapshots/verification_manifest.json").read_text())
+    reval = json.loads((ROOT / "data/bigquery_revalidation/stage6/revalidation_manifest.json").read_text())
     assert set(register) == {"01_qualified_pipeline_coverage", "09_revenue_forecast_scenarios"}
     for qid, rec in register.items():
         assert rec["superseded_sql_sha256"] == manifest["queries"][qid]["sql_sha256"]
-        assert rec["corrected_sql_sha256"] == verification_status(qid)["current_sql_sha256"]
-        assert rec["bigquery_status"] == "PENDING_RENEWED_VERIFICATION"
-        assert verification_status(qid)["status"] == "pending_revalidation_sql_changed"
-    # Corrected SQL still translates cleanly for local DuckDB execution
+        assert rec["corrected_sql_sha256"] == verification_status(qid)["current_sql_sha256"] == reval["queries"][qid]["sql_sha256"]
+        assert rec["bigquery_status"] == "VERIFIED_STAGE6_REVALIDATION"
+        assert rec["stage6_revalidation"]["job_id"] == reval["queries"][qid]["job_id"]
+        vs = verification_status(qid)
+        assert vs["status"] == "verified_current" and vs["evidence_source"] == "stage6_revalidation"
+        assert vs["historical_job_id"] == manifest["queries"][qid]["job_id"]  # historical evidence retained
     for qid in register:
         assert "DATE_DIFF(" not in translate_bigquery_to_duckdb((ROOT / f"sql/bigquery/{qid}.sql").read_text()).upper().replace("DATE_DIFF('", "")
+
+
+def test_stage6_bigquery_evidence_consistent_and_within_limits():
+    from evals.verify_bigquery_evidence import verify_bigquery_evidence
+
+    res = verify_bigquery_evidence()
+    assert res["consistent"], res["errors"]
+    assert res["stage6_additional_bytes_billed"] <= 100_000_000
+    assert res["lifetime_bytes_billed"] <= 500_000_000
+    assert all(v["status"] == "verified_current" for v in res["current_status"].values())
+
+
+def test_stage6_bigquery_outputs_match_independent_source_records():
+    snap01 = json.loads((ROOT / "data/bigquery_revalidation/stage6/01_qualified_pipeline_coverage.json").read_text())
+    snap09 = json.loads((ROOT / "data/bigquery_revalidation/stage6/09_revenue_forecast_scenarios.json").read_text())
+    opps, targets, delivery = _csv("sales_opportunities"), _csv("revenue_targets"), _csv("campaign_delivery_daily")
+    qualified = [o for o in opps if o["stage"] in {"Qualified", "Proposal", "Negotiation"}]
+    q4 = sum(float(o["amount_usd"]) for o in qualified if "2026-10-01" <= o["close_date"] <= "2026-12-31")
+    post = sum(float(o["amount_usd"]) for o in qualified if o["close_date"] > "2026-12-31")
+    q4_target = sum(float(t["target_revenue_usd"]) for t in targets if t["quarter"] == "2026-Q4")
+    q4_delivered = sum(float(d["spend_usd"]) for d in delivery if "2026-10-01" <= d["report_date"] <= "2026-12-31")
+    open_opps = [o for o in opps if o["stage"] not in {"Closed Won", "Closed Lost"}]
+    w_out = sum(float(o["amount_usd"]) * float(o["probability"]) for o in open_opps if o["close_date"] >= "2027-01-01")
+    bq_q4 = sum(r["q4_qualified_pipeline_usd"] for r in snap01)
+    assert bq_q4 == q4 == 340_000.0
+    assert sum(r["post_q4_qualified_pipeline_usd"] for r in snap01) == post == 1_516_000.0
+    assert round(bq_q4 / q4_target, 3) == 0.155
+    assert round(bq_q4 / (q4_target - q4_delivered), 3) == 0.209
+    assert sum(r["weighted_open_bookings_usd"] for r in snap09 if not r["within_target_period"]) == pytest.approx(w_out) == 913_500.0
 
 
 def test_f21_security_headers_docs_disabled_and_build_metadata_untracked():

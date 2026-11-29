@@ -28,7 +28,7 @@ from typing import Any
 from backend.ai.service import AIService, estimate_cost_usd
 from backend.analytics.sql_runner import AnalyticsRunner
 from backend.engines.icp_scorer import ICPWeights, score_account_icp
-from backend.analytics.sql_runner import load_sql_change_register, verification_status
+from evals.verify_bigquery_evidence import verify_bigquery_evidence
 from evals.posthoc_stage6_assessment import build_assessment as build_posthoc
 from evals.verify_commercial_math import verify_all as verify_commercial_math
 from evals.verify_frozen_artifacts import verify_frozen_artifacts
@@ -134,13 +134,10 @@ def reproduce_all() -> dict[str, Any]:
     )
     if not bq_ok:
         errors.append("BigQuery manifest / snapshot / CSV SHA verification failed!")
-    current_status = {qid: verification_status(qid, manifest)["status"] for qid in manifest["queries"]}
-    register = load_sql_change_register().get("changes", {})
-    for qid, status in current_status.items():
-        if status != "verified_current" and qid not in register:
-            errors.append(f"{qid} lost BigQuery verification without a recorded SQL change.")
-        if qid in register and register[qid]["corrected_sql_sha256"] != verification_status(qid, manifest)["current_sql_sha256"]:
-            errors.append(f"{qid} SQL differs from its recorded corrected hash in data/sql_change_register.json.")
+    bq_evidence = verify_bigquery_evidence()
+    current_status = {qid: v["status"] for qid, v in bq_evidence["current_status"].items()}
+    if not bq_evidence["consistent"]:
+        errors.extend(f"BigQuery evidence: {e}" for e in bq_evidence["errors"])
 
     # 4b. Frozen artifact integrity (byte-level)
     frozen_res = verify_frozen_artifacts()
@@ -207,6 +204,7 @@ def reproduce_all() -> dict[str, Any]:
         "frozen_artifacts": frozen_res,
         "posthoc_assessment_reproducible": posthoc_ok,
         "bigquery_current_verification_status": current_status,
+        "bigquery_evidence_consistency": {k: v for k, v in bq_evidence.items() if k != "current_status"},
         "bigquery_manifest_verified": {
             "historical_10_of_10_parity_evidence_intact": bq_ok,
             "tables_loaded": manifest["sandbox_mode_evidence"]["tables_loaded"],

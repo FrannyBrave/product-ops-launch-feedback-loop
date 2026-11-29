@@ -345,6 +345,9 @@ def run_subset_with_authorized_cap(
     return manifest
 
 
+TABLE_BILLING_FLOOR_BYTES = 10_485_760  # BigQuery minimum metered bytes per referenced table
+
+
 def run_stage6_revalidation(
     project: str,
     dataset: str,
@@ -352,12 +355,19 @@ def run_stage6_revalidation(
     out_dir: Path,
     per_query_cap: int = 70_000_000,
     aggregate_cap: int = 100_000_000,
+    lifetime_cap: int = 500_000_000,
     location: str = "US",
+    dry_run_only: bool = False,
 ) -> dict[str, Any]:
     """Re-verify CORRECTED queries in BigQuery, writing evidence ONLY to a new directory.
 
-    The historical Stage 4 manifest and snapshots in data/bigquery_snapshots/ are never modified.
-    Requires an explicit, separately authorized invocation; never runs in the public demo.
+    Safety model:
+    - The historical Stage 4 manifest and snapshots in data/bigquery_snapshots/ are never modified.
+    - Every query first gets an actual BigQuery dry run; the projected billed bytes
+      (referenced tables x 10 MiB floor, or bytes processed if larger) must fit the per-query cap,
+      the remaining additional budget, and the remaining lifetime budget, or nothing runs.
+    - Each live job's maximum_bytes_billed = min(per-query cap, remaining additional budget,
+      remaining lifetime budget), so BigQuery itself rejects any job that would exceed a limit.
     """
     from google.cloud import bigquery
 
@@ -368,53 +378,105 @@ def run_stage6_revalidation(
     unknown = [q for q in query_ids if q not in register]
     if unknown:
         raise RuntimeError(f"Queries not in data/sql_change_register.json: {unknown}")
+    historical = json.loads((SNAPSHOT_DIR / "verification_manifest.json").read_text(encoding="utf-8"))
+    lifetime_before = int(historical["aggregate_bytes_billed"])
+    input_sha = _input_dataset_hash()
+    if input_sha != historical["input_dataset_sha256"]:
+        raise RuntimeError("Local input CSV hash differs from the dataset loaded in Stage 4. Aborting.")
 
     client = bigquery.Client(project=project, location=location)
     duck = AnalyticsRunner(backend="duckdb")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    agg_billed = 0
-    agg_processed = 0
-    results: dict[str, Any] = {}
+
+    # Phase 1: actual dry runs for ALL queries before any billed execution.
+    plan: dict[str, Any] = {}
+    projected_total = 0
     for qid in query_ids:
         sql_text = (SQL_DIR / f"{qid}.sql").read_text(encoding="utf-8")
         sql_sha = hashlib.sha256(sql_text.encode("utf-8")).hexdigest()
         if sql_sha != register[qid]["corrected_sql_sha256"]:
             raise RuntimeError(f"{qid}: current SQL does not match the registered corrected hash. Aborting.")
-        dry_job = client.query(sql_text, job_config=bigquery.QueryJobConfig(default_dataset=f"{project}.{dataset}", dry_run=True, use_query_cache=False))
-        est_bytes = int(dry_job.total_bytes_processed or 0)
-        if est_bytes > per_query_cap or (agg_billed + per_query_cap) > aggregate_cap:
-            raise RuntimeError(f"{qid}: per-query or aggregate cap would be exceeded. Aborting before execution.")
-        job = client.query(sql_text, job_config=bigquery.QueryJobConfig(
-            default_dataset=f"{project}.{dataset}", maximum_bytes_billed=per_query_cap, use_query_cache=False))
+        dry_job = client.query(
+            sql_text,
+            job_config=bigquery.QueryJobConfig(default_dataset=f"{project}.{dataset}", dry_run=True, use_query_cache=False),
+        )
+        processed = int(dry_job.total_bytes_processed or 0)
+        refs = sorted(f"{t.dataset_id}.{t.table_id}" for t in (dry_job.referenced_tables or []))
+        projected = max(processed, len(refs) * TABLE_BILLING_FLOOR_BYTES)
+        projected_total += projected
+        plan[qid] = {"sql_text": sql_text, "sql_sha256": sql_sha, "dry_run_bytes_processed": processed,
+                     "referenced_tables": refs, "projected_bytes_billed": projected}
+        if projected > per_query_cap:
+            raise RuntimeError(f"{qid}: projected {projected:,} B exceeds per-query cap {per_query_cap:,} B. Aborting.")
+    if projected_total > aggregate_cap or lifetime_before + projected_total > lifetime_cap:
+        raise RuntimeError(
+            f"Projected {projected_total:,} B exceeds additional cap {aggregate_cap:,} B or lifetime cap "
+            f"({lifetime_before:,} + {projected_total:,} > {lifetime_cap:,}). Aborting before any execution."
+        )
+    dry_summary = {
+        "lifetime_bytes_billed_before": lifetime_before,
+        "projected_additional_bytes_billed": projected_total,
+        "projected_lifetime_bytes_billed": lifetime_before + projected_total,
+        "queries": {q: {k: v for k, v in p.items() if k != "sql_text"} for q, p in plan.items()},
+    }
+    if dry_run_only:
+        print(json.dumps(dry_summary, indent=2))
+        return dry_summary
+
+    # Phase 2: billed execution with BigQuery-enforced caps.
+    out_dir.mkdir(parents=True, exist_ok=True)
+    agg_billed = 0
+    agg_processed = 0
+    results: dict[str, Any] = {}
+    for qid in query_ids:
+        p = plan[qid]
+        job_cap = min(per_query_cap, aggregate_cap - agg_billed, lifetime_cap - lifetime_before - agg_billed)
+        if job_cap < p["projected_bytes_billed"]:
+            raise RuntimeError(f"{qid}: remaining budget {job_cap:,} B is below projected {p['projected_bytes_billed']:,} B. Stopping.")
+        t0 = time.perf_counter()
+        job = client.query(p["sql_text"], job_config=bigquery.QueryJobConfig(
+            default_dataset=f"{project}.{dataset}", maximum_bytes_billed=job_cap, use_query_cache=False))
         bq_rows = [
             {k: (v.isoformat() if hasattr(v, "isoformat") else (float(v) if isinstance(v, Decimal) else v)) for k, v in dict(row.items()).items()}
             for row in job.result()
         ]
-        agg_processed += int(job.total_bytes_processed or 0)
-        agg_billed += int(job.total_bytes_billed or 0)
+        duration_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+        processed = int(job.total_bytes_processed or 0)
+        billed = int(job.total_bytes_billed or 0)
+        agg_processed += processed
+        agg_billed += billed
         parity = _compare_rows(bq_rows, duck.execute_allowlisted(qid)["rows"])
         (out_dir / f"{qid}.json").write_text(json.dumps(bq_rows, indent=2, default=str), encoding="utf-8")
         results[qid] = {
             "job_id": job.job_id,
             "state": job.state,
-            "per_query_cap_bytes": per_query_cap,
-            "bytes_processed": int(job.total_bytes_processed or 0),
-            "bytes_billed": int(job.total_bytes_billed or 0),
-            "sql_sha256": sql_sha,
+            "location": job.location,
+            "maximum_bytes_billed_enforced": job_cap,
+            "dry_run_bytes_processed": p["dry_run_bytes_processed"],
+            "projected_bytes_billed": p["projected_bytes_billed"],
+            "referenced_tables": p["referenced_tables"],
+            "bytes_processed": processed,
+            "bytes_billed": billed,
+            "duration_ms": duration_ms,
+            "sql_sha256": p["sql_sha256"],
             "superseded_sql_sha256": register[qid]["superseded_sql_sha256"],
             "result_sha256": _canonical_hash(bq_rows),
             "row_count": len(bq_rows),
             "duckdb_parity": parity,
         }
+        print(f"  [REVALIDATED] {qid}: job={job.job_id} rows={len(bq_rows)} billed={billed:,}B parity={parity['parity_match']}")
     manifest = {
         "status": "stage6_revalidation",
         "verified_at": datetime.now(timezone.utc).isoformat(),
         "gcp_project": project,
         "dataset": dataset,
-        "input_dataset_sha256": _input_dataset_hash(),
-        "aggregate_cap_bytes": aggregate_cap,
+        "location": location,
+        "input_dataset_sha256": input_sha,
+        "limits": {"per_query_cap_bytes": per_query_cap, "additional_aggregate_cap_bytes": aggregate_cap, "lifetime_cap_bytes": lifetime_cap},
+        "dry_run_preflight": dry_summary,
         "aggregate_bytes_processed": agg_processed,
         "aggregate_bytes_billed": agg_billed,
+        "lifetime_bytes_billed_after": lifetime_before + agg_billed,
+        "all_queries_parity_passed": all(r["state"] == "DONE" and r["duckdb_parity"].get("parity_match") is True for r in results.values()),
         "queries": results,
     }
     (out_dir / "revalidation_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
@@ -430,7 +492,9 @@ def main() -> None:
     parser.add_argument("--per-query-cap", type=int, default=MAX_BYTES_PER_QUERY, help="Authorized per-query bytes billed cap")
     parser.add_argument("--revalidate-stage6", nargs="+", metavar="QUERY_ID", help="Re-verify corrected queries into --out-dir (never touches historical evidence)")
     parser.add_argument("--out-dir", type=Path, default=ROOT_DIR / "data" / "bigquery_revalidation" / "stage6")
-    parser.add_argument("--aggregate-cap", type=int, default=100_000_000)
+    parser.add_argument("--aggregate-cap", type=int, default=100_000_000, help="Max additional metered bytes for this revalidation")
+    parser.add_argument("--lifetime-cap", type=int, default=500_000_000, help="Max lifetime verification metered bytes incl. Stage 4")
+    parser.add_argument("--dry-run-only", action="store_true", help="Run BigQuery dry runs and print the projected usage only")
     parser.add_argument(
         "--allow-historical-overwrite",
         action="store_true",
@@ -440,7 +504,8 @@ def main() -> None:
     if args.revalidate_stage6:
         run_stage6_revalidation(
             args.project, args.dataset, args.revalidate_stage6, args.out_dir,
-            per_query_cap=args.per_query_cap, aggregate_cap=args.aggregate_cap, location=args.location,
+            per_query_cap=args.per_query_cap, aggregate_cap=args.aggregate_cap, lifetime_cap=args.lifetime_cap,
+            location=args.location, dry_run_only=args.dry_run_only,
         )
         return
     if not args.allow_historical_overwrite:

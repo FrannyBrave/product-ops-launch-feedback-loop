@@ -30,6 +30,7 @@ COPY data/meridian/ ./data/meridian/
 COPY data/bigquery_snapshots/ ./data/bigquery_snapshots/
 COPY data/recorded_traces/ ./data/recorded_traces/
 COPY data/sql_change_register.json ./data/sql_change_register.json
+COPY data/bigquery_revalidation/ ./data/bigquery_revalidation/
 COPY sql/ ./sql/
 COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
 
