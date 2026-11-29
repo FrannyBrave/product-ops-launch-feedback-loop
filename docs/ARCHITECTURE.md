@@ -1,0 +1,54 @@
+# GrowthPilot AI — Technical Architecture & BigQuery Strategy
+
+> **Stack:** Python 3.11+ FastAPI Backend + DuckDB Local Analytical Engine + Google BigQuery Standard SQL Layer + React/Vite/TypeScript/Tailwind Frontend.
+
+---
+
+## 1. System Architecture
+
+```mermaid
+flowchart LR
+    UI["React + TypeScript SPA\n(5 Consolidated Views)"] <--> API["FastAPI Backend\n(/api/*)"]
+    API --> SESSION["Session Overlay Store\n(Isolated by gp_session_id)"]
+    API --> DET["Deterministic Engines\n(ICP, Media Calc, Stats, RICE, Validators)"]
+    API --> AI["AI Service\n(ReplayProvider | AnthropicProvider)"]
+    API --> SQL["Allowlisted SQL Runner\n(DuckDB Default | Optional BigQuery)"]
+    SQL --> DDB[("DuckDB\ndata/meridian/meridian.duckdb")]
+    SQL -. "Stage 4 Verified +\nOptional Service Account Proxy" .-> BQ[("Google BigQuery\ngrowthpilot_meridian")]
+    AI --> TRACES[("Recorded AI Traces\ndata/recorded_traces/")]
+```
+
+---
+
+## 2. Core Architectural Principles
+
+1. **Deterministic Core, Bounded AI:**
+   - All commercial rollups, funnel conversions, signed-to-live SLA durations, media-plan scenario calculations, statistical z-tests/CIs, RICE numeric scores, routing lookups, and distinct-account counts execute in deterministic Python or SQL.
+   - AI executes strictly through typed JSON schemas (forced tool use) for synthesis, drafting, summarization, and classification, followed by deterministic citation/ID/leakage post-validation.
+2. **Public Demo Safety (`DEMO_MODE=replay` by default):**
+   - No visitor API key input exists anywhere in the UI or API.
+   - Live LLM endpoints require `DEMO_MODE=live` and `ALLOW_LIVE_AI=true` on the server (never enabled on public deployments).
+   - Every AI response carries explicit provenance metadata (`mode`, `model`, `recorded_at`, `trace_id`, `validation_warnings`).
+3. **Visitor Session Isolation:**
+   - Each browser session receives an anonymous cookie (`gp_session_id`) backed by an in-memory bounded `SessionStore` (max 500 active sessions, 2-hour idle TTL).
+   - All mutations (ICP slider weights, outreach draft edits & approvals, campaign readiness checklist toggles, new feedback items, RICE edits, release briefing approvals) live strictly inside the visitor's session overlay without mutating baseline data or leaking to other visitors.
+   - A `POST /api/session/reset` endpoint restores the session cleanly.
+4. **Transparent Dual-Mode BigQuery Strategy:**
+   - All 10 analytical queries are authored as canonical BigQuery Standard SQL in `sql/bigquery/`.
+   - `scripts/load_bigquery.py` and `scripts/run_bigquery_queries.py` load the synthetic CSVs into Google BigQuery (compatible with Sandbox batch loading or billing-enabled free tier) with a hard `maximum_bytes_billed=50_000_000` (50 MB) cap and save verification metadata (`job_id`, `bytes_billed`, `sha256_hash`) into `data/bigquery_snapshots/verification_manifest.json`.
+   - Public demo defaults to `ANALYTICS_BACKEND=duckdb` for zero billing risk and immunity to BigQuery Sandbox's 60-day table expiration, while transparently surfacing the exact BigQuery SQL, verification status, and engine badge in the UI SQL Inspector.
+5. **Legacy Continuity:**
+   - Existing `workflows/claude_client.py`, `workflows/feedback_triage.py`, `workflows/release_briefings.py`, `config/routing.json`, `sample_data/`, `examples/`, `process/launch-and-feedback-loop.md`, and `tests/test_render.py` remain untouched and passing.
+
+---
+
+## 3. REST API Contract Overview
+
+| Endpoint Group | Routes | Notes |
+|---|---|---|
+| **Meta & Session** | `GET /api/health`, `GET /api/meta`, `POST /api/session/reset` | Returns active `demo_mode`, `analytics_backend`, BigQuery verification manifest, and session info. |
+| **Command & Pipeline (View 1)** | `GET /api/dashboard/overview`, `GET /api/pipeline/intelligence`, `GET /api/sql/queries`, `GET /api/sql/queries/{query_id}` | Supports `vertical` and `quarter` filters; returns SQL text, provenance badge, and tabular results. |
+| **Demand Gen (View 2)** | `GET /api/demand/accounts`, `PUT /api/demand/icp-weights`, `POST /api/demand/accounts/{account_id}/brief`, `POST /api/demand/outreach/{draft_id}/decision` | Deterministic ICP recalculation + cited AI account brief & outreach draft approval state machine (`draft` → `approved_for_export` / `rejected`). |
+| **Media Planner & Launch (View 3)** | `GET /api/media/segments`, `POST /api/media/simulate`, `GET /api/campaigns/launches`, `PATCH /api/campaigns/{campaign_id}/assets/{asset_id}`, `POST /api/campaigns/{campaign_id}/blocker-summary` | Deterministic Low/Base/High scenario engine + interactive readiness checklist + AI blocker summary. |
+| **Experiments (View 4)** | `GET /api/experiments`, `GET /api/experiments/{experiment_id}` | Deterministic z-test, Wilson 95% CI, power check, and observational causal lock. |
+| **Product Intelligence (View 5)** | `GET /api/product/feedback`, `POST /api/product/feedback`, `GET /api/product/roadmap`, `PATCH /api/product/roadmap/{opp_id}`, `GET /api/product/releases`, `POST /api/product/releases/{release_id}/approve` | Evolved repo core: deterministic routing, distinct-account theme counts, `ESCALATE NOW`, revenue-linked RICE, and `DRAFT` release briefings. |
