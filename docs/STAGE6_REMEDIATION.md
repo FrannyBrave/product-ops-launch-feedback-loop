@@ -6,7 +6,7 @@ product review. Scope: correctness and publication readiness. No new features we
 **Constraints observed:**
 - No paid Claude calls and no cloud billing changes. The only BigQuery requests were the separately authorized Stage 6 re-verification of queries `01` and `09` (see [`BIGQUERY_REVALIDATION_PLAN.md`](BIGQUERY_REVALIDATION_PLAN.md) §7).
 - Every preserved Stage 4 artifact is byte-identical to `eb5d859`, checked by `python -m evals.verify_frozen_artifacts` against `evals/frozen_artifact_hashes.json`.
-- **The hosted Render demo still runs the pre-remediation commit `1ce38b5`.** It must be redeployed manually and retested before the hosted app can be called fixed.
+- **Deployment:** `49b4839` was manually deployed to Render and passed hosted regression on 2026-11-29: 40/40 API checks plus a browser pass over all five views (see [`EVALUATION_SUMMARY.md`](EVALUATION_SUMMARY.md) §7). The deployed commit is inferred from the served bundle hashes and the Stage 6 evidence in `/api/meta`; Render account access was not used.
 
 ## Finding status
 
@@ -49,6 +49,10 @@ product review. Scope: correctness and publication readiness. No new features we
 | Credential scan of changed and new files | No secrets; `.env` ignored |
 | Tracked artifacts after tests | Unchanged (`git status` clean apart from intended edits) |
 
+## Refreshed screenshots (hosted `49b4839`, 1440×900)
+
+`01_command_center`, `02_demand_gen_qualification`, `03_outreach_approval_gate`, `04_campaign_activation_media`, `05_experimentation_lab`, `06_product_intelligence_rice`, `07_sql_inspector_bigquery`, `08_q4_pipeline_coverage` (new). Captured by headless Chrome with a fresh temporary profile; no session identifiers, credentials, or personal data are visible.
+
 ## Preserved historical artifact inventory (40 files, `evals/frozen_artifact_hashes.json`)
 
 | Group | Files |
@@ -68,7 +72,8 @@ The Stage 6 revalidation evidence is new and stored separately; it is checked by
 
 ## Residual limitations
 
-- **Not yet deployed:** Render still runs `1ce38b5`. The corrected application has not been deployed or tested on the hosted service.
+- **Hosted platform:** Render Free sleeps after ~15 minutes idle (~50–60 s cold start) and loses in-memory sessions on restart. The deployed commit is inferred from evidence, not read from Render.
+- **Recorded trace quirks:** the frozen ACC-001 Claude trace shows raw markdown and a stray non-English fragment; it is displayed as captured.
 - Billing-disabled status is inferred from Sandbox characteristics; the Cloud Billing API is not enabled, so billing account state can't be read directly.
 - Session state is in memory on one free instance. It is lost on restart, and a flood from many sources can exhaust the new-session budget (HTTP 429).
 - Benchmarks are tiny and author-labelled. The historical held-out run used the provider-default temperature and cannot be reproduced exactly; several historical outputs were never saved.

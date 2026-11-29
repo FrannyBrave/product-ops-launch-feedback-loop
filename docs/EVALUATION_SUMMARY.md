@@ -74,10 +74,30 @@ Source: [`evals/reports/usage_ledger.json`](../evals/reports/usage_ledger.json) 
 
 ## 6. Hosted Production Deployment & Browser UAT (`https://growthpilot-ai-demo.onrender.com`)
 
-> **Historical record for deployed commit `1ce38b5` (pre-Stage-6).** The Stage 6 remediation commit has **not** been deployed or retested on Render yet. Values below (e.g. `verified_query_count: 10`, Q4 coverage, experiment verdicts) reflect the pre-remediation build.
+> **Historical record for the pre-remediation deployment `1ce38b5`.** Values below (Q4 coverage, experiment verdicts) reflect that build. The corrected deployment's hosted regression is in section 7.
 
 - **Deployed Commit Verified:** `1ce38b5` on Render Free Web Service (Docker runtime, `autoDeploy: false`).
 - **Deployment Health & Security:** HTTPS `200 OK` (warm load `661 ms` goto / `821 ms` networkIdle; zero 404 assets or console errors), `/api/health` & `/api/meta` confirmed `public_demo_lock: true`, `demo_mode: "replay"`, `live_ai_enabled: false`, `external_messaging_enabled: false`, `analytics_backend: "duckdb"`, `bigquery_manifest.verified_query_count: 10`; HTTPS `Set-Cookie` verified `HttpOnly; Max-Age=7200; Path=/; SameSite=lax; Secure`; SQL injection probe `/api/sql/queries/DROP_TABLE_USERS` returned `404`; direct subpath `/any-subpath` and browser reload returned `200 OK`.
 - **Hosted Interactive Workflows (All 5 Views PASS):** Verified KPI filtering (`$6.03M` → Hotel `$1.48M`/`18.3d`), SQL Inspector BigQuery Sandbox provenance (`Job 77ca395c…`, `Job 8e75a70f…`), recorded Claude Sonnet/Haiku traces (`ACC-001`, `ACC-043`, `REL-2026-11`), green in-session approval transitions with zero external sending, dynamic Media Planner recalculation + Signed-to-Live readiness toggle (`50% → 75%`) + grounded handoff nudge, Experimentation Lab observational causal lock (`EXP-004`) + Wilson 95% CIs (`EXP-002`), Product Intelligence `ESCALATE NOW` (`FB-M012`) + CSV formula neutralization (`'=SUM(1+1)...`) + RICE recalculation (`8.16 → 5.44`).
 - **Dual-Session Isolation & Reset:** Verified two independent HTTPS cookie jars remained fully isolated (`approved_for_export` vs. `draft`), and `POST /api/session/reset` cleanly restored `draft` state.
 
+---
+
+## 7. Hosted Stage 6 Regression (deployed `49b4839`, 2026-11-29)
+
+**Deployment evidence** (no Render account access, so the commit is inferred rather than read from Render): the served bundle (`assets/index-Cprv2Dzl.js`, `index-DWXSa6yO.css`) is byte-for-byte the name a local build of `49b4839` produces, and `/api/meta` reports the Stage 6 revalidation evidence (`stage6_revalidated_queries: [01, 09]`, `verified_query_count: 10`), which exists only in `49b4839`. The pinned dependencies built and started on Render (Python 3.12 image); `/api/health` returns `public_demo_lock: true`, `demo_mode: replay`, `analytics_backend: duckdb`.
+
+**Hosted API regression: 40/40 checks passed** (non-disruptive; a few dozen requests; no load testing):
+
+| Area | Result |
+|---|---|
+| Deployment | HTTPS 200; deep link 200; hashed assets 200; health OK; demo lock on; live AI off; DuckDB only |
+| Commercial analytics | Q4-closing \$340,000; coverage 0.155x of target / 0.209x of remaining gap; \$1,516,000 closing in 2027; \$913,500 weighted open bookings outside the target period (Jan \$860,700 + Feb \$52,800); delivered spend and bookings reported as separate series; Hotel & Resort win rate 90% over 20 closed deals (median cycle 31d); unknown vertical → 422 |
+| BigQuery provenance | 10/10 verified; `01`/`09` cite Stage 6 jobs `710712a8…`/`e3c37336…`; 8 others cite Stage 4 jobs; historical job IDs retained; SQL execution `duckdb` / local; allowlist returns 404 for injection-style IDs |
+| Experiments | 0 Scale; 3 significant but underpowered (EXP-001/005/008); 2 running with no verdict (EXP-002/006); 2 observational locks; EXP-001 shows planned 394/arm, adequate = false, lift CI [1.47, 10.55] pp; 4 documented limitations |
+| Sessions & security | Read-only requests set no cookie; forged `victim` cookie and a well-formed unknown ID are replaced by 43-char server IDs; `X-Session-Id` ignored; no IDs in bodies; cookie `HttpOnly; Secure; SameSite=lax; Max-Age=7200; Path=/`; two independent clients isolated; reset rotates the ID and restores draft; 70 KB body → 413; NaN/±Infinity → 422; CSP, `X-Frame-Options: DENY`, `nosniff`, Referrer/Permissions-Policy present; `/docs`, `/redoc`, `/openapi.json` serve no API schema; invalid draft/release IDs rejected; query/header attempts cannot enable live AI or BigQuery |
+| Functional | Capped media plan: requested \$2,000,000 = deliverable \$4,900.54 + unspendable \$1,995,099.46, brief states it cannot be delivered; release briefing provenance badge, validation summary, `this_request_api_cost_usd: 0`; recorded traces still replay for ACC-001/002/043 and REL-2026-11, other accounts use the labelled deterministic fallback; unknown account → 404; outreach remains draft-only |
+
+**Hosted browser check** (headless Chrome with a fresh temporary profile): all five views rendered, the SQL inspector showed 10/10 "BigQuery-verified (current SQL & data)", the session cookie was not readable from JavaScript, and the page logged **0 console errors**. Refreshed screenshots in `docs/screenshots/` were captured from this deployment.
+
+**Observed, not changed (cosmetic / historical):** the recorded ACC-001 Claude trace contains raw markdown (`**Tier A**`) and a stray non-English fragment ("potential for快速 close"). Recorded traces are frozen evidence, so they are shown as captured. The forecast chart's month labels wrap unevenly at narrow widths.

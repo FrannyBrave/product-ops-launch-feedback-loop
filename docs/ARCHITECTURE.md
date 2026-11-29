@@ -60,7 +60,7 @@ flowchart LR
 
 ## 4. Production Deployment Architecture (Render Free Web Service)
 
-> Historical record for deployed commit `1ce38b5`. The Stage 6 remediation needs a manual redeploy and hosted retest; see [`STAGE6_REMEDIATION.md`](STAGE6_REMEDIATION.md).
+> **Current deployment:** `49b4839` (Stage 6 remediation), manually deployed and regression-tested on 2026-11-29 (see [`EVALUATION_SUMMARY.md`](EVALUATION_SUMMARY.md) §7). Bullets below describe the deployment architecture; the cookie and isolation notes were re-verified on the new deployment.
 
 - **Verified Public URL:** `https://growthpilot-ai-demo.onrender.com` (deployed from branch `feat/growthpilot-ai`, Docker image built cleanly on Render from commit `1ce38b5`).
 - **Multi-Stage Container (`Dockerfile`):** Node 22 builds the Vite/React/TypeScript SPA (`frontend/dist`), copied into a non-root `python:3.12-slim` image with lean `backend/requirements-prod.txt` (`fastapi`, `uvicorn[standard]`, `pydantic`, `duckdb` — intentionally excluding Anthropic & BigQuery SDKs), pre-built read-only `meridian.duckdb` (`chmod 444`), dynamic `0.0.0.0:${PORT:-8000}` binding, `--workers 1 --limit-concurrency 64`, and `/api/health` check.

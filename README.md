@@ -15,12 +15,12 @@
 
 ![Commercial Command Center and Pipeline Intelligence](docs/screenshots/01_command_center.png)
 
-| AI Demand Gen & Recorded Claude Trace | BigQuery Standard SQL Inspector (historical Stage 4 capture) |
+| AI Demand Gen & Recorded Claude Trace | BigQuery Standard SQL Inspector (10/10 currently verified) |
 |---|---|
 | ![AI Demand Generation](docs/screenshots/02_demand_gen_qualification.png) | ![SQL Inspector Drawer](docs/screenshots/07_sql_inspector_bigquery.png) |
 
-*Screenshots were captured before the Stage 6 remediation; some labels and values (for example Q4 coverage and experiment verdicts) differ in the current build.*  
-*Additional application screenshots available in [`docs/screenshots/`](docs/screenshots/): [Outreach Approval Gate](docs/screenshots/03_outreach_approval_gate.png) · [Media Planner](docs/screenshots/04_campaign_activation_media.png) · [Experimentation Lab](docs/screenshots/05_experimentation_lab.png) · [Product Intelligence](docs/screenshots/06_product_intelligence_rice.png).*
+*Screenshots captured on 2026-11-29 from the hosted corrected deployment (`49b4839`).*  
+*Additional application screenshots available in [`docs/screenshots/`](docs/screenshots/): [Q4 Pipeline Coverage](docs/screenshots/08_q4_pipeline_coverage.png) · [Outreach Approval Gate](docs/screenshots/03_outreach_approval_gate.png) · [Media Planner](docs/screenshots/04_campaign_activation_media.png) · [Experimentation Lab](docs/screenshots/05_experimentation_lab.png) · [Product Intelligence](docs/screenshots/06_product_intelligence_rice.png).*
 
 ---
 
@@ -90,7 +90,8 @@ All evidence below is reproducible offline at **\$0.00 cost** via `python -m eva
 | Cumulative Verification Metered Bytes | **450,887,680 B** (367,001,600 Stage 4 + 83,886,080 Stage 6) — below the 500 MB lifetime authorization |
 | BigQuery vs. DuckDB Parity | 0 row differences for the 10 Stage 4 query versions and the 2 Stage 6 corrected versions (`1e-4` tolerance; Stage 6 also 0 at `1e-9`) |
 | Independent Commercial Math Checks | **9/9 PASS** (pure-Python recomputation from raw CSVs, incl. corrected Q4 coverage, forecast separation, and published statistical reference values) |
-| Automated Regression Suites | GrowthPilot pytest (`tests/test_growthpilot.py` + `tests/test_stage6_remediation.py`) · Legacy Brightline (`tests/test_render.py`) · frozen-artifact hash check · `tsc` + `vite build` — see [`docs/STAGE6_REMEDIATION.md`](docs/STAGE6_REMEDIATION.md) for current counts |
+| Automated Regression Suites | **61 pytest tests pass** (15 `test_growthpilot.py` + 44 `test_stage6_remediation.py` + 2 legacy `test_render.py`) · legacy Brightline CLI tests · 9/9 independent math checks · 40/40 preserved-artifact hashes · BigQuery evidence consistency · `tsc` + `vite build` |
+| Hosted Regression (deployed `49b4839`, 2026-11-29) | **40/40 non-disruptive API checks** (analytics, provenance, experiments, sessions, limits, headers, functional) + headless browser pass over all five views with 0 console errors — details in [`docs/EVALUATION_SUMMARY.md`](docs/EVALUATION_SUMMARY.md) §7 |
 | Historical Claude API Usage Ledger | **40 / 200** Stage 4 attempts · **`\$0.4325 / \$5.00`** estimated historical spend · **\$0.00 ongoing public-demo API expenditure** |
 
 ### Frozen Held-Out v2 Live AI Evaluation (Stage 4, run once) — Corrected Reporting
