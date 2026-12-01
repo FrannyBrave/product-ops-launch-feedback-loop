@@ -2,6 +2,28 @@
 
 **An end-to-end AI-powered commercial growth platform for B2B travel media businesses—unifying SQL/BigQuery commercial analytics, evidence-grounded AI demand generation, transparent media planning, signed-to-live campaign activation, statistically guarded experimentation, and revenue-linked product prioritization.**
 
+## Quick product preview
+
+![Commercial command center from the corrected hosted deployment (synthetic data).](docs/screenshots/01_command_center.png)
+
+*Commercial command center from the corrected hosted deployment (synthetic data).*
+
+### Architecture at a glance
+
+```mermaid
+flowchart LR
+    U["Commercial teams"] --> UI["React and TypeScript UI"]
+    UI --> API["FastAPI backend"]
+    API --> SQL["SQL analytics and deterministic engines"]
+    SQL --> DB["Read-only DuckDB"]
+    SQL -. "Verified query parity" .-> BQ["BigQuery Sandbox"]
+    API --> AI["Claude workflows or recorded replay"]
+    API --> R["Approval and session controls"]
+```
+
+*Public demo: local DuckDB analytics and recorded Claude traces; BigQuery is cloud verification evidence, not the default runtime.*
+
+
 > **Live Public Demo:** **[https://growthpilot-ai-demo.onrender.com](https://growthpilot-ai-demo.onrender.com)** *(Hosted on Render Free Web Service — zero visitor API keys, read-only DuckDB + SHA-256-bound recorded Claude traces; allow ~50–60s cold start if waking from 15-min inactivity).*  
 > **Synthetic Portfolio Project Disclosure:** GrowthPilot AI is an independent concept product built around **Meridian Travel Media (MTM)**, a fictional B2B travel commerce media network. All advertiser accounts, contacts, buying signals, pipeline deals, campaigns, experiments, and revenue figures are 100% synthetic (`seed=42`). No real advertisers, commercial pilot results, or realized business revenue are claimed. **Not affiliated with Hopper or any real advertiser.**  
 > **Stage 6 Independent Review Remediation:** Corrected Q4 pipeline coverage, experiment statistics, forecast terminology, dashboard filtering, session security, and evaluation claims. The two corrected SQL queries (`01`, `09`) were **re-verified in BigQuery Sandbox** (separate Stage 6 evidence); the original Stage 4 cloud evidence is preserved unchanged. See [`docs/STAGE6_REMEDIATION.md`](docs/STAGE6_REMEDIATION.md) and [`docs/EVALUATION_ERRATA.md`](docs/EVALUATION_ERRATA.md).  
@@ -13,7 +35,6 @@
 
 ## Product Preview
 
-![Commercial Command Center and Pipeline Intelligence](docs/screenshots/01_command_center.png)
 
 | AI Demand Gen & Recorded Claude Trace | BigQuery Standard SQL Inspector (10/10 currently verified) |
 |---|---|
